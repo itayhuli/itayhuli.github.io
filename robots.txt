@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itayhuli.github.io/sitemap.xml
