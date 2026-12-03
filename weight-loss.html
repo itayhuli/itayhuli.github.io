@@ -1,587 +1,1166 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-g="f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>קַלָּה – תוכנית ירידה במשקל בלי דיאטות כאסח</title>
-<meta name="description" content="ליווי אישי לירידה במשקל בלי רעב, בלי ספירת קלוריות אינסופית ובלי לוותר על החיים. שיחת היכרות ראשונה ללא עלות.">
+<title>גילי – ליווי אישי לירידה במשקל לגברים ולנשים</title>
+<meta name="description" content="גילי מלווה גברים ונשים לירידה במשקל שנשארת: בלי רעב, בלי דיאטות כאסח, עם ליווי צמוד בוואטסאפ. שיחת היכרות ראשונה ללא עלות.">
 <meta name="theme-color" content="#f6efdf">
+<meta property="og:title" content="גילי – ליווי אישי לירידה במשקל">
+<meta property="og:description" content="ירידה במשקל שנשארת. בלי רעב, בלי דיאטות כאסח, עם ליווי צמוד.">
+<meta property="og:image" content="media/gili/coach.jpg">
 <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/gili/coach.jpg" as="image">
 <link rel="stylesheet" href="fonts.css">
 <style>
+/* ============ BASE ============ */
 :root{
-  --cream:#f6efdf;--cream2:#efe4cc;--milk:#fffaf0;
-  --mint:#c9ecc4;--mint2:#a6dca0;--green:#5fae6a;--deep:#1f4a33;--ink:#23301f;--soft:#5d6b57;
+  --cream:#f6efdf;--cream2:#efe4cc;--milk:#fffaf0;--sun:#f3dcae;
+  --mint:#d4f0cf;--mint2:#a6dca0;--green:#5fae6a;--deep:#1f4a33;--deeper:#163626;--ink:#23301f;--soft:#5d6b57;
   --line:#e2d6bb;--serif:'Frank Ruhl Libre',Georgia,serif;--sans:Heebo,Arial,sans-serif;
-  --ease:cubic-bezier(.2,.75,.2,1);--r:26px;--shadow:0 30px 60px -30px rgba(31,74,51,.35)
+  --ease:cubic-bezier(.2,.75,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:28px;
+  --shadow:0 30px 60px -30px rgba(31,74,51,.38);--wa:#25d366
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.08;margin:0;letter-spacing:-.01em}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:900;line-height:1.08;margin:0;letter-spacing:-.01em}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%}
-.wrap{width:min(1180px,92vw);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:.6em;padding:1em 1.7em;border-radius:999px;border:0;font:700 1.05rem var(--sans);cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+button{font:inherit}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+svg.i{width:1.2em;height:1.2em;flex:none;fill:currentColor}
+::selection{background:var(--mint2);color:var(--deep)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============ PRELOADER ============ */
+#pre{position:fixed;inset:0;z-index:1000;background:var(--deep);color:var(--milk);display:grid;place-items:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
+#pre.done{clip-path:inset(0 0 100% 0)}
+#pre .pl{text-align:center}
+#pre .nm{font:900 clamp(4rem,14vw,9rem)/1 var(--serif);display:flex;justify-content:center;overflow:hidden}
+#pre .nm span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+#pre .nm span:nth-child(2){animation-delay:.08s}#pre .nm span:nth-child(3){animation-delay:.16s}#pre .nm span:nth-child(4){animation-delay:.24s}
+#pre .pc{font:500 1rem var(--sans);color:var(--mint2);margin-top:14px;letter-spacing:.2em}
+#pre .bar{width:220px;height:3px;background:rgba(255,255,255,.15);margin:18px auto 0;border-radius:3px;overflow:hidden}
+#pre .bar i{display:block;height:100%;width:0;background:var(--mint2);transition:width .2s}
+@keyframes up{to{transform:none}}
+
+/* ============ CURSOR ============ */
+.cur,.cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:998;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--deep)}
+.cur2{width:42px;height:42px;border:1.5px solid var(--deep);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s;display:grid;place-items:center;font:700 .7rem var(--sans);color:var(--milk)}
+.cur2.big{width:84px;height:84px;background:var(--deep);border-color:var(--deep)}
+.cur2.img{width:96px;height:96px;background:rgba(31,74,51,.85);border-color:transparent}
+@media(pointer:coarse){.cur,.cur2{display:none}}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:1em 1.7em;border-radius:999px;border:0;font:700 1.05rem var(--sans);cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s,color .35s;isolation:isolate;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--green);transform:scale(0);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:scale(1.5)}
 .btn-main{background:var(--deep);color:var(--milk);box-shadow:0 14px 30px -12px rgba(31,74,51,.6)}
-.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(120%);animation:shine 3.2s infinite}
-.btn-main:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 22px 40px -14px rgba(31,74,51,.7)}
-.btn-ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
-.btn-ghost:hover{background:var(--deep);color:var(--milk)}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(120%);animation:shine 3.4s infinite}
+.btn-ghost{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn-ghost:hover{color:var(--milk)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -12px rgba(37,211,102,.7)}
+.btn-wa::before{background:#1aa851}
+.btn-light{background:var(--mint2);color:var(--deep)}
+.btn-light::before{background:var(--milk)}
 @keyframes shine{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+.mag{will-change:transform}
+@media(max-width:600px){.btn{white-space:normal;text-align:center}.cta-row .btn{width:100%}}
 
-/* progress + cursor glow */
-#prog{position:fixed;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--mint2),var(--green));transform-origin:right;transform:scaleX(0);z-index:60}
-#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(166,220,160,.35),transparent 65%);transform:translate(-50%,-50%);z-index:0;transition:opacity .4s;mix-blend-mode:multiply}
-
-/* nav */
-nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
-nav.solid{background:rgba(246,239,223,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font:900 1.7rem var(--serif);color:var(--deep);text-decoration:none;display:flex;align-items:center;gap:.4em}
-.logo i{width:30px;height:30px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,var(--mint2),var(--green));display:inline-block;animation:leaf 6s ease-in-out infinite}
+/* ============ PROGRESS / NAV ============ */
+#prog{position:fixed;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--mint2),var(--green),var(--deep));transform-origin:right;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s,transform .5s var(--ease);padding:20px 0}
+nav.solid{background:rgba(246,239,223,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line);padding:10px 0}
+nav.hide{transform:translateY(-110%)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font:900 1.7rem var(--serif);color:var(--deep);text-decoration:none;display:flex;align-items:center;gap:.45em;line-height:1}
+.logo small{display:block;font:500 .72rem var(--sans);color:var(--soft);letter-spacing:.02em}
+.logo i{width:34px;height:34px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,var(--mint2),var(--green));display:inline-block;animation:leaf 6s ease-in-out infinite;flex:none}
 @keyframes leaf{50%{transform:rotate(-14deg) scale(1.08)}}
-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.98rem}
 nav ul a{text-decoration:none;position:relative}
 nav ul a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--green);transition:width .35s var(--ease)}
 nav ul a:hover::after{width:100%}
-nav .btn{padding:.7em 1.3em;font-size:.95rem}
-@media(max-width:860px){nav ul{display:none}}
+.nav-r{display:flex;gap:10px;align-items:center}
+.nav-r .btn{padding:.7em 1.2em;font-size:.92rem}
+.gsw{display:inline-flex;background:var(--milk);border:1px solid var(--line);border-radius:999px;padding:4px;position:relative}
+.gsw button{all:unset;cursor:pointer;padding:.35em .9em;border-radius:999px;font-weight:700;font-size:.85rem;position:relative;z-index:1;transition:color .3s;color:var(--soft)}
+.gsw button[aria-pressed=true]{color:var(--milk)}
+.gsw .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--deep);transition:all .45s var(--spring)}
+@media(max-width:1060px){nav ul{display:none}}
+@media(max-width:600px){.nav-r .btn-main{display:none}.logo small{display:none}}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:130px 0 80px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;z-index:0;animation:float 16s ease-in-out infinite}
-.b1{width:520px;height:520px;background:var(--mint);top:-120px;left:-140px}
-.b2{width:380px;height:380px;background:#f3dcae;bottom:-80px;right:-100px;animation-delay:-6s}
-.b3{width:260px;height:260px;background:var(--mint2);top:40%;left:40%;animation-delay:-11s;opacity:.4}
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:130px 0 90px;overflow:hidden}
+#leaves{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.8;z-index:0;animation:float 18s ease-in-out infinite}
+.b1{width:560px;height:560px;background:var(--mint);top:-160px;left:-160px}
+.b2{width:420px;height:420px;background:var(--sun);bottom:-120px;right:-120px;animation-delay:-6s}
+.b3{width:280px;height:280px;background:var(--mint2);top:38%;left:38%;animation-delay:-11s;opacity:.35}
 @keyframes float{33%{transform:translate(40px,-50px) scale(1.1)}66%{transform:translate(-30px,30px) scale(.94)}}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:.5em;background:var(--milk);border:1px solid var(--line);padding:.4em 1em;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--deep)}
-.tag b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,174,106,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(95,174,106,0)}100%{box-shadow:0 0 0 0 rgba(95,174,106,0)}}
-.hero h1{font-size:clamp(2.7rem,6.4vw,5.4rem);margin:22px 0 24px;color:var(--deep)}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
-.hero h1 .line:nth-child(2) span{animation-delay:.15s}.hero h1 .line:nth-child(3) span{animation-delay:.3s}
-@keyframes rise{to{transform:none}}
-.hl{position:relative;white-space:nowrap}
-.hl svg{position:absolute;inset-inline:0;bottom:-.08em;width:100%;height:.38em;overflow:visible}
-.hl path{stroke:var(--green);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s 1.1s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.rot{display:inline-block;color:var(--green);min-width:4ch}
-.rot.out{animation:rotOut .35s forwards}.rot.in{animation:rotIn .45s var(--ease)}
-@keyframes rotOut{to{opacity:0;transform:translateY(-.4em) rotateX(70deg)}}
-@keyframes rotIn{from{opacity:0;transform:translateY(.4em) rotateX(-70deg)}}
-.hero p.lead{font-size:1.2rem;color:var(--soft);max-width:34em;margin-bottom:34px}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.trust{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:.95rem;color:var(--soft)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:.55em;background:var(--milk);border:1px solid var(--line);padding:.45em 1.05em;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--deep)}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,174,106,.6)}70%{box-shadow:0 0 0 12px rgba(95,174,106,0)}100%{box-shadow:0 0 0 0 rgba(95,174,106,0)}}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.8rem);margin:22px 0 24px;color:var(--deep)}
+.ch{display:inline-block;transform:translateY(.9em) rotate(8deg);opacity:0;transition:transform .9s var(--spring),opacity .6s}
+.go .ch{transform:none;opacity:1}
+.wd{display:inline-block;white-space:nowrap}
+.hl{position:relative;display:inline-block;color:var(--green)}
+.hl svg{position:absolute;inset-inline:0;bottom:-.12em;width:100%;height:.36em;overflow:visible}
+.hl path{stroke:var(--mint2);stroke-width:8;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s 1.4s var(--ease)}
+.go .hl path{stroke-dashoffset:0}
+.lead{font-size:1.22rem;color:var(--soft);max-width:33em;margin-bottom:32px}
+.lead b{color:var(--deep)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:.95rem;color:var(--soft);flex-wrap:wrap}
 .faces{display:flex}
-.faces span{width:40px;height:40px;border-radius:50%;border:3px solid var(--cream);margin-inline-start:-12px;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--deep)}
+.faces span{width:42px;height:42px;border-radius:50%;border:3px solid var(--cream);margin-inline-start:-12px;display:grid;place-items:center;font:900 .95rem var(--serif);color:var(--deep)}
 .faces span:first-child{margin:0}
 .stars{color:#e0a531;letter-spacing:2px}
-.pic{position:relative;perspective:1200px}
-.pic .frame{border-radius:200px 200px var(--r) var(--r);overflow:hidden;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .2s;aspect-ratio:4/5;background:var(--mint)}
-.pic .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:zoom 1.8s var(--ease) forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.chip{position:absolute;background:var(--milk);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.92rem;animation:bob 5s ease-in-out infinite;z-index:3}
-.chip strong{display:block;font:900 1.4rem var(--serif);color:var(--deep);line-height:1}
-.chip .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--mint);font-size:1.3rem}
-.c1{top:14%;right:-30px}.c2{bottom:12%;left:-34px;animation-delay:-2.5s}
-@keyframes bob{50%{transform:translateY(-14px)}}
-.ring{position:absolute;inset:-24px;border:2px dashed var(--mint2);border-radius:220px 220px 40px 40px;z-index:-1;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.pic{max-width:420px;margin-inline:auto}.c1{right:-6px}.c2{left:-6px}.ring{display:none}}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.go .fade-in{opacity:1;transform:none}
+.go .d1{transition-delay:.7s}.go .d2{transition-delay:.85s}.go .d3{transition-delay:1s}.go .d4{transition-delay:1.15s}
 
-/* marquee */
-.marq{background:var(--deep);color:var(--mint);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-10px -20px 0;position:relative;z-index:3}
-.marq div{display:flex;gap:50px;width:max-content;animation:marq 30s linear infinite;font:700 1.2rem var(--sans);white-space:nowrap}
-.marq span::before{content:"✦";margin-inline-end:50px;color:var(--mint2)}
+.pic{position:relative;perspective:1400px}
+.frame{border-radius:240px 240px var(--r) var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--mint);clip-path:inset(100% 0 0 0 round 240px 240px 28px 28px);transition:clip-path 1.5s .3s var(--ease),transform .25s}
+.go .frame{clip-path:inset(0 0 0 0 round 240px 240px 28px 28px)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.35);transition:transform 2.2s .3s var(--ease)}
+.go .frame img{transform:scale(1.04)}
+.chip{position:absolute;background:rgba(255,250,240,.92);backdrop-filter:blur(8px);border-radius:20px;padding:13px 17px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.9rem;z-index:3;opacity:0;transform:scale(.6);transition:opacity .6s,transform .8s var(--spring)}
+.go .chip{opacity:1;transform:none}
+.chip>div{animation:bob 5s ease-in-out infinite}
+.chip strong{display:block;font:900 1.35rem var(--serif);color:var(--deep);line-height:1.05}
+.chip .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--mint);font-size:1.25rem;flex:none}
+.c1{top:12%;right:-34px;transition-delay:1.5s!important}.c2{bottom:20%;left:-40px;transition-delay:1.7s!important}.c3{bottom:-18px;right:14%;transition-delay:1.9s!important}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.ring{position:absolute;inset:-26px;border:2px dashed var(--mint2);border-radius:260px 260px 44px 44px;z-index:-1;animation:spin 50s linear infinite;opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spark{width:150px;height:44px}
+.spark path{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 2s 2s var(--ease)}
+.go .spark path{stroke-dashoffset:0}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8rem;color:var(--soft)}
+.scroll-hint i{width:24px;height:38px;border:2px solid var(--soft);border-radius:14px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;border-radius:2px;background:var(--soft);transform:translateX(-50%);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translate(-50%,14px);opacity:0}}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr}.pic{max-width:430px;margin:20px auto 0}.c1{right:-8px}.c2{left:-8px}.ring,.scroll-hint{display:none}}
+
+/* ============ MARQUEE ============ */
+.mq-wrap{overflow-x:clip;padding:20px 0;margin:-20px 0;position:relative;z-index:4}
+.marq{background:var(--deep);color:var(--mint);overflow:hidden;padding:16px 0;transform:rotate(-1.6deg) scale(1.04);position:relative;z-index:4;margin-top:-20px}
+.marq.alt{background:var(--mint2);color:var(--deep);transform:rotate(1.4deg) scale(1.04);margin-top:-46px;z-index:3}
+.mrow{display:flex;gap:40px;width:max-content;animation:marq 36s linear infinite;font:900 1.5rem var(--serif);white-space:nowrap;align-items:center}
+.marq.alt .mrow{animation-direction:reverse;font:700 1.1rem var(--sans)}
+.mrow span{display:flex;align-items:center;gap:40px}
+.mrow span::after{content:"✦";color:var(--mint2);font-size:1rem}
+.marq.alt .mrow span::after{color:var(--deep)}
+.mrow img{width:90px;height:50px;object-fit:cover;border-radius:999px}
 @keyframes marq{to{transform:translateX(50%)}}
 
-section{position:relative;padding:120px 0}
-.eyebrow{font-weight:700;color:var(--green);letter-spacing:.08em;font-size:.9rem;margin-bottom:14px;display:block}
-.h2{font-size:clamp(2.1rem,4.4vw,3.6rem);color:var(--deep);max-width:16em}
-.sub{color:var(--soft);font-size:1.15rem;max-width:38em;margin-top:18px}
-
+/* ============ SECTIONS ============ */
+section{position:relative;padding:130px 0;overflow-x:clip}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-weight:700;color:var(--green);letter-spacing:.06em;font-size:.92rem;margin-bottom:16px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.h2{font-size:clamp(2.2rem,4.6vw,3.9rem);color:var(--deep);max-width:15em}
+.sub{color:var(--soft);font-size:1.16rem;max-width:38em;margin-top:20px}
+.center{text-align:center}.center .h2,.center .sub{margin-inline:auto}
+/* split words */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sp .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.sp.on .w>span{transform:none}
 /* reveal */
-.rv{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv.l{transform:translateX(60px)}.rv.r{transform:translateX(-60px)}.rv.s{transform:scale(.88)}
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.l{transform:translateX(70px)}.rv.r{transform:translateX(-70px)}.rv.s{transform:scale(.86)}
 .rv.on{opacity:1;transform:none}
+.imgrev{overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
+.imgrev img{transform:scale(1.3);transition:transform 1.8s var(--ease)}
+.imgrev.on{clip-path:inset(0 0 0 0)}.imgrev.on img{transform:scale(1)}
 
-/* pain */
-.pain{background:var(--milk)}
-.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:10px}
-.pain-list{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
-.pain-list li{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;transition:transform .4s var(--ease),background .4s}
-.pain-list li:hover{transform:translateX(-8px);background:var(--mint)}
-.pain-list li::before{content:"✕";flex:none;width:28px;height:28px;border-radius:50%;background:#f1d3c4;color:#9a4a2c;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
-.quote-big{font:900 clamp(1.6rem,2.8vw,2.3rem)/1.3 var(--serif);color:var(--deep)}
-.quote-big em{font-style:normal;background:linear-gradient(transparent 60%,var(--mint) 60%)}
-.stack{position:relative;aspect-ratio:1}
-.stack img{position:absolute;border-radius:var(--r);box-shadow:var(--shadow);object-fit:cover}
-.stack img:first-child{width:72%;height:72%;top:0;right:0}
-.stack img:last-child{width:58%;height:58%;bottom:0;left:0;border:8px solid var(--milk)}
-@media(max-width:900px){.pain-grid{grid-template-columns:1fr}}
+/* ============ ABOUT GILI ============ */
+.about{background:var(--milk);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.portrait{position:relative}
+.portrait .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);position:relative}
+.portrait .ph img{width:100%;height:100%;object-fit:cover}
+.portrait .ph2{position:absolute;width:52%;aspect-ratio:1;bottom:-50px;left:-50px;border-radius:50%;overflow:hidden;border:10px solid var(--milk);box-shadow:var(--shadow)}
+.portrait .ph2 img{width:100%;height:100%;object-fit:cover}
+.badge-rot{position:absolute;top:-40px;right:-40px;width:150px;height:150px;z-index:2}
+.badge-rot svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge-rot text{font:700 13.5px var(--sans);fill:var(--deep);letter-spacing:2px}
+.badge-rot b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem}
+.about h2 .nm{color:var(--green)}
+.about p.story{font-size:1.15rem;color:var(--soft);margin-top:22px}
+.about p.story b{color:var(--deep)}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.creds span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.45em 1em;font-size:.92rem;font-weight:500;display:flex;gap:.5em;align-items:center;transition:transform .4s var(--spring),background .3s}
+.creds span:hover{transform:translateY(-4px) rotate(-2deg);background:var(--mint)}
+.sig{width:220px;height:80px;margin-top:26px}
+.sig path{fill:none;stroke:var(--deep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.6s var(--ease)}
+.sig.on path{stroke-dashoffset:0}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.mini-stats div{background:var(--cream);border-radius:20px;padding:18px;text-align:center}
+.mini-stats strong{display:block;font:900 2.3rem/1 var(--serif);color:var(--deep)}
+.mini-stats span{font-size:.88rem;color:var(--soft)}
+@media(max-width:940px){.about-grid{grid-template-columns:1fr;gap:90px}.portrait{max-width:460px;margin-inline:auto}.badge-rot{right:-10px;width:120px;height:120px}}
 
-/* turn */
-.turn{text-align:center;background:var(--deep);color:var(--milk);overflow:hidden;padding:140px 0}
-.turn h2{font-size:clamp(2.2rem,5vw,4.2rem);max-width:14em;margin-inline:auto}
-.turn h2 .w{display:inline-block;opacity:.15;transition:opacity .5s}
-.turn h2 .w.on{opacity:1}
-.turn p{color:#cfe6cb;max-width:36em;margin:28px auto 0;font-size:1.2rem}
-.turn .orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(166,220,160,.25),transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.25)}}
+/* ============ BEFORE / AFTER ============ */
+.ba-sec{background:var(--deep);color:var(--milk);overflow:hidden}
+.ba-sec .h2{color:var(--milk)}.ba-sec .sub{color:#cfe6cb}.ba-sec .eyebrow{color:var(--mint2)}
+.ba{position:relative;margin-top:60px;border-radius:32px;overflow:hidden;height:min(620px,80vh);user-select:none;touch-action:pan-y;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.ba .layer{position:absolute;inset:0}
+.ba .layer img{width:100%;height:100%;object-fit:cover}
+.ba .before img{filter:grayscale(1) brightness(.55) contrast(1.1)}
+.ba .after img{filter:saturate(1.15) brightness(.8)}
+.ba .before{clip-path:inset(0 0 0 var(--p,50%))}
+.ba ul{position:absolute;top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:12px;width:min(360px,38%)}
+.ba .before ul{right:5%}.ba .after ul{left:5%}
+.ba li{background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px 16px;font-size:1rem;display:flex;gap:10px;align-items:flex-start}
+.ba .after li{background:rgba(255,250,240,.88);color:var(--deep);border-color:transparent;font-weight:500}
+.ba .lbl{position:absolute;top:24px;font:900 1.6rem var(--serif);padding:.2em .8em;border-radius:999px}
+.ba .before .lbl{right:24px;background:rgba(0,0,0,.45)}.ba .after .lbl{left:24px;background:var(--mint2);color:var(--deep)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:var(--milk);transform:translateX(-50%);pointer-events:none;z-index:3}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--milk);color:var(--deep);display:grid;place-items:center;font-size:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(-50%,-50%) scale(1.12)}}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;direction:ltr}
+@media(max-width:760px){.ba{height:640px}.ba ul{width:44%;gap:8px}.ba li{font-size:.82rem;padding:8px 10px}.ba .lbl{font-size:1.1rem;top:14px}}
 
-/* why */
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
-.card{background:var(--milk);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d}
-.card:hover{box-shadow:var(--shadow)}
-.card::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:var(--mint);top:-100px;left:-100px;opacity:0;transition:opacity .5s,transform .6s var(--ease)}
-.card:hover::before{opacity:.7;transform:scale(1.6)}
-.card>*{position:relative}
-.card .n{font:900 3.2rem var(--serif);color:var(--mint2);line-height:1}
-.card h3{font-size:1.5rem;margin:14px 0 10px;color:var(--deep)}
+/* ============ WHY (stacked cards) ============ */
+.why-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.why-side{position:sticky;top:130px}
+.why-side .btn{margin-top:30px}
+.stack{display:grid;gap:26px}
+.card{position:sticky;top:calc(120px + var(--k)*18px);background:var(--milk);border:1px solid var(--line);border-radius:var(--r);padding:38px 36px;box-shadow:0 -10px 40px -20px rgba(31,74,51,.25);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;transform-origin:top center;transition:transform .3s,filter .3s}
+.card .n{font:900 3.4rem/1 var(--serif);color:transparent;-webkit-text-stroke:2px var(--green)}
+.card h3{font-size:1.65rem;color:var(--deep);margin-bottom:10px}
 .card p{color:var(--soft)}
-@media(max-width:900px){.why-grid{grid-template-columns:1fr}}
+.card .em{font-size:2.6rem;grid-row:span 2}
+.card:nth-child(2n){background:#fbf5e7}.card:nth-child(3n){background:#f1f8ec}
+@media(max-width:940px){.why-wrap{grid-template-columns:1fr}.why-side{position:static}.card{grid-template-columns:1fr;padding:30px 26px}}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px;text-align:center}
-.stat strong{display:block;font:900 clamp(2.6rem,5vw,4rem) var(--serif);color:var(--deep);line-height:1}
-.stat span{color:var(--soft);font-size:.98rem}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:40px}}
+/* ============ FIT / NOT FIT ============ */
+.fit{background:linear-gradient(180deg,var(--cream),var(--mint) 140%)}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:60px}
+.fbox{border-radius:32px;padding:44px 40px;position:relative;overflow:hidden}
+.fbox.yes{background:var(--deep);color:var(--milk)}
+.fbox.no{background:var(--milk);border:1px solid var(--line)}
+.fbox h3{font-size:2rem;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.fbox h3 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;flex:none}
+.yes h3 .ic{background:var(--mint2);color:var(--deep)}.no h3 .ic{background:#f1d3c4;color:#9a4a2c}
+.fbox ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.fbox li{display:flex;gap:14px;align-items:flex-start;opacity:0;transform:translateX(30px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i)*110ms)}
+.fbox.on li{opacity:1;transform:none}
+.fbox li::before{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:3px}
+.yes li::before{content:"✓";background:var(--mint2);color:var(--deep)}
+.no li::before{content:"✕";background:#f1d3c4;color:#9a4a2c}
+.no li{color:var(--soft)}
+.fbox .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(166,220,160,.3),transparent 70%);top:-100px;left:-100px;animation:float 12s ease-in-out infinite}
+.fit-note{margin-top:26px;text-align:center;color:var(--soft);font-size:.95rem}
+@media(max-width:860px){.fit-grid{grid-template-columns:1fr}.fbox{padding:34px 26px}}
 
-/* steps */
-.steps{background:linear-gradient(180deg,var(--cream) 0%,var(--mint) 100%)}
-.timeline{position:relative;margin-top:70px;display:grid;gap:50px}
-.timeline::before{content:"";position:absolute;right:31px;top:0;bottom:0;width:3px;background:var(--line);border-radius:3px}
-.timeline .fill{position:absolute;right:31px;top:0;width:3px;background:var(--green);border-radius:3px;height:0;transition:height .2s linear}
-.step{display:grid;grid-template-columns:66px 1fr;gap:26px;align-items:start}
-.step .dot{width:66px;height:66px;border-radius:50%;background:var(--milk);border:3px solid var(--line);display:grid;place-items:center;font:900 1.5rem var(--serif);color:var(--deep);position:relative;z-index:2;transition:background .5s,border-color .5s,transform .5s var(--ease)}
-.step.on .dot{background:var(--green);border-color:var(--green);color:var(--milk);transform:scale(1.1)}
-.step h3{font-size:1.6rem;color:var(--deep);margin:8px 0 8px}
-.step p{color:var(--soft);max-width:40em}
+/* ============ MEN / WOMEN PANELS ============ */
+.panels{display:flex;gap:18px;height:600px;margin-top:60px}
+.panel{flex:1;position:relative;border-radius:32px;overflow:hidden;transition:flex 1s var(--ease);cursor:pointer;color:var(--milk)}
+.panel.act{flex:2.1}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.panel:hover img{transform:scale(1.06)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,35,24,.92) 0%,rgba(15,35,24,.35) 55%,rgba(15,35,24,.1) 100%)}
+.panel .pc{position:absolute;bottom:0;inset-inline:0;padding:36px;z-index:2}
+.panel h3{font-size:clamp(2rem,3.4vw,3rem)}
+.panel .tg{display:inline-block;background:var(--mint2);color:var(--deep);font-weight:700;font-size:.85rem;padding:.3em .9em;border-radius:999px;margin-bottom:14px}
+.panel ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .9s var(--ease),opacity .6s}
+.panel.act ul{max-height:340px;opacity:1}
+.panel li{display:flex;gap:10px}.panel li::before{content:"✦";color:var(--mint2)}
+.panel .btn{margin-top:20px;opacity:0;transform:translateY(20px);transition:opacity .5s .3s,transform .6s .3s var(--ease)}
+.panel.act .btn{opacity:1;transform:none}
+@media(max-width:860px){.panels{flex-direction:column;height:auto}.panel{min-height:300px;flex:none!important}.panel ul{max-height:none;opacity:1}.panel .btn{opacity:1;transform:none}}
 
-/* gallery strip */
-.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:60px;height:380px}
-.strip figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.strip figure:hover img{transform:scale(1.08)}
-.strip figcaption{position:absolute;bottom:16px;right:16px;background:rgba(255,250,240,.92);padding:.45em 1em;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--deep)}
-@media(max-width:760px){.strip{grid-template-columns:1fr;height:auto}.strip figure{height:240px}}
+/* ============ HORIZONTAL STEPS ============ */
+.hs{height:420vh;padding:0;background:var(--deeper);color:var(--milk)}
+.hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:50px}
+.hs-head{width:min(1200px,92vw);margin-inline:auto;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hs-head .h2{color:var(--milk)}.hs-head .eyebrow{color:var(--mint2)}
+.hs-count{font:900 4rem/1 var(--serif);color:var(--mint2)}
+.hs-count small{font-size:1.4rem;color:rgba(255,255,255,.4)}
+.hs-track{display:flex;gap:28px;width:max-content;padding-inline:4vw;will-change:transform}
+.hstep{width:min(560px,80vw);height:min(440px,52vh);border-radius:32px;overflow:hidden;position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;background:#1f4a33}
+.hstep img{width:100%;height:100%;object-fit:cover}
+.hstep .tx{padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.hstep .big{font:900 5.5rem/1 var(--serif);color:transparent;-webkit-text-stroke:2px var(--mint2)}
+.hstep h3{font-size:1.7rem;margin-bottom:10px}
+.hstep p{color:#cfe6cb;font-size:1rem}
+.hstep.wide{width:min(700px,86vw);grid-template-columns:1fr;background:var(--mint2);color:var(--deep);place-items:center;text-align:center;padding:40px}
+.hstep.wide h3{font-size:clamp(2rem,3.6vw,3rem)}
+.hs-bar{width:min(1200px,92vw);margin-inline:auto;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.hs-bar i{display:block;height:100%;width:0;background:var(--mint2);margin-inline-start:0}
+@media(max-width:860px){.hs{height:auto;padding:110px 0}.hs-sticky{position:static;height:auto}.hs-track{flex-direction:column;width:auto;padding:0 4vw;transform:none!important}.hstep{width:100%;height:auto;grid-template-columns:1fr}.hstep img{height:200px}.hs-bar,.hs-count{display:none}}
 
-/* testimonials */
-.testi{overflow:hidden}
-.t-track{display:flex;gap:22px;margin-top:60px;width:max-content;animation:tscroll 55s linear infinite}
-.t-track:hover{animation-play-state:paused}
-@keyframes tscroll{to{transform:translateX(50%)}}
-.t{width:360px;flex:none;background:var(--milk);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
+/* ============ PACKAGES ============ */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;align-items:stretch}
+.plan{background:var(--milk);border:1px solid var(--line);border-radius:32px;padding:38px 32px;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),box-shadow .5s}
+.plan:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.plan.hot{background:var(--deep);color:var(--milk);border:0;transform:scale(1.04);z-index:2}
+.plan.hot:hover{transform:scale(1.04) translateY(-10px)}
+.plan.hot::before{content:"";position:absolute;inset:-3px;border-radius:35px;background:conic-gradient(from var(--a),var(--mint2),var(--sun),var(--green),var(--mint2));z-index:-1;animation:rot 4s linear infinite}
+@keyframes rot{to{--a:360deg}}
+.plan .pop{position:absolute;top:-16px;right:50%;transform:translateX(50%);background:var(--sun);color:var(--deep);font-weight:900;font-size:.85rem;padding:.4em 1.2em;border-radius:999px;white-space:nowrap;animation:bob 3s ease-in-out infinite}
+.plan h3{font-size:1.8rem}
+.plan .dur{color:var(--soft);font-size:.95rem;margin-top:4px}
+.plan.hot .dur,.plan.hot li{color:#cfe6cb}
+.price{font:900 3.2rem/1 var(--serif);margin:26px 0 4px;color:var(--deep);display:flex;align-items:baseline;gap:6px}
+.plan.hot .price{color:var(--mint2)}
+.price small{font:500 1rem var(--sans);color:var(--soft)}
+.plan.hot .price small{color:#cfe6cb}
+.per{font-size:.9rem;color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:.98rem}
+.plan li::before{content:"✓";color:var(--green);font-weight:900}
+.plan.hot li::before{color:var(--mint2)}
+.plan .btn{width:100%}
+.plans-note{text-align:center;margin-top:34px;color:var(--soft);font-size:.95rem}
+.guar{display:flex;align-items:center;justify-content:center;gap:14px;margin:50px auto 0;background:var(--milk);border:1px dashed var(--green);border-radius:24px;padding:20px 26px;max-width:720px}
+.guar .sh{font-size:2.4rem;animation:bob 3s ease-in-out infinite}
+@media(max-width:940px){.plans{grid-template-columns:1fr;max-width:480px;margin-inline:auto}.plan.hot{transform:none}.plan.hot:hover{transform:translateY(-10px)}}
+
+/* ============ CALCULATOR ============ */
+.calc-sec{background:var(--milk)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;background:var(--cream);border:1px solid var(--line);border-radius:36px;padding:44px;box-shadow:var(--shadow)}
+.field{display:grid;gap:8px;margin-bottom:22px}
+.field label{font-weight:700;color:var(--deep);display:flex;justify-content:space-between}
+.field label output{font:900 1.3rem var(--serif);color:var(--green)}
+input[type=range].rng{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:linear-gradient(to left,var(--green) var(--f,50%),var(--line) var(--f,50%));outline:none;direction:rtl}
+input[type=range].rng::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--deep);border:5px solid var(--milk);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:grab;transition:transform .2s}
+input[type=range].rng::-webkit-slider-thumb:active{transform:scale(1.2)}
+input[type=range].rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--deep);border:5px solid var(--milk);cursor:grab}
+.gauge{position:relative;text-align:center}
+.gauge svg{width:100%;max-width:360px}
+.gauge .arc{fill:none;stroke-width:22;stroke-linecap:round}
+.gauge .needle{transition:transform 1s var(--spring);transform-origin:180px 180px}
+.gauge .val{font:900 3.4rem/1 var(--serif);color:var(--deep);margin-top:-30px}
+.gauge .cat{display:inline-block;margin-top:10px;padding:.3em 1em;border-radius:999px;font-weight:700;background:var(--mint);color:var(--deep);transition:background .4s}
+.calc-out{margin-top:24px;background:var(--milk);border-radius:22px;padding:22px;font-size:1.05rem}
+.calc-out b{color:var(--deep);font-size:1.25rem}
+.calc small{display:block;color:var(--soft);font-size:.8rem;margin-top:12px}
+@media(max-width:860px){.calc{grid-template-columns:1fr;padding:28px 22px}}
+
+/* ============ WHATSAPP CHAT DEMO ============ */
+.chat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.phone{width:min(360px,88vw);margin-inline:auto;background:#111;border-radius:48px;padding:12px;box-shadow:0 50px 90px -30px rgba(31,74,51,.55);position:relative;transform:rotate(-3deg);transition:transform .8s var(--ease)}
+.phone:hover{transform:rotate(0) scale(1.02)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#111;border-radius:20px;z-index:3}
+.screen{border-radius:38px;overflow:hidden;background:#efe7dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.4' fill='%23d9cdb8'/%3E%3C/svg%3E");height:620px;display:flex;flex-direction:column}
+.wa-top{background:#075e54;color:#fff;padding:46px 16px 12px;display:flex;align-items:center;gap:10px}
+.wa-top .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none}
+.wa-top .av img{width:100%;height:100%;object-fit:cover}
+.wa-top b{display:block;font-size:1rem;line-height:1.2}.wa-top small{font-size:.75rem;opacity:.8}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.m{max-width:82%;padding:8px 11px 6px;border-radius:12px;font-size:.88rem;line-height:1.45;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(16px) scale(.94);transition:opacity .4s,transform .5s var(--spring);display:none}
+.m.show{display:block}.m.in{opacity:1;transform:none}
+.m.me{align-self:flex-start;background:#dcf8c6}
+.m.her{align-self:flex-end;background:#fff}
+.m time{display:block;font-size:.65rem;color:#8a8a8a;text-align:left;margin-top:2px}
+.typing{align-self:flex-end;background:#fff;border-radius:12px;padding:10px 14px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9a9a9a;animation:dots 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+.chat-list li{display:flex;gap:16px;align-items:flex-start}
+.chat-list .ic{width:50px;height:50px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:1.4rem;flex:none}
+.chat-list b{display:block;color:var(--deep);font-size:1.1rem}
+.chat-list span{color:var(--soft)}
+@media(max-width:900px){.chat-wrap{grid-template-columns:1fr}}
+
+/* ============ TESTIMONIALS ============ */
+.testi{background:var(--milk);overflow:hidden}
+.t-rows{display:grid;gap:22px;margin-top:60px}
+.t-track{display:flex;gap:22px;width:max-content;animation:marq 70s linear infinite}
+.t-track.rev{animation-direction:reverse;animation-duration:80s}
+.t-rows:hover .t-track{animation-play-state:paused}
+.t{width:380px;flex:none;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease),background .4s}
+.t:hover{transform:translateY(-6px) rotate(-1deg);background:#fff}
 .t p{font-size:1.02rem}
+.t .top{display:flex;justify-content:space-between;align-items:center}
 .t .who{display:flex;gap:12px;align-items:center;margin-top:auto}
-.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:900 1.1rem var(--serif);color:var(--deep);flex:none}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:900 1.15rem var(--serif);color:var(--deep);flex:none}
 .t .who small{display:block;color:var(--soft)}
-.t .res{align-self:flex-start;background:var(--mint);color:var(--deep);font-weight:700;padding:.25em .9em;border-radius:999px;font-size:.88rem}
-.note{font-size:.85rem;color:var(--soft);margin-top:24px;text-align:center}
+.t .res{background:var(--deep);color:var(--mint2);font-weight:700;padding:.25em .9em;border-radius:999px;font-size:.86rem}
+.note{font-size:.85rem;color:var(--soft);margin-top:28px;text-align:center}
 
-/* quiz */
-.quiz{background:var(--milk)}
-.qbox{max-width:720px;margin:50px auto 0;background:var(--cream);border:1px solid var(--line);border-radius:32px;padding:40px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.qbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:28px}
-.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint2),var(--green));transition:width .6s var(--ease)}
-.qq{display:none;animation:qin .6s var(--ease)}
-.qq.on{display:block}
-@keyframes qin{from{opacity:0;transform:translateX(-40px)}}
-.qq h3{font-size:1.7rem;color:var(--deep);margin-bottom:22px}
-.opts{display:grid;gap:12px}
-.opts button{all:unset;cursor:pointer;background:var(--milk);border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-weight:500;transition:all .3s var(--ease)}
-.opts button:hover{border-color:var(--green);transform:translateX(-6px)}
-.opts button:focus-visible{outline:3px solid var(--green)}
-.qres h3{font-size:2rem}
-.qres p{color:var(--soft);margin:14px 0 26px}
-
-/* faq */
-.faq-list{max-width:820px;margin:50px auto 0;display:grid;gap:14px}
-details{background:var(--milk);border:1px solid var(--line);border-radius:20px;padding:0 26px;transition:background .4s}
-details[open]{background:#fff}
-summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:20px}
+/* ============ FAQ ============ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.faq-side{position:sticky;top:130px}
+.faq-list{display:grid;gap:14px}
+details{background:var(--milk);border:1px solid var(--line);border-radius:22px;padding:0 26px;transition:background .4s,border-color .4s}
+details[open]{background:#fff;border-color:var(--mint2)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:20px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:900 1.6rem/1 var(--serif);color:var(--green);transition:transform .4s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font:900 1.4rem/1 var(--serif);color:var(--deep);transition:transform .5s var(--spring),background .3s}
+details[open] summary::after{transform:rotate(135deg);background:var(--mint2)}
+details .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+details[open] .ans{grid-template-rows:1fr}
+details .ans>div{overflow:hidden}
 details p{padding-bottom:22px;color:var(--soft)}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:40px}.faq-side{position:static}}
 
-/* final */
-.final{padding:0 0 120px}
-.final .box{background:var(--deep);color:var(--milk);border-radius:40px;padding:80px 50px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
-.final h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
-.final p{color:#cfe6cb;margin:18px 0 0}
-.final .blob{opacity:.25}
-form{display:grid;gap:12px;position:relative;z-index:2}
-input{font:inherit;padding:16px 20px;border-radius:16px;border:2px solid transparent;background:var(--milk);color:var(--ink);transition:border-color .3s}
-input:focus{outline:0;border-color:var(--mint2)}
-.consent{display:flex;gap:10px;font-size:.85rem;color:#cfe6cb;align-items:flex-start}
-.consent input{width:18px;height:18px;padding:0;margin-top:4px;accent-color:var(--green)}
-.final .btn-main{background:var(--mint2);color:var(--deep);justify-content:center}
-.timer{display:flex;gap:10px;margin-top:26px}
-.timer div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 14px;text-align:center;min-width:64px}
+/* ============ CONTACT ============ */
+.contact{padding:40px 0 130px}
+.cbox{position:relative;border-radius:44px;overflow:hidden;color:var(--milk);background:var(--deep)}
+.cbox .bg{position:absolute;inset:0}
+.cbox .bg img{width:100%;height:120%;object-fit:cover;opacity:.32}
+.cbox .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(22,54,38,.96) 30%,rgba(22,54,38,.7))}
+.cin{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:60px;padding:80px 60px}
+.cin h2{font-size:clamp(2.3rem,4.6vw,3.8rem)}
+.cin h2 em{font-style:normal;color:var(--mint2)}
+.cin>div>p{color:#cfe6cb;margin-top:18px;font-size:1.12rem}
+.cards{display:grid;gap:12px;margin-top:34px}
+.ccard{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 18px;text-decoration:none;transition:background .3s,transform .4s var(--ease)}
+a.ccard:hover{background:rgba(255,255,255,.14);transform:translateX(-6px)}
+.ccard .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--mint2);color:var(--deep);flex:none;font-size:1.3rem}
+.ccard .ic.wa{background:var(--wa);color:#fff}
+.ccard small{display:block;color:#a9c9a5;font-size:.82rem}
+.ccard b{font-size:1.12rem;direction:ltr;unicode-bidi:isolate}
+.ccard b.he{direction:rtl}
+.timer{display:flex;gap:10px;margin-top:30px}
+.timer div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;text-align:center;min-width:64px}
 .timer b{display:block;font:900 1.6rem var(--serif)}
-.timer small{color:#cfe6cb}
-@media(max-width:900px){.final .box{grid-template-columns:1fr;padding:56px 26px}}
+.timer small{color:#cfe6cb;font-size:.8rem}
+form.lead{background:var(--milk);color:var(--ink);border-radius:32px;padding:36px;display:grid;gap:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+form.lead h3{color:var(--deep);font-size:1.7rem}
+form.lead>p{color:var(--soft);font-size:.95rem;margin-top:-6px}
+.fl{position:relative}
+.fl input,.fl textarea,.fl select{width:100%;font:inherit;padding:22px 18px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);transition:border-color .3s,box-shadow .3s;resize:vertical}
+.fl textarea{min-height:110px}
+.fl label{position:absolute;right:18px;top:16px;color:var(--soft);pointer-events:none;transition:all .25s var(--ease);font-size:1rem}
+.fl input:focus,.fl textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 5px rgba(95,174,106,.15)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{top:6px;font-size:.75rem;color:var(--green);font-weight:700}
+.fl.err input{border-color:#c4643f;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;border:2px solid var(--line);border-radius:999px;padding:.4em 1em;font-size:.9rem;font-weight:500;transition:all .3s var(--ease);background:#fff}
+.chips input:checked+label{background:var(--deep);color:var(--milk);border-color:var(--deep)}
+.chips input:focus-visible+label{outline:3px solid var(--green)}
+.gl{font-weight:700;font-size:.9rem;color:var(--deep);margin-bottom:-4px}
+.consent{display:flex;gap:10px;font-size:.84rem;color:var(--soft);align-items:flex-start}
+.consent input{width:18px;height:18px;margin-top:4px;accent-color:var(--green);flex:none}
+.linkbtn{all:unset;cursor:pointer;text-decoration:underline;color:var(--deep);font-weight:500}
+.sbtns{display:grid;grid-template-columns:1fr auto;gap:10px}
+.ok{text-align:center;padding:40px 10px}
+.ok .em{font-size:3.6rem;animation:bob 2s infinite}
+.ok h3{margin:10px 0}
+@media(max-width:940px){.cin{grid-template-columns:1fr;padding:56px 22px}form.lead{padding:26px 20px}.row2,.sbtns{grid-template-columns:1fr}}
 
-footer{border-top:1px solid var(--line);padding:40px 0 110px;font-size:.9rem;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer button{all:unset;cursor:pointer;text-decoration:underline;margin-inline-start:18px}
-.disc{flex-basis:100%;font-size:.8rem;line-height:1.6;margin-top:10px}
+/* ============ FOOTER ============ */
+footer{padding:50px 0 120px;font-size:.92rem;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer nav{position:static;padding:0}
+footer .lg{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
+.big-name{font:900 clamp(5rem,22vw,18rem)/.8 var(--serif);color:transparent;-webkit-text-stroke:2px var(--line);text-align:center;margin-top:60px;user-select:none;letter-spacing:-.03em}
+.disc{flex-basis:100%;font-size:.8rem;line-height:1.65;margin-top:8px}
 
-/* sticky mobile cta + toast */
-.sticky{position:fixed;bottom:16px;inset-inline:16px;z-index:40;display:none}
-.sticky .btn{width:100%;justify-content:center}
-@media(max-width:760px){.sticky{display:block;transform:translateY(140%);transition:transform .5s var(--ease)}.sticky.on{transform:none}}
-.toast{position:fixed;bottom:24px;left:24px;z-index:45;background:var(--milk);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.9rem;transform:translateX(-140%);transition:transform .6s var(--ease);max-width:320px}
-.toast.on{transform:none}
-@media(max-width:760px){.toast{display:none}}
+/* ============ FLOATING ============ */
+.fab{position:fixed;bottom:22px;left:22px;z-index:55;display:flex;align-items:center;gap:12px}
+.fab a{width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.7);position:relative;transition:transform .4s var(--spring)}
+.fab a:hover{transform:scale(1.12) rotate(-8deg)}
+.fab a::before,.fab a::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ripple 2.4s infinite}
+.fab a::after{animation-delay:1.2s}
+@keyframes ripple{to{transform:scale(1.8);opacity:0}}
+.fab svg{width:34px;height:34px;fill:#fff}
+.fab .bub{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:12px 16px;box-shadow:var(--shadow);font-size:.9rem;max-width:230px;opacity:0;transform:translateX(-14px) scale(.9);transform-origin:left bottom;transition:all .5s var(--spring);pointer-events:none}
+.fab .bub.on{opacity:1;transform:none;pointer-events:auto}
+.fab .bub b{color:var(--deep)}
+.fab .bub button{all:unset;cursor:pointer;float:left;margin-right:8px;color:var(--soft)}
+.dot{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#e74c3c;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.sticky{position:fixed;bottom:14px;right:14px;left:96px;z-index:40;display:none}
+.sticky .btn{width:100%;padding:1.05em}
+@media(max-width:760px){.sticky{display:block;transform:translateY(160%);transition:transform .5s var(--ease)}.sticky.on{transform:none}.fab{bottom:14px;left:14px}.fab a{width:60px;height:60px}.fab .bub{display:none}}
 
-/* cookies + modal */
-.cookie{position:fixed;bottom:20px;right:20px;z-index:70;max-width:440px;background:var(--milk);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .7s var(--ease)}
+/* ============ COOKIES / MODALS ============ */
+.cookie{position:fixed;bottom:20px;right:20px;z-index:70;max-width:440px;background:var(--milk);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.35);transform:translateY(170%);transition:transform .7s var(--ease)}
 .cookie.on{transform:none}
 .cookie h4{margin:0 0 8px;font:900 1.2rem var(--serif);color:var(--deep)}
 .cookie p{font-size:.9rem;color:var(--soft);margin-bottom:16px}
-.cookie .row{display:flex;flex-wrap:wrap;gap:10px}
+.cookie .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cookie .btn{padding:.65em 1.2em;font-size:.9rem}
 .cookie label{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
 .cookie .prefs{display:none;margin-bottom:14px}.cookie.more .prefs{display:block}
-.linkbtn{all:unset;cursor:pointer;text-decoration:underline;color:var(--deep);font-weight:500}
-@media(max-width:520px){.cookie{inset-inline:12px;right:12px;bottom:12px}}
+@media(max-width:520px){.cookie{left:12px;right:12px;bottom:12px;max-width:none}}
 .modal{position:fixed;inset:0;z-index:80;background:rgba(20,35,25,.55);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
 .modal.on{display:grid;animation:fade .3s}
 @keyframes fade{from{opacity:0}}
-.modal .in{background:var(--milk);border-radius:28px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:40px;position:relative}
+.modal .in{background:var(--milk);border-radius:28px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:40px;position:relative;animation:pop .5s var(--spring)}
+@keyframes pop{from{transform:scale(.9) translateY(20px)}}
 .modal h2{color:var(--deep);font-size:2rem;margin-bottom:6px}
 .modal h3{font:700 1.15rem var(--sans);margin:24px 0 6px;color:var(--deep)}
 .modal p,.modal li{color:var(--soft);font-size:.96rem}
-.modal .x{position:sticky;top:0;float:left;all:unset;cursor:pointer;font-size:1.8rem;line-height:1;color:var(--deep)}
-.confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:90;pointer-events:none;animation:fall linear forwards}
+.modal .x{all:unset;cursor:pointer;position:sticky;top:0;float:left;font-size:2rem;line-height:1;color:var(--deep)}
+.confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:1001;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.rv,.fade-in,.ch{opacity:1;transform:none}.imgrev,.frame{clip-path:none}.sp .w>span{transform:none}}
 </style>
 </head>
-<body>
+<body class="lock">
+
+<!-- ======= הגדרות מהירות: שם, טלפון ווטסאפ נמצאים ב-CFG בתחתית הקובץ ======= -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></symbol>
+</svg>
+
+<div id="pre" aria-hidden="true"><div class="pl">
+  <div class="nm"><span>ג</span><span>י</span><span>ל</span><span>י</span></div>
+  <div class="pc">ליווי לירידה במשקל · <span id="pcn">0</span>%</div>
+  <div class="bar"><i id="pbar"></i></div>
+</div></div>
+
+<div class="cur" id="cur"></div><div class="cur2" id="cur2"></div>
 <div id="prog"></div>
-<div id="glow"></div>
 
 <nav id="nav"><div class="wrap">
-  <a href="#top" class="logo"><i></i>קַלָּה</a>
-  <ul><li><a href="#why">למה אצלנו</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#stories">סיפורים</a></li><li><a href="#faq">שאלות</a></li></ul>
-  <a href="#join" class="btn btn-main">לשיחת היכרות</a>
+  <a href="#top" class="logo"><i></i><span>גילי<small>ליווי אישי לירידה במשקל</small></span></a>
+  <ul><li><a href="#about">מי אני</a></li><li><a href="#why">למה אני</a></li><li><a href="#fit">למי זה מתאים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#plans">מסלולים</a></li><li><a href="#stories">המלצות</a></li></ul>
+  <div class="nav-r">
+    <div class="gsw" role="group" aria-label="איך לפנות אליך"><span class="pill"></span><button data-set="f" aria-pressed="true">אישה</button><button data-set="m" aria-pressed="false">גבר</button></div>
+    <a href="#contact" class="btn btn-main mag">לשיחת היכרות</a>
+  </div>
 </div></nav>
 
+<!-- ======= HERO ======= -->
 <header class="hero" id="top">
+  <canvas id="leaves"></canvas>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
     <div>
-      <span class="tag"><b></b> נפתחו 12 מקומות לליווי של דצמבר</span>
-      <h1>
-        <span class="line"><span>להוריד במשקל</span></span>
-        <span class="line"><span>בלי <span class="hl">לשנוא<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 Q 60 2 110 10 T 197 7"/></svg></span> את</span></span>
-        <span class="line"><span><span class="rot" id="rot">הצלחת</span>.</span></span>
-      </h1>
-      <p class="lead">ליווי אישי שמלמד את הגוף והראש לעבוד ביחד. בלי רעב, בלי “מחר מתחילים”, ובלי לוותר על ארוחת שישי עם המשפחה.</p>
-      <div class="cta-row">
-        <a href="#join" class="btn btn-main">אני רוצה להתחיל ←</a>
-        <a href="#quiz" class="btn btn-ghost">בדיקה של 30 שניות</a>
+      <span class="tag fade-in d1"><b></b> נפתחו מקומות לליווי אישי החודש</span>
+      <h1 id="h1"><span class="w1">להוריד</span> <span class="w1">במשקל</span> <span class="w1">בפעם</span> <span class="hl"><span class="w1">האחרונה</span><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 Q 60 2 110 10 T 197 7"/></svg></span><span class="w1">.</span></h1>
+      <p class="lead fade-in d2">אני גילי, ואני מלווה <b>גברים ונשים</b> לירידה במשקל שנשארת. בלי רעב, בלי דיאטות כאסח, ובלי לוותר על החיים. <span data-f="את לא צריכה עוד דיאטה. את צריכה מישהי שתהיה איתך בדרך." data-m="אתה לא צריך עוד דיאטה. אתה צריך מישהי שתהיה איתך בדרך.">את לא צריכה עוד דיאטה. את צריכה מישהי שתהיה איתך בדרך.</span></p>
+      <div class="cta-row fade-in d3">
+        <a href="#contact" class="btn btn-main mag"><span data-f="אני רוצה להתחיל" data-m="אני רוצה להתחיל">אני רוצה להתחיל</span> ←</a>
+        <a class="btn btn-wa mag" data-wa="היי גילי! הגעתי מדף הנחיתה ואשמח לשמוע פרטים על הליווי 🙂" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>דברו איתי בוואטסאפ</a>
       </div>
-      <div class="trust">
-        <div class="faces"><span style="background:#c9ecc4">ש</span><span style="background:#f3dcae">מ</span><span style="background:#e6d0f0">ר</span><span style="background:#cfe3f5">א</span></div>
-        <div><span class="stars">★★★★★</span><br>מאות מתאמנים כבר בדרך</div>
+      <div class="trust fade-in d4">
+        <div class="faces"><span style="background:#c9ecc4">ש</span><span style="background:#f3dcae">א</span><span style="background:#e6d0f0">מ</span><span style="background:#cfe3f5">י</span><span style="background:#fde2cf">+</span></div>
+        <div><span class="stars">★★★★★</span><br>גברים ונשים כבר עשו את השינוי</div>
       </div>
     </div>
-    <div class="pic rv s">
+    <div class="pic">
       <div class="ring"></div>
-      <div class="frame" id="tilt"><img src="media/wl/hero.jpg" alt="אישה מתאמנת בחדר כושר מואר" width="1400" height="933"></div>
-      <div class="chip c1"><span class="ic">🥗</span><div><strong>0</strong>ימים של רעב</div></div>
-      <div class="chip c2"><span class="ic">📉</span><div><strong><bdi dir="ltr">-<span class="count" data-to="7.4">0</span></bdi> ק״ג</strong>ממוצע ב-12 שבועות*</div></div>
+      <div class="frame" id="tilt" data-cur="img"><img src="media/gili/coach.jpg" alt="גילי מלווה מתאמן באימון כושר" width="1400" height="933"></div>
+      <div class="chip c1"><div style="display:flex;gap:12px;align-items:center"><span class="ic">🥗</span><div><strong>0</strong>ימים של רעב</div></div></div>
+      <div class="chip c2"><div><svg class="spark" viewBox="0 0 150 44"><path d="M4 6 C 25 8, 30 14, 48 16 S 75 22, 92 28 S 125 36, 146 38"/></svg><div style="font-size:.82rem;color:var(--soft)">ירידה הדרגתית ובריאה</div></div></div>
+      <div class="chip c3"><div style="display:flex;gap:12px;align-items:center"><span class="ic">💬</span><div><strong>6 ימים</strong>ליווי בשבוע</div></div></div>
     </div>
   </div>
+  <div class="scroll-hint"><i></i>גללו</div>
 </header>
 
-<div class="marq" aria-hidden="true"><div>
-  <span>בלי דיאטות כאסח</span><span>תפריט שמתאים לחיים שלך</span><span>ליווי בוואטסאפ</span><span>בלי רגשות אשם</span><span>תוצאות שנשארות</span><span>אוכל אמיתי</span>
-  <span>בלי דיאטות כאסח</span><span>תפריט שמתאים לחיים שלך</span><span>ליווי בוואטסאפ</span><span>בלי רגשות אשם</span><span>תוצאות שנשארות</span><span>אוכל אמיתי</span>
+<div class="mq-wrap"><div class="marq" aria-hidden="true"><div class="mrow">
+  <span>בלי דיאטות כאסח</span><img src="media/gili/plate.jpg" alt=""><span>לגברים ולנשים</span><img src="media/gili/man-home.jpg" alt=""><span>אוכל אמיתי</span><img src="media/gili/bowl.jpg" alt=""><span>ליווי צמוד בוואטסאפ</span><img src="media/gili/women-home.jpg" alt=""><span>תוצאות שנשארות</span><img src="media/gili/jar.jpg" alt="">
+  <span>בלי דיאטות כאסח</span><img src="media/gili/plate.jpg" alt=""><span>לגברים ולנשים</span><img src="media/gili/man-home.jpg" alt=""><span>אוכל אמיתי</span><img src="media/gili/bowl.jpg" alt=""><span>ליווי צמוד בוואטסאפ</span><img src="media/gili/women-home.jpg" alt=""><span>תוצאות שנשארות</span><img src="media/gili/jar.jpg" alt="">
 </div></div>
+<div class="marq alt" aria-hidden="true"><div class="mrow">
+  <span>אימונים של 20 דקות</span><span>בלי ספירת קלוריות אינסופית</span><span>בלי רגשות אשם</span><span>גם פיצה בשישי</span><span>שיחת היכרות חינם</span>
+  <span>אימונים של 20 דקות</span><span>בלי ספירת קלוריות אינסופית</span><span>בלי רגשות אשם</span><span>גם פיצה בשישי</span><span>שיחת היכרות חינם</span>
+</div></div></div>
 
-<section class="pain">
-  <div class="wrap pain-grid">
+<!-- ======= ABOUT ======= -->
+<section class="about" id="about">
+  <!-- ✏️ להחליף לתמונה האמיתית של גילי: media/gili/gili.jpg -->
+  <div class="wrap about-grid">
+    <div class="portrait rv r">
+      <div class="badge-rot"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#cp">ליווי אישי · גברים ונשים · תוצאות שנשארות · </textPath></text></svg><b>🌿</b></div>
+      <div class="ph imgrev" data-cur="img"><img src="media/gili/gili.jpg" alt="גילי, מלווה בתהליכי ירידה במשקל" loading="lazy"></div>
+      <div class="ph2 imgrev"><img src="media/gili/plate.jpg" alt="צלחת אוכל בריאה וצבעונית" loading="lazy"></div>
+    </div>
     <div>
-      <span class="eyebrow rv">בואי נדבר בכנות</span>
-      <h2 class="h2 rv">את מכירה את התחושה הזאת?</h2>
-      <ul class="pain-list">
-        <li class="rv l">עומדת מול הארון, וכל בגד מרגיש כמו תזכורת.</li>
-        <li class="rv l">ניסית כבר את כל הדיאטות. ירדת. ואז הכל חזר, ועוד קצת.</li>
-        <li class="rv l">מתחילה כל יום ראשון מחדש, ונשברת ביום רביעי בערב.</li>
-        <li class="rv l">מתחמקת מתמונות משפחתיות, כי “אני לא מצטלמת טוב”.</li>
+      <span class="eyebrow rv">נעים להכיר</span>
+      <h2 class="h2 sp">היי, אני <span class="nm">גילי</span>. ואני יודעת בדיוק איך זה מרגיש.</h2>
+      <p class="story rv">גם אני הייתי שם. ניסיתי כל דיאטה שקיימת, ירדתי, עליתי, ושוב התחלתי מההתחלה ביום ראשון. עד שהבנתי ש<b>הבעיה אף פעם לא הייתה כוח הרצון שלי, אלא השיטה.</b></p>
+      <p class="story rv">היום אני מלווה <b>גברים ונשים</b> בכל גיל לבנות דרך חיים שאפשר באמת לחיות איתה. בלי לסבול, בלי להרגיש אשמה על כל ביס, ועם מישהי שזמינה בשבילכם כשקשה.</p>
+      <div class="creds rv">
+        <span>🎓 מאמנת כושר מוסמכת</span><span>🥗 הדרכה תזונתית</span><span>🧠 אימון לשינוי הרגלים</span><span>💪 גברים ונשים</span>
+      </div>
+      <svg class="sig" viewBox="0 0 220 80" aria-label="חתימה: גילי"><path d="M200 30 C 180 10, 150 20, 160 40 S 190 60, 170 64 M140 22 L 136 62 M118 40 C 110 30, 96 34, 100 48 S 118 60, 120 44 L 118 66 C 110 78, 92 70, 96 62 M80 20 L 76 62 M58 36 L 54 62 M58 24 L 58 26 M40 50 C 30 56, 20 60, 8 58"/></svg>
+      <div class="mini-stats rv">
+        <div><strong><span class="count" data-to="8">0</span>+</strong><span>שנות ניסיון</span></div>
+        <div><strong><span class="count" data-to="500">0</span>+</strong><span>מתאמנים ומתאמנות</span></div>
+        <div><strong><span class="count" data-to="6">0</span></strong><span>ימי ליווי בשבוע</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BEFORE / AFTER ======= -->
+<section class="ba-sec">
+  <div class="wrap center">
+    <span class="eyebrow rv">גררו את הפס</span>
+    <h2 class="h2 sp">החיים לפני, והחיים אחרי שמחליטים.</h2>
+    <p class="sub rv">ירידה במשקל זה לא רק מספר על המשקל. זה איך שמרגישים כשקמים בבוקר.</p>
+  </div>
+  <div class="wrap">
+    <div class="ba rv s" id="ba" data-cur="drag">
+      <div class="layer after"><img src="media/gili/sunset.jpg" alt="ריצה בשקיעה" loading="lazy"><span class="lbl">אחרי</span>
+        <ul><li>✨ קמים עם אנרגיה</li><li>👖 הבגדים נסגרים בקלות</li><li>📸 שמחים להיות בתמונות</li><li>🍕 אוכלים בשקט, בלי אשמה</li><li>💚 ביטחון שמרגישים מבפנים</li></ul></div>
+      <div class="layer before"><img src="media/gili/sunset.jpg" alt="" loading="lazy"><span class="lbl">לפני</span>
+        <ul><li>😮‍💨 עייפות כבר בצהריים</li><li>👔 כל בגד מרגיש לוחץ</li><li>🙈 מתחמקים מתמונות</li><li>🍫 נשנושים בלילה ורגשות אשם</li><li>🔁 עוד דיאטה שנגמרת ביום רביעי</li></ul></div>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" id="baR" aria-label="השוואה בין לפני לאחרי">
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHY ME ======= -->
+<section id="why">
+  <div class="wrap why-wrap">
+    <div class="why-side">
+      <span class="eyebrow rv">למה דווקא אני?</span>
+      <h2 class="h2 sp">כי לא אמכור לך עוד תפריט. אבנה איתך דרך.</h2>
+      <p class="sub rv">יש אלפי דיאטות בחינם באינטרנט. מה שאין שם זה מישהי שמכירה אותך, את השגרה שלך ואת הרגעים שבהם קשה, ויודעת להחזיק אותך בדיוק שם.</p>
+      <a href="#contact" class="btn btn-main mag rv">בואו נכיר ←</a>
+    </div>
+    <div class="stack">
+      <div class="card" style="--k:0"><span class="em">🍽️</span><div><div class="n">01</div><h3>תפריט שבאמת אוהבים</h3><p>לא חסה וטונה. אוכל אמיתי שמתאים לטעם שלך, לתקציב ולמשפחה. גם ארוחת שישי, גם מסעדה, גם פיצה.</p></div></div>
+      <div class="card" style="--k:1"><span class="em">💬</span><div><div class="n">02</div><h3>אני איתך, באמת</h3><p>ליווי אישי בוואטסאפ 6 ימים בשבוע. ברגע שבא לוותר, יש למי לכתוב, ומי שעונה זו אני, לא בוט.</p></div></div>
+      <div class="card" style="--k:2"><span class="em">🧠</span><div><div class="n">03</div><h3>עובדים על הראש, לא רק על הצלחת</h3><p>אכילה רגשית, נשנושי לילה, "מחר מתחילים". אנחנו מטפלים בשורש, ולכן התוצאות נשארות.</p></div></div>
+      <div class="card" style="--k:3"><span class="em">⏱️</span><div><div class="n">04</div><h3>בנוי לאנשים עסוקים</h3><p>אימונים של 20 דקות מהבית, בלי ציוד ובלי מנוי. מתאים להורים, לעובדי משמרות ולמי שאין לו דקה.</p></div></div>
+      <div class="card" style="--k:4"><span class="em">⚖️</span><div><div class="n">05</div><h3>מותאם לגברים ולנשים</h3><p>גוף של גבר וגוף של אישה מגיבים אחרת. התוכנית נבנית לפי הגוף שלך, הגיל, ההורמונים ואורח החיים.</p></div></div>
+      <div class="card" style="--k:5"><span class="em">🛡️</span><div><div class="n">06</div><h3>בלי סיכון</h3><p>שיחת היכרות ראשונה חינם. ואם בשבועיים הראשונים זה לא מרגיש נכון, מקבלים את הכסף בחזרה.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FIT / NOT FIT ======= -->
+<section class="fit" id="fit">
+  <div class="wrap center">
+    <span class="eyebrow rv">בכנות מלאה</span>
+    <h2 class="h2 sp">למי זה מתאים, ולמי פחות.</h2>
+    <p class="sub rv">אני עובדת רק עם מי שאני יודעת שאוכל לעזור לו באמת. אז לפני שנדבר, כדאי לבדוק:</p>
+  </div>
+  <div class="wrap fit-grid">
+    <div class="fbox yes rv l"><div class="glow"></div>
+      <h3><span class="ic">✓</span>זה בשבילך אם...</h3>
+      <ul>
+        <li style="--i:0" data-f="נמאס לך מדיאטות שעובדות חודש ואז הכל חוזר" data-m="נמאס לך מדיאטות שעובדות חודש ואז הכל חוזר">נמאס לך מדיאטות שעובדות חודש ואז הכל חוזר</li>
+        <li style="--i:1" data-f="את רוצה תוצאה שנשארת, לא קסם של שבועיים" data-m="אתה רוצה תוצאה שנשארת, לא קסם של שבועיים">את רוצה תוצאה שנשארת, לא קסם של שבועיים</li>
+        <li style="--i:2" data-f="את עסוקה ואין לך שעות לחדר כושר" data-m="אתה עסוק ואין לך שעות לחדר כושר">את עסוקה ואין לך שעות לחדר כושר</li>
+        <li style="--i:3" data-f="את מוכנה לעשות שינויים קטנים, כל יום" data-m="אתה מוכן לעשות שינויים קטנים, כל יום">את מוכנה לעשות שינויים קטנים, כל יום</li>
+        <li style="--i:4" data-f="חשוב לך שמישהי תהיה איתך ותחזיק אותך" data-m="חשוב לך שמישהי תהיה איתך ותחזיק אותך">חשוב לך שמישהי תהיה איתך ותחזיק אותך</li>
+        <li style="--i:5">גברים ונשים מגיל 18 ומעלה, מכל נקודת פתיחה</li>
       </ul>
     </div>
-    <div class="rv r">
-      <div class="stack">
-        <img src="media/wl/walk.jpg" alt="אימון בחדר כושר" loading="lazy">
-        <img src="media/wl/bowl.jpg" alt="קערת אוכל צבעונית ובריאה" loading="lazy">
+    <div class="fbox no rv r">
+      <h3><span class="ic">✕</span>זה פחות מתאים אם...</h3>
+      <ul>
+        <li style="--i:0" data-f="את מחפשת להוריד 10 ק״ג בשבועיים" data-m="אתה מחפש להוריד 10 ק״ג בשבועיים">את מחפשת להוריד 10 ק״ג בשבועיים</li>
+        <li style="--i:1" data-f="את מחפשת כדורים, זריקות או קיצורי דרך" data-m="אתה מחפש כדורים, זריקות או קיצורי דרך">את מחפשת כדורים, זריקות או קיצורי דרך</li>
+        <li style="--i:2" data-f="את לא מוכנה לשתף ולהיות בקשר שוטף" data-m="אתה לא מוכן לשתף ולהיות בקשר שוטף">את לא מוכנה לשתף ולהיות בקשר שוטף</li>
+        <li style="--i:3" data-f="את רוצה שמישהו אחר יעשה את העבודה במקומך" data-m="אתה רוצה שמישהו אחר יעשה את העבודה במקומך">את רוצה שמישהו אחר יעשה את העבודה במקומך</li>
+        <li style="--i:4">יש הפרעת אכילה פעילה. במצב כזה חשוב קודם ליווי טיפולי מקצועי</li>
+        <li style="--i:5">יש הריון או מצב רפואי, בלי אישור רופא</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fit-note wrap rv">רוב הסימונים בצד הירוק? <a href="#contact" style="color:var(--deep);font-weight:700">אז כנראה שאנחנו צריכים לדבר ←</a></p>
+</section>
+
+<!-- ======= MEN / WOMEN ======= -->
+<section id="who">
+  <div class="wrap">
+    <span class="eyebrow rv">לגברים ולנשים</span>
+    <h2 class="h2 sp">אותה מטרה. גוף אחר. תוכנית אחרת.</h2>
+    <div class="panels" id="panels">
+      <div class="panel act rv" data-cur="img" tabindex="0">
+        <img src="media/gili/women-home.jpg" alt="נשים מתאמנות בבית על מזרן" loading="lazy">
+        <div class="pc"><span class="tg">לנשים</span><h3>חוזרות להרגיש בבית בגוף.</h3>
+          <ul><li>התאמה לשינויים הורמונליים, אחרי לידה וגיל המעבר</li><li>עבודה על אכילה רגשית ונשנושי ערב</li><li>אימוני חיטוב קצרים מהבית</li><li>ביטחון, אנרגיה ושקט עם האוכל</li></ul>
+          <a class="btn btn-light" data-wa="היי גילי! אני מתעניינת בליווי לנשים 🙂" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>אני רוצה לשמוע עוד</a></div>
       </div>
-      <p class="quote-big" style="margin-top:36px">זו לא בעיה של כוח רצון.<br>זו בעיה של <em>שיטה שלא נבנתה בשבילך.</em></p>
+      <div class="panel rv" data-cur="img" tabindex="0" style="transition-delay:.12s">
+        <img src="media/gili/man-home.jpg" alt="גבר מתאמן בשכיבות סמיכה בבית" loading="lazy">
+        <div class="pc"><span class="tg">לגברים</span><h3>פחות בטן. יותר כוח.</h3>
+          <ul><li>הורדת שומן בטן ושיפור ערכי בריאות</li><li>תפריט משביע, עם בשר, פחמימות ובלי רעב</li><li>אימוני כוח קצרים, גם בלי מכון</li><li>מתאים גם לעבודה ארוכה, נסיעות ואירועים</li></ul>
+          <a class="btn btn-light" data-wa="היי גילי! אני מתעניין בליווי לגברים 💪" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>אני רוצה לשמוע עוד</a></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="turn">
-  <div class="orb"></div>
-  <div class="wrap" style="position:relative">
-    <h2 id="words">מה אם בפעם הזאת זה פשוט יעבוד, וגם יישאר?</h2>
-    <p class="rv">את לא צריכה עוד דיאטה. את צריכה מישהו שיבנה איתך דרך שמתאימה לבוקר העמוס, לעבודה, לילדים ולאוכל שאת אוהבת, ויהיה שם ברגעים הקשים.</p>
+<!-- ======= HOW (horizontal) ======= -->
+<section class="hs" id="how">
+  <div class="hs-sticky">
+    <div class="hs-head">
+      <div><span class="eyebrow">איך זה עובד</span><h2 class="h2">ארבעה צעדים. אפס דרמה.</h2></div>
+      <div class="hs-count"><span id="hsn">01</span><small> / 04</small></div>
+    </div>
+    <div class="hs-track" id="hst">
+      <div class="hstep"><div class="tx"><span class="big">01</span><div><h3>שיחת היכרות חינם</h3><p>20 דקות בטלפון או בזום. מבינים איפה אתם עכשיו, מה ניסיתם ומה לא עבד. בלי התחייבות.</p></div></div><img src="media/gili/stairs.jpg" alt="צעד ראשון במדרגות" loading="lazy"></div>
+      <div class="hstep"><div class="tx"><span class="big">02</span><div><h3>תוכנית שתפורה עליך</h3><p>תפריט, הרגלים ואימונים קצרים שמתאימים ללו״ז, לטעם ולגוף שלך.</p></div></div><img src="media/gili/board.jpg" alt="ירקות טריים על קרש חיתוך" loading="lazy"></div>
+      <div class="hstep"><div class="tx"><span class="big">03</span><div><h3>ליווי צמוד</h3><p>צ׳ק-אין יומי בוואטסאפ, שקילה שבועית ועדכון התוכנית לפי מה שקורה בחיים האמיתיים.</p></div></div><img src="media/gili/group.jpg" alt="גברים ונשים רצים יחד" loading="lazy"></div>
+      <div class="hstep"><div class="tx"><span class="big">04</span><div><h3>שומרים על זה לתמיד</h3><p>בסוף התהליך מקבלים תוכנית שמירה, כדי שהמשקל לא יחזור.</p></div></div><img src="media/gili/calm.jpg" alt="רגע של שקט מול השקיעה" loading="lazy"></div>
+      <div class="hstep wide"><div><h3>הצעד הראשון לוקח 30 שניות.</h3><p style="color:var(--deep);margin:14px 0 24px">משאירים פרטים, ואני חוזרת אליכם באופן אישי.</p><a href="#contact" class="btn btn-main">לשריון שיחה חינם ←</a></div></div>
+    </div>
+    <div class="hs-bar"><i id="hsb"></i></div>
   </div>
 </section>
 
-<section id="why">
-  <div class="wrap">
-    <span class="eyebrow rv">למה דווקא אצלנו</span>
-    <h2 class="h2 rv">כי ירידה במשקל מתחילה בראש, לא במשקל.</h2>
-    <p class="sub rv">הרבה תוכניות מוכרות לך תפריט. אנחנו בונות איתך הרגלים, ביטחון וגוף שאת שמחה לגור בו.</p>
-    <div class="why-grid">
-      <div class="card rv tilt"><div class="n">01</div><h3>תפריט שאת באמת אוהבת</h3><p>לא חסה וטונה. אוכל אמיתי, מותאם לטעם שלך, לתקציב ולמשפחה. גם פיצה בשישי.</p></div>
-      <div class="card rv tilt" style="transition-delay:.12s"><div class="n">02</div><h3>מישהי שם בשבילך</h3><p>ליווי אישי בוואטסאפ, 6 ימים בשבוע. ברגע שבא לך לוותר, יש לך למי לכתוב.</p></div>
-      <div class="card rv tilt" style="transition-delay:.24s"><div class="n">03</div><h3>תוצאות שנשארות</h3><p>אנחנו לא מחפשות “ירידה מהירה”. אנחנו בונות הרגלים כדי שהמשקל לא יחזור בעוד חצי שנה.</p></div>
-      <div class="card rv tilt"><div class="n">04</div><h3>בלי רגשות אשם</h3><p>אכלת עוגה? מעולה. ממשיכים. אצלנו אין “נפלתי”, יש “למדתי”.</p></div>
-      <div class="card rv tilt" style="transition-delay:.12s"><div class="n">05</div><h3>אימונים של 20 דקות</h3><p>מהבית, בלי ציוד ובלי מנוי. מותאם לרמה שלך, גם אם לא זזת שנים.</p></div>
-      <div class="card rv tilt" style="transition-delay:.24s"><div class="n">06</div><h3>אחריות מלאה</h3><p>לא מרגישה התקדמות ב-14 הימים הראשונים? מחזירות לך את הכסף. בלי שאלות.</p></div>
+<!-- ======= PLANS ======= -->
+<section id="plans">
+  <!-- ✏️ המחירים כאן הם דוגמה – לעדכן למחירים האמיתיים -->
+  <div class="wrap center">
+    <span class="eyebrow rv">בחרו את המסלול שלכם</span>
+    <h2 class="h2 sp">שלוש אפשרויות. מטרה אחת.</h2>
+    <p class="sub rv">לא בטוחים מה מתאים? בשיחת ההיכרות נבחר יחד, בלי לחץ.</p>
+  </div>
+  <div class="wrap plans">
+    <div class="plan rv" style="transition-delay:0s">
+      <h3>התנעה</h3><div class="dur">חודש אחד · להתחיל לזוז</div>
+      <div class="price">₪<span class="count" data-to="490">0</span><small>/ חודש</small></div><div class="per">תשלום חד-פעמי</div>
+      <ul><li>שיחת אבחון אישית</li><li>תפריט מותאם אישית</li><li>תוכנית אימונים מהבית</li><li>ליווי בוואטסאפ 5 ימים בשבוע</li><li>שקילה ומעקב שבועי</li></ul>
+      <a class="btn btn-ghost" data-wa="היי גילי! מתעניין/ת במסלול ״התנעה״ (חודש) 🙂" target="_blank" rel="noopener">לפרטים בוואטסאפ</a>
     </div>
-    <div class="stats">
-      <div class="stat rv"><strong><span class="count" data-to="1200">0</span>+</strong><span>נשים וגברים שליווינו</span></div>
-      <div class="stat rv"><strong><span class="count" data-to="94">0</span>%</strong><span>ממליצים לחברים*</span></div>
-      <div class="stat rv"><strong><span class="count" data-to="6">0</span></strong><span>ימי ליווי בשבוע</span></div>
-      <div class="stat rv"><strong><span class="count" data-to="14">0</span></strong><span>ימי אחריות להחזר</span></div>
+    <div class="plan hot rv" style="transition-delay:.12s"><span class="pop">⭐ הכי פופולרי</span>
+      <h3>שינוי אמיתי</h3><div class="dur">3 חודשים · התהליך המלא</div>
+      <div class="price">₪<span class="count" data-to="1290">0</span><small>/ 3 חודשים</small></div><div class="per">כ-₪430 לחודש · אפשר בתשלומים</div>
+      <ul><li>כל מה שבמסלול התנעה</li><li>ליווי בוואטסאפ 6 ימים בשבוע</li><li>שיחת זום אישית כל שבוע</li><li>עבודה על אכילה רגשית והרגלים</li><li>מתכונים ותפריטים לאירועים ולמסעדות</li><li>תוכנית שמירה בסיום</li></ul>
+      <a class="btn btn-light mag" data-wa="היי גילי! מתעניין/ת במסלול ״שינוי אמיתי״ (3 חודשים) 💚" target="_blank" rel="noopener">אני רוצה את זה ←</a>
+    </div>
+    <div class="plan rv" style="transition-delay:.24s">
+      <h3>VIP</h3><div class="dur">6 חודשים · ליווי צמוד</div>
+      <div class="price">₪<span class="count" data-to="2290">0</span><small>/ 6 חודשים</small></div><div class="per">כ-₪380 לחודש · אפשר בתשלומים</div>
+      <ul><li>כל מה שבמסלול שינוי אמיתי</li><li>זמינות 7 ימים בשבוע</li><li>מפגש אימון אישי פרונטלי פעם בחודש</li><li>בדיקת הרכב גוף ומדידות</li><li>ליווי צמוד גם בחגים ובחופשות</li></ul>
+      <a class="btn btn-ghost" data-wa="היי גילי! מתעניין/ת במסלול VIP (6 חודשים) ⭐" target="_blank" rel="noopener">לפרטים בוואטסאפ</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="guar rv"><span class="sh">🛡️</span><div><b style="color:var(--deep)">14 ימי התחייבות לשביעות רצון.</b><br><span style="color:var(--soft);font-size:.95rem">לא מרגישים שזה בשבילכם בשבועיים הראשונים? מקבלים את הכסף בחזרה.</span></div></div></div>
+</section>
+
+<!-- ======= CALCULATOR ======= -->
+<section class="calc-sec" id="calc">
+  <div class="wrap center">
+    <span class="eyebrow rv">כלי חינמי</span>
+    <h2 class="h2 sp">כמה זמן ייקח לך להגיע ליעד?</h2>
+    <p class="sub rv">הזיזו את הסליידרים וקבלו הערכה של ירידה בקצב בריא ובטוח.</p>
+  </div>
+  <div class="wrap"><div class="calc rv s">
+    <div>
+      <div class="field"><label for="cH">גובה <output id="oH">170 ס״מ</output></label><input class="rng" type="range" id="cH" min="140" max="210" value="170"></div>
+      <div class="field"><label for="cW">משקל נוכחי <output id="oW">85 ק״ג</output></label><input class="rng" type="range" id="cW" min="45" max="180" value="85"></div>
+      <div class="field"><label for="cG">משקל יעד <output id="oG">74 ק״ג</output></label><input class="rng" type="range" id="cG" min="40" max="170" value="74"></div>
+      <div class="calc-out" id="cOut"></div>
+      <small>* הערכה כללית בלבד, לפי קצב ירידה של 0.5–1 ק״ג בשבוע. BMI הוא מדד כללי ואינו מתחשב במסת שריר. אינו מהווה ייעוץ רפואי.</small>
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 360 200" aria-hidden="true">
+        <path class="arc" d="M30 180 A150 150 0 0 1 81 67" stroke="#cfe3f5"/>
+        <path class="arc" d="M90 59 A150 150 0 0 1 233 39" stroke="#a6dca0"/>
+        <path class="arc" d="M244 44 A150 150 0 0 1 300 92" stroke="#f3dcae"/>
+        <path class="arc" d="M306 101 A150 150 0 0 1 330 180" stroke="#f1c4ae"/>
+        <g class="needle" id="needle"><line x1="180" y1="180" x2="180" y2="54" stroke="#1f4a33" stroke-width="6" stroke-linecap="round"/><circle cx="180" cy="180" r="14" fill="#1f4a33"/></g>
+      </svg>
+      <div class="val" id="bmi">0</div>
+      <div style="color:var(--soft)">BMI נוכחי</div>
+      <span class="cat" id="cat">—</span>
+      <div style="margin-top:28px"><a href="#contact" class="btn btn-main mag">בואו נגיע ליעד ביחד ←</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ======= CHAT DEMO ======= -->
+<section id="chat">
+  <div class="wrap chat-wrap">
+    <div>
+      <span class="eyebrow rv">איך נראה ליווי ביום-יום</span>
+      <h2 class="h2 sp">כמו חברה טובה שמבינה בתזונה.</h2>
+      <p class="sub rv">לא אפליקציה קרה ולא בוט. הודעה ממני, בזמן אמת, בדיוק כשצריך.</p>
+      <ul class="chat-list">
+        <li class="rv l"><span class="ic">📸</span><div><b>שולחים תמונה של הצלחת</b><span>ומקבלים פידבק מהיר, בלי שיפוטיות.</span></div></li>
+        <li class="rv l"><span class="ic">🎉</span><div><b>אירוע? מסעדה? חג?</b><span>מקבלים תוכנית פעולה מראש, ונהנים בלי לחץ.</span></div></li>
+        <li class="rv l"><span class="ic">🫂</span><div><b>יום קשה?</b><span>כותבים לי, ומחזירים את הפוקוס ביחד.</span></div></li>
+      </ul>
+    </div>
+    <div class="rv s">
+      <div class="phone"><div class="screen">
+        <div class="wa-top"><span class="av"><img src="media/gili/gili.jpg" alt=""></span><div><b>גילי 🌿</b><small id="waStatus">מחובר/ת</small></div></div>
+        <div class="msgs" id="msgs">
+          <div class="m me">בוקר טוב גילי! הערב יש לי חתונה 😬 מה עושים?<time>08:12</time></div>
+          <div class="m her">בוקר אור! 🙌 שום לחץ. ביום כזה עושים ארוחת בוקר וצהריים עשירות בחלבון, ושותים הרבה.<time>08:14</time></div>
+          <div class="m her">בחתונה: מתחילים מהמנות החמות, בוחרים מנה עיקרית אחת שבאמת בא לך, ונהנים מהקינוח בלי רגשות אשם 💚<time>08:14</time></div>
+          <div class="m me">וואו, תודה! חשבתי שאני צריכה לוותר על הכל<time>08:16</time></div>
+          <div class="m her">ממש לא! אצלנו לא מוותרים על החיים. ומחר ממשיכים כרגיל 😉<time>08:17</time></div>
+          <div class="m me">ירדתי עוד 0.8 השבוע!!! 🎉<time>21:40</time></div>
+          <div class="m her">אלופה!!! 👏👏 רואה? בלי לסבול 💪<time>21:41</time></div>
+          <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        </div>
+      </div></div>
+      <p class="note">השיחה להמחשה בלבד</p>
     </div>
   </div>
 </section>
 
-<section class="steps" id="how">
-  <div class="wrap">
-    <span class="eyebrow rv">איך זה עובד</span>
-    <h2 class="h2 rv">ארבעה צעדים. אפס דרמה.</h2>
-    <div class="timeline" id="tl"><div class="fill" id="tlfill"></div>
-      <div class="step"><div class="dot">1</div><div><h3>שיחת היכרות חינם</h3><p>20 דקות בטלפון. מבינות איפה את עכשיו, מה ניסית ומה לא עבד. בלי התחייבות.</p></div></div>
-      <div class="step"><div class="dot">2</div><div><h3>תוכנית שתפורה עלייך</h3><p>תפריט, הרגלים ואימונים קצרים שמתאימים ללו״ז שלך, לא ללו״ז של מישהו אחר.</p></div></div>
-      <div class="step"><div class="dot">3</div><div><h3>ליווי צמוד</h3><p>שקילה שבועית, צ׳ק-אין בוואטסאפ ועדכון התוכנית לפי מה שקורה בפועל.</p></div></div>
-      <div class="step"><div class="dot">4</div><div><h3>את, בגרסה הכי טובה שלך</h3><p>יותר אנרגיה, בגדים שנסגרים בקלות, ושקט עם האוכל. לתמיד.</p></div></div>
-    </div>
-    <div class="strip">
-      <figure class="rv"><img src="media/wl/food.jpg" alt="ירקות טריים ואוכל בריא על השולחן" loading="lazy"><figcaption>אוכל אמיתי</figcaption></figure>
-      <figure class="rv" style="transition-delay:.12s"><img src="media/wl/yoga.jpg" alt="תרגול יוגה רגוע" loading="lazy"><figcaption>תנועה שנעים לעשות</figcaption></figure>
-      <figure class="rv" style="transition-delay:.24s"><img src="media/wl/bowl.jpg" alt="קערה בריאה וצבעונית" loading="lazy"><figcaption>בלי לספור כל קלוריה</figcaption></figure>
-    </div>
-  </div>
-</section>
-
+<!-- ======= TESTIMONIALS ======= -->
+<!-- ⚠️ ההמלצות הן טקסט לדוגמה – חובה להחליף בהמלצות אמיתיות (באישור הלקוחות) לפני פרסום -->
 <section class="testi" id="stories">
-  <div class="wrap">
+  <div class="wrap center">
     <span class="eyebrow rv">הם כבר עשו את זה</span>
-    <h2 class="h2 rv">מה אומרים מי שהצטרפו</h2>
+    <h2 class="h2 sp">גברים ונשים. סיפורים אמיתיים.</h2>
   </div>
-  <div class="t-track" id="ttrack">
-    <div class="t"><span class="res">‎-9 ק״ג ב-3 חודשים</span><p>“אחרי 15 שנה של דיאטות, זו הפעם הראשונה שלא הרגשתי שאני בדיאטה. פשוט אכלתי אחרת. והבגדים מהארון חזרו אליי.”</p><div class="who"><span class="av" style="background:#c9ecc4">ש</span><div><b>שירן, 38</b><small>אמא לשלושה, ראשון לציון</small></div></div></div>
-    <div class="t"><span class="res">‎-12 ק״ג</span><p>“הוואטסאפ היה הדבר שהציל אותי. בכל פעם שרציתי לוותר, קיבלתי תשובה תוך דקות. מרגישה שמישהו באמת איתי.”</p><div class="who"><span class="av" style="background:#f3dcae">מ</span><div><b>מיכל, 45</b><small>מנהלת חשבונות, חיפה</small></div></div></div>
-    <div class="t"><span class="res">‎-6 ק״ג ושקט נפשי</span><p>“הכי הפתיע אותי שהפסקתי לחשוב על אוכל כל היום. אין יותר התקפי זלילה בלילה. זה שווה יותר מכל קילו.”</p><div class="who"><span class="av" style="background:#e6d0f0">ר</span><div><b>רוני, 31</b><small>מורה, תל אביב</small></div></div></div>
-    <div class="t"><span class="res">‎-14 ק״ג</span><p>“אני בן 52 ולא זזתי שנים. האימונים של 20 דקות בבית שינו לי את הבוקר. אשתי אומרת שאני אדם אחר.”</p><div class="who"><span class="av" style="background:#cfe3f5">א</span><div><b>אבי, 52</b><small>בעל עסק, באר שבע</small></div></div></div>
-    <div class="t"><span class="res">‎-8 ק״ג אחרי לידה</span><p>“חשבתי שאחרי שני ילדים זה פשוט הגוף החדש שלי. התברר שלא. תודה שהחזרתן לי את הביטחון.”</p><div class="who"><span class="av" style="background:#fde2cf">נ</span><div><b>נועה, 34</b><small>עצמאית, מודיעין</small></div></div></div>
-    <div class="t"><span class="res">‎-10 ק״ג</span><p>“שמרתי על המשקל כבר שנה אחרי שסיימתי. זה הדבר שאף דיאטה אחרת לא נתנה לי.”</p><div class="who"><span class="av" style="background:#d8f0e0">ד</span><div><b>דנה, 41</b><small>אחות, פתח תקווה</small></div></div></div>
+  <div class="t-rows">
+    <div class="t-track" id="tr1">
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">9 ק״ג פחות</span></div><p>“אחרי 15 שנה של דיאטות, זו הפעם הראשונה שלא הרגשתי בדיאטה. פשוט אכלתי אחרת. והבגדים מהארון חזרו אליי.”</p><div class="who"><span class="av" style="background:#c9ecc4">ש</span><div><b>שירן, 38</b><small>אמא לשלושה</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">16 ק״ג פחות</span></div><p>“אני בן 47, עובד 12 שעות ביום. חשבתי שאין לי סיכוי. גילי בנתה לי תפריט שאפשר לאכול גם בעבודה, ותוך חצי שנה ירדה לי הבטן.”</p><div class="who"><span class="av" style="background:#cfe3f5">א</span><div><b>אורן, 47</b><small>מנהל פרויקטים</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">12 ק״ג פחות</span></div><p>“הוואטסאפ היה מה שהציל אותי. בכל פעם שרציתי לוותר, גילי ענתה תוך דקות. מרגישה שמישהי באמת איתי.”</p><div class="who"><span class="av" style="background:#f3dcae">מ</span><div><b>מיכל, 45</b><small>מנהלת חשבונות</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">11 ק״ג פחות</span></div><p>“תמיד הייתי ‘הבחור הגדול’. בפעם הראשונה אני קונה חולצות במידה M. והכי חשוב: לא הרגשתי רעב אפילו יום אחד.”</p><div class="who"><span class="av" style="background:#e1e8d0">י</span><div><b>יוסי, 39</b><small>נהג הפצה</small></div></div></div>
+    </div>
+    <div class="t-track rev" id="tr2">
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">8 ק״ג פחות, אחרי לידה</span></div><p>“חשבתי שאחרי שני ילדים זה פשוט הגוף החדש שלי. התברר שלא. תודה שהחזרת לי את הביטחון.”</p><div class="who"><span class="av" style="background:#fde2cf">נ</span><div><b>נועה, 34</b><small>עצמאית</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">ערכי דם תקינים</span></div><p>“הרופא אמר לי שאני על גבול סוכרת. היום הערכים שלי תקינים ואני מרגיש בן 30. אשתי אומרת שאני אדם אחר.”</p><div class="who"><span class="av" style="background:#d8e6f5">ר</span><div><b>רמי, 56</b><small>בעל עסק</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">6 ק״ג פחות ושקט נפשי</span></div><p>“הכי הפתיע אותי שהפסקתי לחשוב על אוכל כל היום. אין יותר התקפי זלילה בלילה. זה שווה יותר מכל קילו.”</p><div class="who"><span class="av" style="background:#e6d0f0">ר</span><div><b>רוני, 31</b><small>מורה</small></div></div></div>
+      <div class="t"><div class="top"><span class="stars">★★★★★</span><span class="res">10 ק״ג פחות</span></div><p>“שמרתי על המשקל כבר שנה אחרי שסיימתי. זה הדבר שאף דיאטה אחרת לא נתנה לי.”</p><div class="who"><span class="av" style="background:#d8f0e0">ד</span><div><b>דנה, 41</b><small>אחות</small></div></div></div>
+    </div>
   </div>
   <p class="note wrap">התוצאות משתנות מאדם לאדם ואינן מובטחות.</p>
 </section>
 
-<section class="quiz" id="quiz">
-  <div class="wrap">
-    <span class="eyebrow rv" style="text-align:center">בדיקה של 30 שניות</span>
-    <h2 class="h2 rv" style="text-align:center;margin-inline:auto">איזה מסלול מתאים לך?</h2>
-    <div class="qbox rv s">
-      <div class="qbar"><i id="qbar"></i></div>
-      <div class="qq on"><h3>כמה קילו היית רוצה להוריד?</h3><div class="opts"><button>עד 5 ק״ג</button><button>5–10 ק״ג</button><button>10–20 ק״ג</button><button>יותר מ-20 ק״ג</button></div></div>
-      <div class="qq"><h3>מה הכי קשה לך היום?</h3><div class="opts"><button>אכילה רגשית / נשנושים בערב</button><button>אין לי זמן לבשל ולהתאמן</button><button>אני מתחילה ונשברת אחרי כמה ימים</button><button>לא יודעת מה נכון לאכול</button></div></div>
-      <div class="qq"><h3>כמה דיאטות כבר ניסית?</h3><div class="opts"><button>זו הפעם הראשונה</button><button>2–3</button><button>הפסקתי לספור 😅</button></div></div>
-      <div class="qq qres"><h3>יש לך התאמה מצוינת למסלול הליווי האישי 🎉</h3><p>לפי התשובות שלך, הבעיה היא לא כוח רצון. חסרה לך שיטה וליווי. בשיחת ההיכרות נבנה יחד את הצעד הראשון.</p><a href="#join" class="btn btn-main">לשריון שיחה חינם ←</a></div>
-    </div>
-  </div>
-</section>
-
+<!-- ======= FAQ ======= -->
 <section id="faq">
-  <div class="wrap">
-    <span class="eyebrow rv" style="text-align:center">שאלות שכולם שואלים</span>
-    <h2 class="h2 rv" style="text-align:center;margin-inline:auto">רגע, לפני שמתחילים</h2>
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="eyebrow rv">שאלות נפוצות</span>
+      <h2 class="h2 sp">רגע, לפני שמתחילים.</h2>
+      <p class="sub rv">לא מצאתם תשובה? שלחו לי הודעה, אני עונה אישית.</p>
+      <a class="btn btn-wa mag rv" style="margin-top:26px" data-wa="היי גילי, יש לי שאלה 🙂" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>לשאול את גילי</a>
+    </div>
     <div class="faq-list">
-      <details class="rv"><summary>אני צריכה לוותר על מתוקים?</summary><p>לא. אנחנו לומדות לשלב אותם בצורה שלא מפילה אותך. איסורים מוחלטים הם בדיוק מה שגורם לשבירה.</p></details>
-      <details class="rv"><summary>כמה זמן לוקח לראות תוצאות?</summary><p>רוב המשתתפים מרגישים שינוי באנרגיה ובבגדים כבר בשבועות הראשונים. קצב הירידה שונה מאדם לאדם, ואנחנו מכוונות לירידה הדרגתית ובריאה.</p></details>
-      <details class="rv"><summary>אני לא מתאמנת בכלל. זה מתאים לי?</summary><p>בהחלט. האימונים מתחילים מ-10–20 דקות בבית, ומתקדמים בקצב שלך.</p></details>
-      <details class="rv"><summary>יש לי מצב רפואי. אפשר להצטרף?</summary><p>התוכנית אינה תחליף לייעוץ רפואי. במצבים רפואיים, הריון או הנקה יש להתייעץ עם רופא לפני תחילת כל שינוי תזונתי או גופני.</p></details>
-      <details class="rv"><summary>מה אם זה לא יעבוד לי?</summary><p>יש לך 14 ימי ניסיון. אם את לא מרוצה, מקבלת את הכסף בחזרה, בהתאם לתנאי השימוש.</p></details>
+      <details class="rv"><summary>זה באמת מתאים גם לגברים?</summary><div class="ans"><div><p>בהחלט. חלק גדול מהמתאמנים שלי הם גברים. התוכנית לגברים בנויה אחרת: יותר חלבון, אימוני כוח, ותפריט משביע שמתאים לעבודה ארוכה ולאירועים.</p></div></div></details>
+      <details class="rv"><summary>צריך לוותר על מתוקים, לחם או פחמימות?</summary><div class="ans"><div><p>לא. לומדים לשלב אותם בצורה שלא מפילה. איסורים מוחלטים הם בדיוק מה שגורם לשבירה.</p></div></div></details>
+      <details class="rv"><summary>כמה זמן לוקח לראות תוצאות?</summary><div class="ans"><div><p>רוב המתאמנים מרגישים שינוי באנרגיה ובבגדים כבר בשבועות הראשונים. הקצב שונה מאדם לאדם, ואנחנו מכוונים לירידה הדרגתית ובריאה של כחצי עד קילו בשבוע.</p></div></div></details>
+      <details class="rv"><summary>אני לא מתאמן/ת בכלל. צריך מכון כושר?</summary><div class="ans"><div><p>לא. האימונים מתחילים מ-10–20 דקות בבית, בלי ציוד, ומתקדמים בקצב שלך.</p></div></div></details>
+      <details class="rv"><summary>איך בדיוק מתנהל הליווי?</summary><div class="ans"><div><p>מתחילים בשיחת אבחון, מקבלים תוכנית אישית, ומשם בקשר שוטף בוואטסאפ, שקילה שבועית ושיחות זום לפי המסלול.</p></div></div></details>
+      <details class="rv"><summary>יש לי מצב רפואי. אפשר להצטרף?</summary><div class="ans"><div><p>הליווי אינו תחליף לייעוץ רפואי. במצבים רפואיים, הריון או הנקה יש להתייעץ עם רופא לפני תחילת כל שינוי תזונתי או גופני.</p></div></div></details>
+      <details class="rv"><summary>מה אם זה לא יעבוד לי?</summary><div class="ans"><div><p>יש 14 ימים להחלטה. אם זה לא מרגיש נכון, מקבלים את הכסף בחזרה, בהתאם לתנאי השימוש.</p></div></div></details>
     </div>
   </div>
 </section>
 
-<section class="final" id="join">
-  <div class="wrap"><div class="box">
-    <div class="blob b1"></div>
-    <div style="position:relative;z-index:2">
-      <h2>הגרסה שלך שאת מחכה לה מתחילה בשיחה אחת.</h2>
-      <p>השאירי פרטים ונחזור אלייך תוך 24 שעות לשיחת היכרות חינם. בלי לחץ ובלי התחייבות.</p>
-      <div class="timer" id="timer" aria-label="זמן שנותר להרשמה בדצמבר"><div><b id="td">0</b><small>ימים</small></div><div><b id="th">0</b><small>שעות</small></div><div><b id="tm">0</b><small>דקות</small></div><div><b id="ts">0</b><small>שניות</small></div></div>
+<!-- ======= CONTACT ======= -->
+<section class="contact" id="contact">
+  <div class="wrap"><div class="cbox rv s">
+    <div class="bg"><img src="media/gili/group.jpg" alt="" id="cbg" loading="lazy"></div>
+    <div class="cin">
+      <div>
+        <span class="eyebrow" style="color:var(--mint2)">בואו נדבר</span>
+        <h2>הגרסה הכי טובה שלך <em>מתחילה בהודעה אחת.</em></h2>
+        <p>השאירו פרטים ואחזור אליכם באופן אישי תוך 24 שעות לשיחת היכרות חינם. בלי לחץ ובלי התחייבות.</p>
+        <div class="cards">
+          <a class="ccard" data-wa="היי גילי! הגעתי מדף הנחיתה 🙂" target="_blank" rel="noopener"><span class="ic wa"><svg class="i"><use href="#wa"/></svg></span><div><small>וואטסאפ (הכי מהיר)</small><b data-phone-txt>050-000-0000</b></div></a>
+          <a class="ccard" data-tel><span class="ic"><svg class="i"><use href="#ph"/></svg></span><div><small>טלפון</small><b data-phone-txt>050-000-0000</b></div></a>
+          <div class="ccard"><span class="ic">🕘</span><div><small>זמינות</small><b class="he">א׳–ה׳ 08:00–20:00 · ו׳ 08:00–13:00</b></div></div>
+        </div>
+        <div class="timer" aria-label="זמן שנותר להרשמה החודש"><div><b id="td">0</b><small>ימים</small></div><div><b id="th">0</b><small>שעות</small></div><div><b id="tm">0</b><small>דקות</small></div><div><b id="ts">0</b><small>שניות</small></div></div>
+      </div>
+      <form class="lead" id="lead" novalidate>
+        <h3>שיחת היכרות חינם</h3>
+        <p>ממלאים בחצי דקה. אני עונה אישית.</p>
+        <div class="row2">
+          <div class="fl"><input id="fN" name="name" placeholder=" " required autocomplete="name"><label for="fN">שם מלא *</label></div>
+          <div class="fl"><input id="fP" name="phone" type="tel" placeholder=" " required autocomplete="tel" inputmode="tel" dir="rtl"><label for="fP">טלפון *</label></div>
+        </div>
+        <div class="gl">אני...</div>
+        <div class="chips"><input type="radio" name="g" id="gF" value="אישה" checked><label for="gF">אישה</label><input type="radio" name="g" id="gM" value="גבר"><label for="gM">גבר</label></div>
+        <div class="gl">מה המטרה?</div>
+        <div class="chips">
+          <input type="radio" name="goal" id="g1" value="עד 5 ק״ג"><label for="g1">עד 5 ק״ג</label>
+          <input type="radio" name="goal" id="g2" value="5–10 ק״ג" checked><label for="g2">5–10 ק״ג</label>
+          <input type="radio" name="goal" id="g3" value="10–20 ק״ג"><label for="g3">10–20 ק״ג</label>
+          <input type="radio" name="goal" id="g4" value="20+ ק״ג"><label for="g4">20+ ק״ג</label>
+        </div>
+        <div class="fl"><textarea id="fM" name="msg" placeholder=" " rows="3"></textarea><label for="fM">ספרו לי קצת על עצמכם (לא חובה)</label></div>
+        <label class="consent"><input type="checkbox" id="agree"> <span>קראתי ואני מסכים/ה ל<button type="button" class="linkbtn" data-open="privacy">מדיניות הפרטיות</button> ולכך שגילי תיצור איתי קשר בנוגע לשירות.</span></label>
+        <label class="consent"><input type="checkbox" id="mkt"> <span>אשמח לקבל טיפים ועדכונים שיווקיים (לא חובה, אפשר להסיר בכל עת).</span></label>
+        <div class="sbtns">
+          <button class="btn btn-wa" type="submit"><svg class="i"><use href="#wa"/></svg>שליחה לגילי בוואטסאפ</button>
+          <a class="btn btn-ghost" data-tel><svg class="i"><use href="#ph"/></svg>חיוג</a>
+        </div>
+      </form>
     </div>
-    <form id="lead" novalidate>
-      <input name="name" placeholder="שם מלא" required autocomplete="name">
-      <input name="phone" type="tel" placeholder="טלפון" required autocomplete="tel" inputmode="tel">
-      <input name="email" type="email" placeholder="אימייל (לא חובה)" autocomplete="email">
-      <label class="consent"><input type="checkbox" required id="agree"> <span>קראתי ואני מסכימ/ה ל<button type="button" class="linkbtn" style="color:#c9ecc4" data-open="privacy">מדיניות הפרטיות</button> ולקבלת פנייה טלפונית בנוגע לשירות.</span></label>
-      <label class="consent"><input type="checkbox" id="mkt"> <span>אשמח לקבל טיפים ועדכונים שיווקיים (לא חובה, אפשר להסיר בכל עת).</span></label>
-      <button class="btn btn-main" type="submit">שלחו לי שיחה חינם ←</button>
-    </form>
   </div></div>
 </section>
 
-<footer><div class="wrap">
-  <div>© <span id="yr"></span> קַלָּה · כל הזכויות שמורות</div>
-  <div><button data-open="privacy">מדיניות פרטיות</button><button data-open="cookies">מדיניות עוגיות</button><button data-open="terms">תנאי שימוש</button><button id="cookieSettings">הגדרות עוגיות</button></div>
-  <p class="disc">* הנתונים והתוצאות המוצגים מבוססים על משתתפי עבר, משתנים מאדם לאדם ואינם מהווים הבטחה לתוצאה. המידע באתר אינו מהווה ייעוץ רפואי ואינו תחליף להתייעצות עם רופא או דיאטנית קלינית. במצבים רפואיים, הריון, הנקה או הפרעות אכילה יש להתייעץ עם גורם רפואי לפני תחילת התוכנית. התמונות באתר להמחשה בלבד.</p>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><i></i><span>גילי<small>ליווי אישי לירידה במשקל</small></span></a>
+    <div class="lg"><button data-open="privacy">מדיניות פרטיות</button><button data-open="cookies">מדיניות עוגיות</button><button data-open="terms">תנאי שימוש</button><button data-open="access">הצהרת נגישות</button><button id="cookieSettings">הגדרות עוגיות</button></div>
+    <div>© <span id="yr"></span> גילי · כל הזכויות שמורות</div>
+    <p class="disc">* התוצאות משתנות מאדם לאדם ואינן מובטחות. המידע באתר אינו מהווה ייעוץ רפואי ואינו תחליף להתייעצות עם רופא או דיאטנית קלינית. במצבים רפואיים, הריון, הנקה או הפרעות אכילה יש להתייעץ עם גורם רפואי לפני תחילת התוכנית. חלק מהתמונות באתר להמחשה בלבד.</p>
+  </div>
+  <div class="big-name" aria-hidden="true">גילי</div>
+</footer>
 
-<div class="sticky" id="sticky"><a href="#join" class="btn btn-main">לשיחת היכרות חינם ←</a></div>
-<div class="toast" id="toast"><span class="av" style="background:#c9ecc4;width:38px;height:38px">✓</span><div id="toastTxt"></div></div>
+<div class="fab"><a data-wa="היי גילי! 🙂" target="_blank" rel="noopener" aria-label="שליחת הודעה לגילי בוואטסאפ"><svg><use href="#wa"/></svg><span class="dot">1</span></a>
+  <div class="bub" id="bub"><button aria-label="סגירה" id="bubX">✕</button><b>היי! אני גילי 👋</b><br>יש שאלה? אפשר לכתוב לי כאן, אני עונה אישית.</div></div>
+<div class="sticky" id="sticky"><a href="#contact" class="btn btn-main">לשיחת היכרות חינם ←</a></div>
 
-<!-- Cookie banner -->
+<!-- ======= COOKIES ======= -->
 <div class="cookie" id="cookie" role="dialog" aria-label="הסכמה לעוגיות">
   <h4>🍪 רגע לפני שממשיכים</h4>
-  <p>אנחנו משתמשים בעוגיות הכרחיות כדי שהאתר יעבוד, ובאישורך גם בעוגיות סטטיסטיקה ושיווק. פרטים ב<button class="linkbtn" data-open="cookies">מדיניות העוגיות</button>.</p>
+  <p>האתר משתמש בעוגיות הכרחיות כדי לעבוד, ובאישורך גם בעוגיות סטטיסטיקה ושיווק. פרטים ב<button class="linkbtn" data-open="cookies">מדיניות העוגיות</button>.</p>
   <div class="prefs">
     <label>הכרחיות (תמיד פעילות)<input type="checkbox" checked disabled></label>
     <label>סטטיסטיקה ומדידה<input type="checkbox" id="ckA"></label>
     <label>שיווק ופרסום<input type="checkbox" id="ckM"></label>
   </div>
-  <div class="row">
-    <button class="btn btn-main" id="ckAll">אישור הכל</button>
-    <button class="btn btn-ghost" id="ckNone">רק הכרחיות</button>
-    <button class="linkbtn" id="ckMore">התאמה אישית</button>
-  </div>
+  <div class="row"><button class="btn btn-main" id="ckAll">אישור הכל</button><button class="btn btn-ghost" id="ckNone">רק הכרחיות</button><button class="linkbtn" id="ckMore">התאמה אישית</button></div>
 </div>
 
-<!-- Legal modals -->
+<!-- ======= LEGAL ======= -->
+<!-- ✏️ למלא את הפרטים בסוגריים המרובעים. מומלץ שעורך/ת דין יעברו על הנוסח. -->
 <div class="modal" id="m-privacy"><div class="in"><button class="x" aria-label="סגירה">×</button>
   <h2>מדיניות פרטיות</h2><p>עודכן לאחרונה: דצמבר 2026</p>
-  <h3>1. כללי</h3><p>מדיניות זו מסבירה איזה מידע אנו אוספים באתר, למה, ומה הזכויות שלך, בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, תקנות הגנת הפרטיות (אבטחת מידע) ותיקון 13 לחוק, ובמידת הרלוונטיות גם ה-GDPR האירופי.</p>
-  <h3>2. איזה מידע נאסף</h3><ul><li>מידע שמסרת בטופס: שם, טלפון ואימייל.</li><li>תשובות לשאלון ההתאמה (נשמרות בדפדפן בלבד ואינן נשלחות אלינו).</li><li>מידע טכני ועוגיות, רק בהתאם להסכמתך (ראו מדיניות עוגיות).</li></ul>
-  <h3>3. מטרות השימוש</h3><p>יצירת קשר לשיחת היכרות, מתן השירות, שיפור האתר, ובכפוף להסכמה נפרדת – משלוח עדכונים שיווקיים (בהתאם לסעיף 30א לחוק התקשורת). אין חובה חוקית למסור את המידע, אך בלעדיו לא נוכל לחזור אלייך.</p>
-  <h3>4. מידע רגיש</h3><p>איננו מבקשים מידע רפואי דרך האתר. מידע בריאותי שתבחרי לשתף במסגרת הליווי יישמר בסודיות, ישמש רק לצורך הליווי ולא יועבר לצד שלישי ללא הסכמתך.</p>
-  <h3>5. שיתוף עם צדדים שלישיים</h3><p>לא נמכור את המידע שלך. ייתכן שימוש בספקי שירות (אחסון, מערכת ניהול לקוחות, דיוור) הפועלים בשמנו ומחויבים לשמירת סודיות, או מסירה כנדרש על פי דין.</p>
-  <h3>6. אבטחה ושמירה</h3><p>אנו נוקטים אמצעי אבטחה סבירים. המידע יישמר כל עוד הוא נחוץ למטרות שלשמן נאסף או כנדרש בדין.</p>
-  <h3>7. הזכויות שלך</h3><p>לעיין במידע, לבקש לתקנו או למחקו, ולבטל הסכמה לדיוור בכל עת, בפנייה אל: <b>[כתובת אימייל של העסק]</b>.</p>
-  <h3>8. פרטי בעל האתר</h3><p><b>[שם העסק / ע.מ.]</b>, <b>[כתובת]</b>, <b>[טלפון]</b>.</p>
+  <h3>1. כללי</h3><p>מדיניות זו מסבירה איזה מידע נאסף באתר, למה, ומה הזכויות שלך, בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, תקנות הגנת הפרטיות (אבטחת מידע), התשע״ז-2017 ותיקון 13 לחוק, ובמידת הרלוונטיות גם תקנות ה-GDPR.</p>
+  <h3>2. איזה מידע נאסף</h3><ul><li>מידע שמסרת בטופס: שם, טלפון, מגדר, מטרה ותוכן ההודעה.</li><li>הנתונים במחשבון ה-BMI מחושבים בדפדפן שלך בלבד ואינם נשלחים או נשמרים.</li><li>מידע טכני ועוגיות, רק בהתאם להסכמתך (ראו מדיניות עוגיות).</li></ul>
+  <h3>3. איך הפנייה נשלחת</h3><p>לחיצה על “שליחה בוואטסאפ” פותחת את אפליקציית WhatsApp עם הודעה מוכנה, ורק לאחר שתלחצו “שלח” ההודעה תגיע אלינו. השימוש ב-WhatsApp כפוף גם למדיניות הפרטיות של WhatsApp/Meta.</p>
+  <h3>4. מטרות השימוש</h3><p>יצירת קשר לשיחת היכרות, מתן השירות, שיפור האתר, ובכפוף להסכמה נפרדת – משלוח עדכונים שיווקיים בהתאם לסעיף 30א לחוק התקשורת. אין חובה חוקית למסור את המידע, אך בלעדיו לא נוכל לחזור אליך.</p>
+  <h3>5. מידע רגיש</h3><p>איננו מבקשים מידע רפואי דרך האתר. מידע בריאותי שתבחרו לשתף במסגרת הליווי יישמר בסודיות, ישמש רק לצורך הליווי ולא יועבר לצד שלישי ללא הסכמתכם.</p>
+  <h3>6. שיתוף עם צדדים שלישיים</h3><p>לא נמכור את המידע שלך. ייתכן שימוש בספקי שירות (אחסון, ניהול לקוחות, דיוור, WhatsApp) הפועלים עבורנו ומחויבים לסודיות, או מסירה כנדרש על פי דין.</p>
+  <h3>7. אבטחה ושמירה</h3><p>אנו נוקטים אמצעי אבטחה סבירים. המידע יישמר כל עוד הוא נחוץ למטרות שלשמן נאסף או כנדרש בדין.</p>
+  <h3>8. הזכויות שלך</h3><p>לעיין במידע, לבקש לתקנו או למחקו, ולבטל הסכמה לדיוור בכל עת, בפנייה אל: <b>[אימייל של גילי]</b>.</p>
+  <h3>9. פרטי בעלת האתר</h3><p><b>[שם מלא / שם העסק, מס׳ עוסק]</b>, <b>[כתובת]</b>, טלפון: <b data-phone-txt>050-000-0000</b>.</p>
 </div></div>
 <div class="modal" id="m-cookies"><div class="in"><button class="x" aria-label="סגירה">×</button>
-  <h2>מדיניות עוגיות</h2><p>עוגיות הן קבצים קטנים שנשמרים בדפדפן.</p>
-  <h3>סוגי העוגיות</h3><ul><li><b>הכרחיות</b> – לתפעול האתר ושמירת בחירת העוגיות שלך. לא ניתן לבטל.</li><li><b>סטטיסטיקה</b> – מדידת שימוש אנונימית לשיפור האתר (למשל Google Analytics). רק בהסכמה.</li><li><b>שיווק</b> – הצגת פרסומות רלוונטיות (למשל Meta Pixel). רק בהסכמה.</li></ul>
-  <h3>ניהול והסרה</h3><p>אפשר לשנות את הבחירה בכל רגע דרך “הגדרות עוגיות” בתחתית הדף, או למחוק עוגיות בהגדרות הדפדפן. הבחירה שלך נשמרת למשך 12 חודשים.</p>
+  <h2>מדיניות עוגיות</h2><p>עוגיות (Cookies) ואחסון מקומי הם קבצים קטנים שנשמרים בדפדפן.</p>
+  <h3>סוגי העוגיות</h3><ul><li><b>הכרחיות</b> – לתפעול האתר, שמירת בחירת העוגיות ובחירת אופן הפנייה (גבר/אישה). לא ניתן לבטל.</li><li><b>סטטיסטיקה</b> – מדידת שימוש אנונימית לשיפור האתר (למשל Google Analytics). רק בהסכמה.</li><li><b>שיווק</b> – הצגת פרסומות רלוונטיות (למשל Meta Pixel). רק בהסכמה.</li></ul>
+  <h3>ניהול והסרה</h3><p>אפשר לשנות את הבחירה בכל רגע דרך “הגדרות עוגיות” בתחתית הדף, או למחוק עוגיות בהגדרות הדפדפן. הבחירה נשמרת ל-12 חודשים.</p>
 </div></div>
 <div class="modal" id="m-terms"><div class="in"><button class="x" aria-label="סגירה">×</button>
   <h2>תנאי שימוש</h2>
   <h3>השירות</h3><p>השירות כולל ליווי, הדרכה תזונתית כללית ותוכניות אימון. השירות אינו טיפול רפואי ואינו תחליף לייעוץ של רופא או דיאטנית קלינית.</p>
-  <h3>אחריות לתוצאות</h3><p>תוצאות משתנות מאדם לאדם ותלויות בגורמים רבים. אין התחייבות לתוצאה מסוימת. ההמלצות והנתונים באתר מבוססים על משתתפים קודמים ואינם מעידים על תוצאה עתידית.</p>
-  <h3>החזר כספי</h3><p>ניתן לבטל בתוך 14 ימים מתחילת הליווי ולקבל החזר מלא, ובכל מקרה בהתאם לחוק הגנת הצרכן, התשמ״א-1981.</p>
+  <h3>תוצאות</h3><p>תוצאות משתנות מאדם לאדם ותלויות בגורמים רבים. אין התחייבות לתוצאה מסוימת. ההמלצות באתר משקפות חוויה אישית של מתאמנים ואינן מעידות על תוצאה עתידית.</p>
+  <h3>מחירים</h3><p>המחירים באתר כוללים מע״מ (אם חל) ועשויים להשתנות. המחיר המחייב הוא זה שנקבע בעת ההרשמה.</p>
+  <h3>ביטול והחזר</h3><p>ניתן לבטל בתוך 14 ימים מתחילת הליווי ולקבל החזר מלא. בכל מקרה יחולו הוראות חוק הגנת הצרכן, התשמ״א-1981 ותקנות הגנת הצרכן (ביטול עסקה), התשע״א-2010.</p>
   <h3>בריאות</h3><p>המשתמש מצהיר כי התייעץ עם רופא במידת הצורך. אין להשתמש בתוכנית במקרה של הפרעות אכילה, הריון או מצב רפואי ללא אישור רפואי.</p>
-  <h3>נגישות</h3><p>אנו פועלים להנגשת האתר. נתקלת בבעיה? כתבו לנו ל-<b>[אימייל]</b>.</p>
+</div></div>
+<div class="modal" id="m-access"><div class="in"><button class="x" aria-label="סגירה">×</button>
+  <h2>הצהרת נגישות</h2>
+  <p>אנו רואים חשיבות בהנגשת האתר לאנשים עם מוגבלות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013 ולתקן הישראלי 5568.</p>
+  <h3>מה עשינו</h3><ul><li>ניווט מלא במקלדת ותיאור טקסטואלי לתמונות.</li><li>ניגודיות צבעים וטקסט קריא.</li><li>כיבוי אוטומטי של אנימציות למי שהגדיר “הפחתת תנועה” במערכת ההפעלה.</li></ul>
+  <h3>נתקלתם בבעיה?</h3><p>פנו אלינו: <b>[אימייל]</b> או בטלפון <b data-phone-txt>050-000-0000</b>, ונטפל בהקדם.</p>
 </div></div>
 
 <script>
+/* =========================================================
+   ✏️ הגדרות – כאן משנים שם, טלפון ומספר וואטסאפ
+   wa = מספר בפורמט בינלאומי בלי + ובלי 0 בהתחלה (050-1234567 → 972501234567)
+   ========================================================= */
+const CFG={name:'גילי',phone:'050-000-0000',wa:'972500000000'};
+
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const mobile=()=>innerWidth<=860;
 $('#yr').textContent=new Date().getFullYear();
 
-/* scroll: progress, nav, sticky, timeline */
-const prog=$('#prog'),nav=$('#nav'),sticky=$('#sticky'),tl=$('#tl'),fill=$('#tlfill');
-function onScroll(){
-  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
-  prog.style.transform=`scaleX(${p})`;
-  nav.classList.toggle('solid',h.scrollTop>40);
-  sticky.classList.toggle('on',h.scrollTop>600);
-  const r=tl.getBoundingClientRect(),c=innerHeight*.6;
-  fill.style.height=Math.max(0,Math.min(r.height,c-r.top))+'px';
-  tl.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<c));
-  $$('#words .w').forEach((w,i,a)=>{const wr=$('#words').getBoundingClientRect();const prog=(innerHeight*.85-wr.top)/(innerHeight*.5);w.classList.toggle('on',prog*a.length>i)});
+/* ---------- contact links ---------- */
+const waURL=t=>`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`;
+$$('[data-wa]').forEach(a=>a.href=waURL(a.dataset.wa));
+$$('[data-tel]').forEach(a=>a.href='tel:'+CFG.phone.replace(/[^\d+]/g,''));
+$$('[data-phone-txt]').forEach(b=>b.textContent=CFG.phone);
+
+/* ---------- gender ---------- */
+const pill=$('.gsw .pill');
+function setG(g){
+  document.documentElement.dataset.g=g;
+  $$('[data-f]').forEach(el=>el.textContent=el.dataset[g]);
+  $$('.gsw button').forEach(b=>{const on=b.dataset.set===g;b.setAttribute('aria-pressed',on);if(on){pill.style.width=b.offsetWidth+'px';pill.style.right=(b.parentElement.offsetWidth-b.offsetLeft-b.offsetWidth-1)+'px'}});
+  const r=$(g==='m'?'#gM':'#gF');if(r)r.checked=true;
+  $$('.panel').forEach((p,i)=>p.classList.toggle('act',(g==='m')===(i===1)));
+  try{localStorage.setItem('gili_g',g)}catch{}
 }
-addEventListener('scroll',onScroll,{passive:true});
+$$('.gsw button').forEach(b=>b.addEventListener('click',()=>setG(b.dataset.set)));
+$('#gM').addEventListener('change',()=>setG('m'));$('#gF').addEventListener('change',()=>setG('f'));
+let g0='f';try{g0=localStorage.getItem('gili_g')||'f'}catch{}
 
-/* words split */
-const W=$('#words');W.innerHTML=W.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+/* ---------- hero split ---------- */
+$$('#h1 .w1').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('');w.classList.add('wd')});
+$$('#h1 .ch').forEach((c,i)=>c.style.transitionDelay=(.25+i*.035)+'s');
 
-/* reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target)}),{threshold:.15});
-$$('.rv').forEach(el=>io.observe(el));
+/* ---------- split h2 words ---------- */
+$$('.sp').forEach(h=>{
+  const walk=n=>{[...n.childNodes].forEach(ch=>{
+    if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=t;o.append(i);f.append(o)});ch.replaceWith(f)}
+    else if(ch.nodeType===1&&!ch.classList.contains('w'))walk(ch)})};
+  walk(h);h.querySelectorAll('.w>span').forEach((s,i)=>s.style.setProperty('--i',i));
+});
+
+/* ---------- preloader ---------- */
+function start(){document.body.classList.remove('lock');$('#pre').classList.add('done');setTimeout(()=>{$('.hero').classList.add('go');setG(g0)},250);setTimeout(()=>$('#pre').remove(),1400)}
+if(reduce){start()}else{
+  let p=0;const pcn=$('#pcn'),pb=$('#pbar');
+  const iv=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*9));pcn.textContent=p;pb.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(start,250)}},45);
+}
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target)}),{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+$$('.rv,.sp,.imgrev,.fbox,.sig').forEach(el=>io.observe(el));
+
+/* ---------- counters ---------- */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
-  const el=e.target,to=parseFloat(el.dataset.to),dec=to%1?1:0,t0=performance.now(),d=1800;
-  (function tick(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,4));el.textContent=v.toLocaleString('he-IL',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(tick)})(t0);
-}),{threshold:.5});
+  const el=e.target,to=parseFloat(el.dataset.to),t0=performance.now(),d=reduce?1:1900;
+  (function tick(t){const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=v.toLocaleString('he-IL');if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
 $$('.count').forEach(el=>cio.observe(el));
 
-/* rotating word */
-const words=['הצלחת','המראה','הבגדים','עצמך'];let wi=0;const rot=$('#rot');
-setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out');rot.classList.add('in');setTimeout(()=>rot.classList.remove('in'),450)},350)},2600);
+/* ---------- scroll engine ---------- */
+const prog=$('#prog'),nav=$('#nav'),sticky=$('#sticky'),hs=$('#how'),hst=$('#hst'),hsb=$('#hsb'),hsn=$('#hsn'),cbg=$('#cbg');
+let lastY=0,ticking=false;
+function frame(){
+  ticking=false;
+  const h=document.documentElement,y=h.scrollTop,vh=innerHeight;
+  prog.style.transform=`scaleX(${y/(h.scrollHeight-h.clientHeight)})`;
+  nav.classList.toggle('solid',y>40);
+  nav.classList.toggle('hide',y>lastY&&y>700&&!mobile());lastY=y;
+  sticky.classList.toggle('on',y>650);
+  /* horizontal steps */
+  if(!mobile()){
+    const r=hs.getBoundingClientRect(),tot=r.height-vh,p=Math.max(0,Math.min(1,-r.top/tot));
+    const max=hst.scrollWidth-innerWidth;
+    hst.style.transform=`translate3d(${p*max}px,0,0)`;
+    hsb.style.width=p*100+'%';
+    hsn.textContent='0'+Math.min(4,1+Math.floor(p*4.2));
+  }
+  /* stacked cards scale */
+  $$('.card').forEach((c,i,a)=>{const nx=a[i+1];if(!nx||mobile()){c.style.transform='';return}
+    const d=nx.getBoundingClientRect().top-c.getBoundingClientRect().top;const k=Math.max(0,Math.min(1,1-d/300));
+    c.style.transform=`scale(${1-k*.05})`;c.style.filter=`brightness(${1-k*.06})`});
+  /* parallax contact bg */
+  if(cbg){const r=cbg.parentElement.getBoundingClientRect();cbg.style.transform=`translateY(${(r.top/vh)*-60}px)`}
+  /* frame scroll scale */
+  const fr=$('.hero .pic');if(fr&&y<vh*1.2)fr.style.translate=`0 ${y*.12}px`;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',()=>{frame();setG(document.documentElement.dataset.g)});
 
-/* cursor glow + tilt */
-const glow=$('#glow');
-if(matchMedia('(pointer:fine)').matches&&!reduce){
-  addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+/* ---------- cursor + magnetic + tilt ---------- */
+if(fine&&!reduce){
+  const c1=$('#cur'),c2=$('#cur2');let mx=innerWidth/2,my=innerHeight/2,x2=mx,y2=my;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-4}px,${my-4}px)`});
+  (function loop(){x2+=(mx-x2)*.16;y2+=(my-y2)*.16;c2.style.transform=`translate(${x2-c2.offsetWidth/2}px,${y2-c2.offsetHeight/2}px)`;requestAnimationFrame(loop)})();
+  c1.style.translate=c2.style.translate='0 0';c1.style.left=c2.style.left='0';
+  document.addEventListener('pointerover',e=>{const t=e.target.closest('a,button,summary,label,[data-cur]');c2.classList.remove('big','img');c2.textContent='';
+    if(!t)return;if(t.dataset.cur==='img'){c2.classList.add('img');c2.textContent='גילי'}else if(t.dataset.cur==='drag'){c2.classList.add('img');c2.textContent='⟷ גררו'}else c2.classList.add('big')});
+  $$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.38}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')});
   const tilt=$('#tilt');
   tilt.parentElement.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
   tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='');
-  $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
-}else glow.style.display='none';
+}else{$('#cur').remove();$('#cur2').remove()}
 
-/* testimonials loop */
-const tt=$('#ttrack');tt.innerHTML+=tt.innerHTML;
+/* ---------- leaves canvas ---------- */
+(()=>{if(reduce)return;const cv=$('#leaves'),x=cv.getContext('2d');let W,H,vis=true;const P=[];
+  const rs=()=>{W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio};rs();addEventListener('resize',rs);
+  const cols=['#a6dca0','#5fae6a','#c9ecc4','#f3dcae'];
+  for(let i=0;i<34;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:(6+Math.random()*12)*devicePixelRatio,vy:(.2+Math.random()*.5)*devicePixelRatio,vx:(Math.random()-.5)*.4,r:Math.random()*6,vr:(Math.random()-.5)*.02,c:cols[i%4],a:.25+Math.random()*.45});
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  let mxp=0;addEventListener('pointermove',e=>mxp=(e.clientX/innerWidth-.5));
+  (function d(){requestAnimationFrame(d);if(!vis)return;x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+mxp*.8;p.r+=p.vr;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.quadraticCurveTo(p.s*.8,0,0,p.s);x.quadraticCurveTo(-p.s*.8,0,0,-p.s);x.fill();x.restore()})})();
+})();
 
-/* quiz */
-const qs=$$('.qq'),bar=$('#qbar');let qi=0;
-$$('.opts button').forEach(b=>b.addEventListener('click',()=>{qs[qi].classList.remove('on');qi++;qs[qi].classList.add('on');bar.style.width=(qi/(qs.length-1)*100)+'%';if(qi===qs.length-1)confetti()}));
+/* ---------- before/after ---------- */
+const ba=$('#ba'),baR=$('#baR');
+const setBA=v=>ba.style.setProperty('--p',v+'%');
+baR.addEventListener('input',()=>setBA(100-baR.value));setBA(50);
+/* intro wiggle */
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||reduce)return;o.disconnect();let t0=performance.now();
+  (function w(t){const k=(t-t0)/1800;if(k>1){setBA(50);baR.value=50;return}const v=50+Math.sin(k*Math.PI*2)*22*(1-k);setBA(v);requestAnimationFrame(w)})(t0)},{threshold:.5}).observe(ba);
 
-/* confetti */
-function confetti(){if(reduce)return;const cols=['#5fae6a','#a6dca0','#f3dcae','#1f4a33','#e0a531'];
-  for(let i=0;i<90;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%5];c.style.animationDuration=2+Math.random()*2.5+'s';c.style.animationDelay=Math.random()*.4+'s';c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+/* ---------- panels ---------- */
+$$('.panel').forEach(p=>{const act=()=>{$$('.panel').forEach(o=>o.classList.toggle('act',o===p))};p.addEventListener('mouseenter',()=>!mobile()&&act());p.addEventListener('focus',act);p.addEventListener('click',act)});
 
-/* countdown to end of month */
+/* ---------- calculator ---------- */
+const cH=$('#cH'),cW=$('#cW'),cG=$('#cG');
+function calc(){
+  [cH,cW,cG].forEach(r=>r.style.setProperty('--f',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+  if(+cG.value>+cW.value){cG.value=cW.value}
+  const h=cH.value/100,w=+cW.value,g=+cG.value,b=w/(h*h),diff=w-g;
+  $('#oH').textContent=cH.value+' ס״מ';$('#oW').textContent=w+' ק״ג';$('#oG').textContent=g+' ק״ג';
+  $('#bmi').textContent=b.toFixed(1);
+  const deg=Math.max(-90,Math.min(90,(b-15)/(40-15)*180-90));$('#needle').style.transform=`rotate(${deg}deg)`;
+  const [t,c]=b<18.5?['תת-משקל','#cfe3f5']:b<25?['משקל תקין','#a6dca0']:b<30?['עודף משקל','#f3dcae']:['השמנה','#f1c4ae'];
+  const cat=$('#cat');cat.textContent=t;cat.style.background=c;
+  const gb=g/(h*h),out=$('#cOut');
+  if(diff<=0)out.innerHTML='<b>כבר ביעד? 🎉</b><br>אפשר לעבוד על חיטוב, כוח ושמירה.';
+  else if(gb<18.5)out.innerHTML='<b>רגע ✋</b><br>היעד שבחרת נמוך מהטווח הבריא לגובה שלך. בואו נגדיר יחד יעד בריא ונכון.';
+  else{const a=Math.ceil(diff/1),z=Math.ceil(diff/.5);out.innerHTML=`להוריד <b>${diff} ק״ג</b> בקצב בריא ייקח בערך<br><b style="font-size:1.6rem;color:var(--green)">${a}–${z} שבועות</b><br>וזה הרבה פחות ממה שנראה, כשעושים את זה נכון.`}
+}
+[cH,cW,cG].forEach(r=>r.addEventListener('input',calc));calc();
+
+/* ---------- chat demo ---------- */
+(()=>{const ms=$$('#msgs .m'),ty=$('#typing'),st=$('#waStatus');let started=false;
+  new IntersectionObserver(e=>{if(!e[0].isIntersecting||started)return;started=true;let i=0;
+    (function next(){if(i>=ms.length){setTimeout(()=>{ms.forEach(m=>m.classList.remove('show','in'));i=0;next()},6000);return}
+      const m=ms[i],her=m.classList.contains('her'),wait=her?1300:700;
+      if(her){ty.classList.add('show');st.textContent='מקליד/ה...'}
+      setTimeout(()=>{ty.classList.remove('show');st.textContent='מחובר/ת';m.classList.add('show');ty.parentNode.insertBefore(ty,null);requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('in')));i++;
+        const vis=ms.filter(x=>x.classList.contains('show'));if(vis.length>5)vis[0].classList.remove('show','in');setTimeout(next,her?900:1100)},reduce?0:wait)})()},{threshold:.4}).observe($('#msgs'));
+})();
+
+/* ---------- testimonials loop ---------- */
+['#tr1','#tr2'].forEach(s=>{const t=$(s);t.innerHTML+=t.innerHTML});
+
+/* ---------- countdown (end of month) ---------- */
 const end=new Date();end.setMonth(end.getMonth()+1,1);end.setHours(0,0,0,0);
 const pad=n=>String(n).padStart(2,'0');
-setInterval(()=>{let s=Math.max(0,(end-new Date())/1000|0);$('#td').textContent=s/86400|0;$('#th').textContent=pad(s%86400/3600|0);$('#tm').textContent=pad(s%3600/60|0);$('#ts').textContent=pad(s%60)},1000);
+const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0);$('#td').textContent=s/86400|0;$('#th').textContent=pad(s%86400/3600|0);$('#tm').textContent=pad(s%3600/60|0);$('#ts').textContent=pad(s%60)};tick();setInterval(tick,1000);
 
-/* toast: generic, not fake live data */
-const msgs=['💬 הליווי כולל צ׳ק-אין שבועי בוואטסאפ','🥗 תפריט מותאם אישית – גם לצמחונים','⏱️ אימונים של 20 דקות מהבית','🛡️ 14 ימי אחריות להחזר כספי'];let mi=0;const toast=$('#toast');
-setTimeout(function show(){$('#toastTxt').textContent=msgs[mi++%msgs.length];toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),5000);setTimeout(show,16000)},9000);
+/* ---------- WhatsApp bubble ---------- */
+const bub=$('#bub');let bubClosed=false;
+setTimeout(()=>{if(!bubClosed)bub.classList.add('on')},9000);
+$('#bubX').onclick=()=>{bubClosed=true;bub.classList.remove('on')};
 
-/* form */
+/* ---------- form → WhatsApp ---------- */
 $('#lead').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(!f.name.value.trim()||!/^[0-9+\-\s]{9,}$/.test(f.phone.value)){f.reportValidity();return alert('נא למלא שם וטלפון תקינים')}
-  if(!$('#agree').checked)return alert('יש לאשר את מדיניות הפרטיות כדי שנוכל לחזור אלייך');
-  /* TODO: לחבר כאן לשירות הלידים (Netlify Forms / CRM / Webhook) */
-  f.innerHTML='<h3 style="font-size:1.8rem">איזה כיף! 🎉</h3><p>קיבלנו. נחזור אלייך תוך 24 שעות.</p>';confetti()});
+  const name=f.name.value.trim(),phone=f.phone.value.trim();let bad=false;
+  [[f.name,name.length>1],[f.phone,/^[0-9+\-\s()]{9,}$/.test(phone)]].forEach(([el,ok])=>{el.parentElement.classList.toggle('err',!ok);if(!ok)bad=true});
+  if(bad){(f.querySelector('.err input')||f.name).focus();return}
+  if(!$('#agree').checked){const c=$('#agree').closest('.consent');c.style.color='#c4643f';c.animate([{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'none'}],{duration:350});return}
+  const g=f.g.value,goal=f.goal.value,msg=f.msg.value.trim();
+  const text=`היי גילי! 👋\nשמי ${name} (${g}).\nטלפון: ${phone}\nמטרה: ${goal}${msg?`\n\n${msg}`:''}\n\nאשמח לשיחת היכרות 🙂${$('#mkt').checked?'\n(מאשר/ת קבלת עדכונים)':''}`;
+  window.open(waURL(text),'_blank','noopener');
+  f.innerHTML=`<div class="ok"><div class="em">🎉</div><h3 style="color:var(--deep);font-size:2rem">איזה כיף, ${name.split(' ')[0].replace(/[<>&"]/g,'')}!</h3><p style="color:var(--soft)">WhatsApp נפתח עם ההודעה שלך. נשאר רק ללחוץ “שלח” ואחזור אלייך בהקדם 💚</p><a class="btn btn-wa" style="margin-top:20px" href="${waURL(text)}" target="_blank" rel="noopener">לא נפתח? לחצו כאן</a></div>`;
+  confetti()});
+$$('.fl input').forEach(i=>i.addEventListener('input',()=>i.parentElement.classList.remove('err')));
+$('#agree').addEventListener('change',e=>e.target.closest('.consent').style.color='');
 
-/* modals */
+/* ---------- confetti ---------- */
+function confetti(){if(reduce)return;const cols=['#5fae6a','#a6dca0','#f3dcae','#1f4a33','#e0a531','#25d366'];
+  for(let i=0;i<120;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDuration=2+Math.random()*2.5+'s';c.style.animationDelay=Math.random()*.5+'s';c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),5600)}}
+
+/* ---------- modals ---------- */
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>$('#m-'+b.dataset.open).classList.add('on')));
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.classList.remove('on')}));
 addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.on').forEach(m=>m.classList.remove('on'))});
 
-/* cookies consent (stored 12 months) */
-const ck=$('#cookie'),KEY='kala_consent';
-function getC(){try{const c=JSON.parse(localStorage.getItem(KEY));return c&&c.exp>Date.now()?c:null}catch{return null}}
-function save(a,m){localStorage.setItem(KEY,JSON.stringify({a,m,exp:Date.now()+365*864e5}));ck.classList.remove('on');applyConsent()}
-function applyConsent(){const c=getC();if(!c)return;/* if(c.a) load analytics here; if(c.m) load pixel here */}
-if(!getC())setTimeout(()=>ck.classList.add('on'),1200);else applyConsent();
-$('#ckAll').onclick=()=>save(true,true);
-$('#ckNone').onclick=()=>save(false,false);
+/* ---------- cookies (12 months) ---------- */
+const ck=$('#cookie'),KEY='gili_consent';
+const getC=()=>{try{const c=JSON.parse(localStorage.getItem(KEY));return c&&c.exp>Date.now()?c:null}catch{return null}};
+function applyConsent(){const c=getC();if(!c)return;/* כאן טוענים Analytics אם c.a, ו-Pixel אם c.m */}
+function save(a,m){try{localStorage.setItem(KEY,JSON.stringify({a,m,exp:Date.now()+365*864e5}))}catch{}ck.classList.remove('on','more');applyConsent()}
+if(!getC())setTimeout(()=>ck.classList.add('on'),2600);else applyConsent();
+$('#ckAll').onclick=()=>save(true,true);$('#ckNone').onclick=()=>save(false,false);
 $('#ckMore').onclick=()=>{if(ck.classList.contains('more'))save($('#ckA').checked,$('#ckM').checked);else{ck.classList.add('more');$('#ckMore').textContent='שמירת הבחירה'}};
 $('#cookieSettings').onclick=()=>{const c=getC();$('#ckA').checked=!!(c&&c.a);$('#ckM').checked=!!(c&&c.m);ck.classList.add('on','more');$('#ckMore').textContent='שמירת הבחירה'};
 
-onScroll();
+frame();
 })();
 </script>
 </body>
