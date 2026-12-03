@@ -527,7 +527,70 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
 .confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:1001;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.rv,.fade-in,.ch{opacity:1;transform:none}.imgrev,.frame{clip-path:none}.sp .w>span{transform:none}}
+
+/* ============ V3 · PREMIUM LAYER ============ */
+/* blur-to-sharp heading reveal */
+.sp .w>span{filter:blur(10px);opacity:0;transition:transform 1.1s var(--ease),filter 1.1s var(--ease),opacity .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.sp.on .w>span{filter:none;opacity:1}
+/* shimmering text */
+.shine{background:linear-gradient(100deg,var(--deep) 0%,var(--green) 30%,var(--mint2) 45%,var(--green) 60%,var(--deep) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shineText 6s ease-in-out infinite}
+@keyframes shineText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cin h2 em.shine{background-image:linear-gradient(100deg,var(--mint2),#fff8e6,var(--mint2),var(--mint))}
+/* living waves */
+.wave{display:block;line-height:0;color:var(--deep);margin:-1px 0;position:relative;z-index:2;pointer-events:none}
+.wave svg{width:100%;height:clamp(50px,7vw,110px);display:block}
+.wave.flip{transform:scaleY(-1)}
+/* hand-drawn note in hero */
+.hand{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--green);font:500 1rem var(--sans);transform:rotate(-2deg);opacity:0;transition:opacity .8s 1.6s}
+.go .hand{opacity:1}
+.hand svg{width:70px;height:44px;overflow:visible;flex:none}
+.hand path{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.4s 1.8s var(--ease)}
+.go .hand path{stroke-dashoffset:0}
+.hero-txt{will-change:transform,opacity}
+/* manifesto */
+.mani{padding:150px 0;background:linear-gradient(180deg,var(--milk),var(--cream))}
+.mani p{font:900 clamp(2.1rem,5vw,4.3rem)/1.16 var(--serif);color:var(--deep);text-align:center;max-width:16em;margin-inline:auto;letter-spacing:-.015em}
+.mani .mw{opacity:.13;transition:opacity .4s,color .4s}
+.mani .mw.lit{opacity:1}
+.mani .mw.g{color:var(--green)}
+.mani small{display:block;text-align:center;margin-top:34px;color:var(--soft);font-size:1.05rem}
+/* ===== a day in the new life ===== */
+.day{height:520vh;padding:0;position:relative;overflow:visible}
+.day-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;background:var(--sky,#f6efdf);color:var(--deep);transition:color .6s}
+.day.night .day-sticky{color:var(--milk)}
+.day-sticky::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 70% 30%,rgba(255,255,255,.4),transparent 60%);pointer-events:none}
+.day-grid{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;width:min(1200px,92vw);margin-inline:auto}
+.day .eyebrow{color:currentColor;opacity:.75}
+.day h2{font-size:clamp(2rem,3.8vw,3.2rem);max-width:12em}
+.clock{font:900 clamp(4.5rem,11vw,9.5rem)/1 var(--serif);letter-spacing:-.03em;margin:26px 0 10px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.arc{width:min(420px,100%);height:auto;overflow:visible;display:block}
+.arc .track{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:3 7;opacity:.4}
+.arc .horizon{stroke:currentColor;stroke-width:1.5;opacity:.3}
+.arc .halo{opacity:.35}
+.scenes{position:relative;height:min(68vh,600px)}
+.scene{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;gap:22px;opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px);transition:opacity .8s var(--ease),transform 1s var(--ease),filter .8s var(--ease);pointer-events:none}
+.scene.on{opacity:1;transform:none;filter:none}
+.scene.past{transform:translateY(-40px) scale(.97)}
+.scene figure{margin:0;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);position:relative;min-height:0}
+.scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s linear}
+.scene.on img{transform:scale(1)}
+.scene .t{position:absolute;top:18px;right:18px;width:max-content;background:rgba(255,250,240,.9);color:var(--deep);border-radius:999px;padding:.35em 1em;font-weight:700;font-size:.9rem;backdrop-filter:blur(8px)}
+.scene h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.scene p{font-size:1.08rem;opacity:.85;margin-top:8px;max-width:30em}
+.day-prog{position:absolute;bottom:26px;right:50%;transform:translateX(50%);display:flex;gap:10px;z-index:3}
+.day-prog i{width:34px;height:4px;border-radius:4px;background:currentColor;opacity:.2;transition:opacity .4s,width .5s var(--ease)}
+.day-prog i.on{opacity:1;width:56px}
+@media(max-width:900px){
+  .day-grid{grid-template-columns:1fr;gap:10px;align-content:center}
+  .clock{font-size:clamp(3.2rem,15vw,4.6rem);margin:6px 0 0}
+  .arc{display:none}
+  .day h2{font-size:1.5rem}
+  .scenes{height:58svh}
+  .scene{gap:12px}.scene h3{font-size:1.4rem}.scene p{font-size:.96rem}
+}
+.js-marq .mrow{animation:none!important}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.rv,.fade-in,.ch{opacity:1;transform:none}.imgrev,.frame{clip-path:none}.sp .w>span{transform:none;filter:none;opacity:1}.day{height:auto}.day-sticky{position:relative;height:auto;padding:100px 0}.scene{position:relative;opacity:1;filter:none;transform:none}.scenes{height:auto;display:grid;gap:40px}.scene figure{height:300px}.mani .mw{opacity:1}}
 </style>
 </head>
 <body class="lock">
@@ -562,7 +625,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   <canvas id="leaves"></canvas>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
-    <div>
+    <div class="hero-txt" id="heroTxt">
       <span class="tag fade-in d1"><b></b> נפתחו מקומות לליווי אישי החודש</span>
       <h1 id="h1"><span class="w1">להוריד</span> <span class="w1">במשקל</span> <span class="w1">בפעם</span> <span class="hl"><span class="w1">האחרונה</span><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 Q 60 2 110 10 T 197 7"/></svg></span><span class="w1">.</span></h1>
       <p class="lead fade-in d2"><span data-f="תדמייני את הבוקר שבו הג׳ינס נסגר בלי לשאוף אוויר, יש לך כוח עד הערב, ואת מפסיקה לחשוב על אוכל כל היום." data-m="תדמיין את הבוקר שבו המכנסיים נסגרים בלי לשאוף אוויר, יש לך כוח עד הערב, ואתה מפסיק לחשוב על אוכל כל היום.">תדמייני את הבוקר שבו הג׳ינס נסגר בלי לשאוף אוויר, יש לך כוח עד הערב, ואת מפסיקה לחשוב על אוכל כל היום.</span> <b>ככה זה מרגיש כשהשיטה סוף סוף מתאימה לך.</b> אני גילי, ואני מביאה לשם <b>גברים ונשים</b>, בלי רעב ובלי לוותר על החיים.</p>
@@ -574,6 +637,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
         <div class="faces"><span style="background:#c9ecc4">ש</span><span style="background:#f3dcae">א</span><span style="background:#e6d0f0">מ</span><span style="background:#cfe3f5">י</span><span style="background:#fde2cf">+</span></div>
         <div><span class="stars">★★★★★</span><br>גברים ונשים כבר עשו את השינוי</div>
       </div>
+      <div class="hand" aria-hidden="true"><svg viewBox="0 0 70 44"><path d="M66 6 C 50 2, 20 6, 14 30 M14 30 L 6 20 M14 30 L 24 24"/></svg>שיחה ראשונה עליי, בלי התחייבות 🙂</div>
     </div>
     <div class="pic">
       <div class="ring"></div>
@@ -606,7 +670,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
     </div>
     <div>
       <span class="eyebrow rv">נעים להכיר</span>
-      <h2 class="h2 sp">היי, אני <span class="nm">גילי</span>. ואני יודעת בדיוק איך זה מרגיש.</h2>
+      <h2 class="h2 sp">היי, אני <span class="nm shine">גילי</span>. ואני יודעת בדיוק איך זה מרגיש.</h2>
       <p class="story rv">גם אני הייתי שם. ניסיתי כל דיאטה שקיימת, ירדתי, עליתי, ושוב התחלתי מההתחלה ביום ראשון. עד שהבנתי ש<b>הבעיה אף פעם לא הייתה כוח הרצון שלי, אלא השיטה.</b></p>
       <p class="story rv">היום אני מלווה <b>גברים ונשים</b> בכל גיל לבנות דרך חיים שאפשר באמת לחיות איתה. בלי לסבול, בלי להרגיש אשמה על כל ביס, ועם מישהי שזמינה בשבילכם כשקשה.</p>
       <div class="creds rv">
@@ -622,11 +686,47 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   </div>
 </section>
 
+<!-- ======= MANIFESTO ======= -->
+<section class="mani" aria-label="מסר">
+  <div class="wrap">
+    <p id="mani">לא חסר לך כוח רצון. חסרה לך <span data-g>דרך</span> שמתאימה לחיים שלך, ומישהי שתלך אותה <span data-g>איתך</span> עד הסוף.</p>
+    <small class="rv">ומהרגע שיש את שתיהן, הכל מתחיל לזוז.</small>
+  </div>
+</section>
+
+<!-- ======= A DAY IN THE NEW LIFE ======= -->
+<section class="day" id="day">
+  <div class="day-sticky">
+    <div class="day-grid">
+      <div>
+        <span class="eyebrow">גללו לאט</span>
+        <h2>יום אחד בחיים החדשים שלך.</h2>
+        <div class="clock" id="clock" aria-hidden="true">07:00</div>
+        <svg class="arc" viewBox="0 0 400 220" aria-hidden="true">
+          <path class="track" d="M20 200 A180 180 0 0 1 380 200"/>
+          <line class="horizon" x1="0" y1="200" x2="400" y2="200"/>
+          <circle class="halo" id="halo" cx="380" cy="200" r="30" fill="#fff6d8"/>
+          <circle class="sun" id="sun" cx="380" cy="200" r="16" fill="#f3c766"/>
+        </svg>
+      </div>
+      <div class="scenes" id="scenes">
+        <article class="scene on"><figure><img src="media/gili/jar.jpg" alt="ארוחת בוקר צבעונית בצנצנת" loading="lazy"><span class="t">07:00 · בוקר</span></figure><div><h3>קמים בלי להילחם בשעון.</h3><p>יש אנרגיה כבר מהבוקר. הבגדים נסגרים בקלות, ואין יותר את הרגע הזה מול המראה.</p></div></article>
+        <article class="scene"><figure><img src="media/gili/bowl.jpg" alt="ארוחת צהריים בריאה" loading="lazy"><span class="t">13:00 · צהריים</span></figure><div><h3>אוכלים טוב. בלי לספור.</h3><p>ארוחה משביעה וטעימה, בלי לחשוב פעמיים ובלי לחכות בפחד לנפילה של אחר הצהריים.</p></div></article>
+        <article class="scene"><figure><img src="media/gili/women-home.jpg" alt="אימון קצר בבית" loading="lazy"><span class="t">17:30 · אחר הצהריים</span></figure><div><h3>עשרים דקות. וזהו.</h3><p>אימון קצר בסלון, ומרגישים חזקים יותר מאשר אחרי שעה במכון שלא באמת רצית ללכת אליו.</p></div></article>
+        <article class="scene"><figure><img src="media/gili/plate.jpg" alt="ארוחת ערב משפחתית" loading="lazy"><span class="t">20:00 · ערב</span></figure><div><h3>ארוחת ערב עם המשפחה. בלי אשמה.</h3><p>אוכלים את אותו אוכל כמו כולם, נהנים מכל ביס, ונשארים בדרך.</p></div></article>
+        <article class="scene"><figure><img src="media/gili/calm.jpg" alt="רגע של שקט בערב" loading="lazy"><span class="t">23:00 · לילה</span></figure><div><h3>בלי נשנושים מול המקרר.</h3><p>נרדמים בשקט, עם תחושה שהיום היה טוב. ומחר עוד יום כזה, ועוד אחד, עד שזה פשוט מי שאתם.</p></div></article>
+      </div>
+    </div>
+    <div class="day-prog" id="dayProg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z"><animate attributeName="d" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z;M0,80 C420,10 980,120 1440,52 L1440,120 L0,120 Z;M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z"/></path></svg></div>
 <!-- ======= BEFORE / AFTER ======= -->
 <section class="ba-sec">
   <div class="wrap center">
     <span class="eyebrow rv">גררו את הפס</span>
-    <h2 class="h2 sp">החיים לפני, והחיים אחרי שמחליטים.</h2>
+    <h2 class="h2 sp">אותו אדם. חיים אחרים לגמרי.</h2>
     <p class="sub rv">ירידה במשקל זה לא רק מספר על המשקל. זה איך שמרגישים כשקמים בבוקר.</p>
   </div>
   <div class="wrap">
@@ -641,12 +741,13 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   </div>
 </section>
 
+<div class="wave flip" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z"><animate attributeName="d" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z;M0,80 C420,10 980,120 1440,52 L1440,120 L0,120 Z;M0,64 C320,120 720,8 1440,72 L1440,120 L0,120 Z"/></path></svg></div>
 <!-- ======= WHY ME ======= -->
 <section id="why">
   <div class="wrap why-wrap">
     <div class="why-side">
       <span class="eyebrow rv">למה דווקא אני?</span>
-      <h2 class="h2 sp">מה ישתנה אצלך. לא מה תלמד/י.</h2>
+      <h2 class="h2 sp">לא עוד שיטה. תוצאה שמרגישים.</h2>
       <p class="sub rv">אף אחד לא באמת רוצה "תהליך". רוצים לראות את המספר יורד, להרגיש טוב בבגדים ולדעת שזה לא יחזור. זה מה שאנחנו בונים.</p>
       <a href="#contact" class="btn btn-main mag rv">בואו נכיר ←</a>
     </div>
@@ -772,7 +873,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   <!-- ✏️ המחירים כאן הם דוגמה – לעדכן למחירים האמיתיים -->
   <div class="wrap center">
     <span class="eyebrow rv">בחרו את המסלול שלכם</span>
-    <h2 class="h2 sp">שלוש אפשרויות. מטרה אחת.</h2>
+    <h2 class="h2 sp">שלושה מסלולים. סוף אחד שמח.</h2>
     <p class="sub rv">לא בטוחים מה מתאים? בשיחת ההיכרות נבחר יחד, בלי לחץ.</p>
   </div>
   <div class="wrap plans">
@@ -913,7 +1014,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
     <div class="cin">
       <div>
         <span class="eyebrow" style="color:var(--mint2)">בואו נדבר</span>
-        <h2>הגרסה הכי טובה שלך <em>מתחילה בהודעה אחת.</em></h2>
+        <h2>הגרסה הכי טובה שלך <em class="shine">מתחילה בהודעה אחת.</em></h2>
         <p>השאירו פרטים ואחזור אליכם באופן אישי תוך 24 שעות לשיחת היכרות חינם. בלי לחץ ובלי התחייבות.</p>
         <div class="cards">
           <a class="ccard" data-wa="היי גילי! הגעתי מדף הנחיתה 🙂" target="_blank" rel="noopener"><span class="ic wa"><svg class="i"><use href="#wa"/></svg></span><div><small>וואטסאפ (הכי מהיר)</small><b data-phone-txt>050-000-0000</b></div></a>
@@ -1099,6 +1200,7 @@ function frame(){
   if(cbg){const r=cbg.parentElement.getBoundingClientRect();cbg.style.transform=`translateY(${(r.top/vh)*-60}px)`}
   /* frame scroll scale */
   const fr=$('.hero .pic');if(fr&&y<vh*1.2)fr.style.translate=`0 ${y*.12}px`;
+  v3Frame(y,vh);
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',()=>{frame();setG(document.documentElement.dataset.g)});
@@ -1128,6 +1230,50 @@ if(fine&&!reduce){
     P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+mxp*.8;p.r+=p.vr;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
       x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.quadraticCurveTo(p.s*.8,0,0,p.s);x.quadraticCurveTo(-p.s*.8,0,0,-p.s);x.fill();x.restore()})})();
 })();
+
+
+/* ===== V3: manifesto split ===== */
+const mani=$('#mani');
+(()=>{const out=[];[...mani.childNodes].forEach(n=>{if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(t=>out.push(!t||/^\s+$/.test(t)?t:`<span class="mw">${t}</span>`));else out.push(`<span class="mw g">${n.textContent}</span>`)});mani.innerHTML=out.join('')})();
+const mws=$$('.mw',mani);
+
+/* ===== V3: a day in the new life ===== */
+const day=$('#day'),scenes=$$('.scene'),dprog=$$('#dayProg i'),clock=$('#clock'),sun=$('#sun'),halo=$('#halo');
+const skies=[[246,239,223],[226,244,221],[243,220,174],[236,204,168],[31,74,51]];
+const times=[7*60,13*60,17*60+30,20*60,23*60];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function dayFrame(vh){
+  const r=day.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+  const p=Math.max(0,Math.min(.9999,-r.top/(r.height-vh)));
+  const f=p*(scenes.length-1),i=Math.floor(f),t=f-i,j=Math.min(i+1,scenes.length-1);
+  const idx=Math.round(f);
+  scenes.forEach((s,k)=>{s.classList.toggle('on',k===idx);s.classList.toggle('past',k<idx)});
+  dprog.forEach((d,k)=>d.classList.toggle('on',k===idx));
+  const c=mix(skies[i],skies[j],t);day.style.setProperty('--sky',`rgb(${c})`);
+  day.classList.toggle('night',f>3.45);
+  const m=Math.round(times[i]+(times[j]-times[i])*t);clock.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const a=Math.PI*(m-6*60)/(17*60);const cx=200+180*Math.cos(a),cy=200-180*Math.sin(a);
+  sun.setAttribute('cx',cx);sun.setAttribute('cy',cy);halo.setAttribute('cx',cx);halo.setAttribute('cy',cy);
+  sun.setAttribute('fill',f>3.45?'#fffaf0':'#f3c766');
+}
+
+/* ===== V3: hero parallax (mouse) ===== */
+const heroTxt=$('#heroTxt'),chips=$$('.chip');
+if(fine&&!reduce){$('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;chips.forEach((c,i)=>{const d=(i+1)*14;c.style.translate=`${-x*d}px ${-y*d}px`})});}
+
+/* ===== V3: marquee reacts to scroll velocity ===== */
+const rows=$$('.mrow');let mv=0,mlast=scrollY;const mpos=rows.map(()=>0);
+if(!reduce){document.body.classList.add('js-marq');
+  (function mloop(){const y=scrollY,v=y-mlast;mlast=y;mv+=(v-mv)*.1;
+    rows.forEach((r,i)=>{const dir=r.closest('.alt')?-1:1;const w=r.scrollWidth/2;mpos[i]+=dir*(.6+Math.abs(mv)*.35);if(mpos[i]>w)mpos[i]-=w;if(mpos[i]<0)mpos[i]+=w;r.style.transform=`translate3d(${mpos[i]}px,0,0) skewX(${Math.max(-8,Math.min(8,mv*.25))}deg)`});
+    requestAnimationFrame(mloop)})();}
+
+function v3Frame(y,vh){
+  if(y<vh*1.1){heroTxt.style.transform=`translateY(${y*.22}px)`;heroTxt.style.opacity=Math.max(0,1-y/vh*1.3)}
+  const mr=mani.getBoundingClientRect();const mp=Math.min(1,Math.max(0,(vh*.85-mr.top)/(mr.height+vh*.35)));const lit=Math.round(mp*mws.length*1.15);mws.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+  dayFrame(vh);
+  const dr=day.getBoundingClientRect();if(dr.top<vh*.5&&dr.bottom>vh*.5)sticky.classList.remove('on');
+}
 
 /* ---------- before/after ---------- */
 const ba=$('#ba'),baR=$('#baR');
