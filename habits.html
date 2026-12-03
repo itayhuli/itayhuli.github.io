@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מקצב – תוכנית ליווי לבניית הרגלי תזונה ואורח חיים בריא</title>
+<meta name="description" content="תוכנית ליווי אישית לבניית הרגלי תזונה ואורח חיים בריא, בקצב שמתאים לחיים שלכם. בלי מאבק, בלי דיאטות קיצוניות, עם ליווי ומסגרת. השאירו פרטים לשיחת היכרות.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:title" content="מקצב – הרגלים בריאים בקצב שלכם">
+<meta property="og:description" content="תוכנית ליווי אישית לבניית הרגלי תזונה ואורח חיים בריא, בקצב שמתאים לחיים שלכם.">
+<meta property="og:image" content="media/habits/cooking.jpg">
+<link rel="preload" href="fonts/frank-ruhl-libre-hebrew-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/habits/cooking.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* =====================================================================
+   מקצב · Design system
+   Identity: "the rhythm of a day" — the page moves from dawn (bone/butter)
+   through daylight (sage) to evening (deep olive). Motif: habit-tracker
+   dots and a thin rhythm line. Accent: clay (terracotta) for action only.
+   ===================================================================== */
+:root{
+  --bone:#f4efe6; --paper:#fbf8f2; --butter:#f1dfb4; --sand:#e7dccb;
+  --sage:#a9b99c; --sage-l:#dfe6d6; --olive:#2f3d2c; --night:#1b2419;
+  --ink:#1f2620; --muted:#5b6457; --line:#ddd3c2;
+  --clay:#b0562f; --clay-d:#8f4322; --clay-l:#f3d8c8;
+  --serif:'Frank Ruhl Libre',Georgia,serif; --sans:Heebo,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --r-s:14px; --r-m:22px; --r-l:34px;
+  --sh:0 1px 2px rgba(31,38,32,.04),0 24px 48px -28px rgba(31,38,32,.28);
+  --pad:clamp(96px,12vw,168px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 18px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:900;margin:0;line-height:1.06;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,input{font:inherit}
+.wrap{width:min(1240px,90vw);margin-inline:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+::selection{background:var(--butter)}
+.skip{position:fixed;top:10px;right:10px;z-index:200;background:var(--olive);color:#fff;padding:10px 16px;border-radius:10px;transform:translateY(-200%);transition:transform .3s}
+.skip:focus{transform:none}
+
+/* ---------- type scale ---------- */
+.kicker{display:inline-flex;align-items:center;gap:12px;font:500 .86rem/1 var(--sans);letter-spacing:.14em;color:var(--clay);margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+.kicker b{font-weight:700;font-family:var(--serif);letter-spacing:0;font-size:1rem}
+.h-xl{font-size:clamp(2.9rem,7vw,6.4rem);line-height:.98}
+.h-l{font-size:clamp(2.3rem,4.8vw,4.2rem)}
+.h-m{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.2}
+.lede{font-size:clamp(1.08rem,1.5vw,1.28rem);color:var(--muted);max-width:36em;line-height:1.75}
+.accent{color:var(--clay)}
+.soft{color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{--bg:var(--clay);--fg:#fff;position:relative;display:inline-flex;align-items:center;gap:14px;padding:18px 18px 18px 30px;border-radius:999px;border:0;background:var(--bg);color:var(--fg);font:700 1.06rem/1.2 var(--sans);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),background .3s}
+.btn .arr{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none;overflow:hidden;position:relative}
+.btn .arr svg{width:18px;height:18px;transition:transform .55s var(--ease-out)}
+.btn .arr svg+svg{position:absolute;transform:translateX(30px)}
+.btn:hover .arr svg:first-child{transform:translateX(-30px)}
+.btn:hover .arr svg+svg{transform:none}
+.btn::before{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .4s;z-index:-1}
+.btn:hover::before{opacity:1}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(176,86,47,.65)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-lg{padding:22px 22px 22px 36px;font-size:1.15rem}
+.btn-dark{--bg:var(--olive)}
+.btn-dark:hover{box-shadow:0 18px 36px -16px rgba(47,61,44,.7)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--olive);text-decoration:none;padding:10px 4px;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1.5px no-repeat;transition:background-size .5s var(--ease-out)}
+.link:hover{background-size:100% 1.5px}
+
+/* ---------- reveal system ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .wd>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s var(--ease-out);transition-delay:calc(var(--i)*45ms)}
+.split.in .wd>span{transform:none}
+.mask{overflow:hidden;clip-path:inset(12% 12% 12% 12% round var(--r-l));transition:clip-path 1.5s var(--ease-out)}
+.mask img{transform:scale(1.22);transition:transform 2s var(--ease-out)}
+.mask.in{clip-path:inset(0 0 0 0 round var(--r-l))}
+.mask.in img{transform:scale(1)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;padding:22px 0;transition:padding .5s var(--ease),background .5s,box-shadow .5s,transform .6s var(--ease)}
+.hdr.solid{padding:12px 0;background:rgba(244,239,230,.84);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 1px 0 rgba(31,38,32,.07)}
+.hdr.away{transform:translateY(-110%)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-mark circle{transition:fill .4s}
+.brand-name{font:900 1.6rem/1 var(--serif);color:var(--olive)}
+.brand-sub{display:block;font:500 .72rem/1.2 var(--sans);color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.menu{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.98rem}
+.menu a{text-decoration:none;color:var(--ink);opacity:.8;transition:opacity .3s}
+.menu a:hover{opacity:1}
+.hdr .btn{padding:10px 10px 10px 20px;font-size:.95rem}
+.hdr .btn .arr{width:30px;height:30px}
+@media(max-width:1000px){.menu{display:none}}
+@media(max-width:520px){.hdr .btn .lbl-long{display:none}.brand-sub{display:none}}
+
+/* ---------- journey rail (desktop) ---------- */
+.rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:20px;opacity:0;transition:opacity .6s}
+.rail.on{opacity:1}
+.rail a{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:.78rem;font-weight:500;color:var(--muted);flex-direction:row-reverse;justify-content:flex-end}
+.rail i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);transition:all .5s var(--ease-out);flex:none}
+.rail span{opacity:0;transform:translateX(-8px);transition:all .4s var(--ease-out);white-space:nowrap}
+.rail a:hover span,.rail a.act span{opacity:1;transform:none}
+.rail a.act i{background:var(--clay);border-color:var(--clay);transform:scale(1.35)}
+.rail.dark a{color:rgba(255,255,255,.7)}.rail.dark i{border-color:rgba(255,255,255,.7)}
+@media(max-width:1280px){.rail{display:none}}
+
+/* =========================== HERO =========================== */
+.hero{position:relative;min-height:100svh;padding:150px 0 90px;display:flex;align-items:center;background:radial-gradient(1200px 700px at 85% 0%,#f8e9c6 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,var(--sage-l) 0%,transparent 60%),var(--bone);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,100px);align-items:center}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:lineUp 1.2s var(--ease-out) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes lineUp{to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--clay);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;inset-inline:-2%;bottom:-.06em;width:104%;height:.3em;overflow:visible}
+.hero h1 em path{fill:none;stroke:var(--butter);stroke-width:9;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s 1.1s var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lede{margin:30px 0 40px}
+.enter{opacity:0;transform:translateY(20px);animation:enter 1.1s var(--ease-out) forwards;animation-delay:var(--t,.6s)}
+@keyframes enter{to{opacity:1;transform:none}}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero-notes{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted);list-style:none;padding-inline:0}
+.hero-notes li{display:flex;align-items:center;gap:8px}
+.hero-notes svg{width:18px;height:18px;color:var(--olive)}
+
+.hero-vis{position:relative;aspect-ratio:4/5;max-height:76vh;justify-self:center;width:100%}
+.hero-vis .photo{position:absolute;inset:0;border-radius:260px 260px var(--r-l) var(--r-l);overflow:hidden;box-shadow:var(--sh);clip-path:inset(100% 0 0 0 round 260px 260px 34px 34px);animation:photoIn 1.6s .25s var(--ease-out) forwards}
+.hero-vis .photo img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;transform:scale(1.25);animation:photoZoom 2.4s .25s var(--ease-out) forwards}
+@keyframes photoIn{to{clip-path:inset(0 0 0 0 round 260px 260px 34px 34px)}}
+@keyframes photoZoom{to{transform:scale(1.02)}}
+.sun{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:var(--butter);top:-6%;left:-10%;z-index:-1;animation:sunrise 2s .2s var(--ease-out) both}
+@keyframes sunrise{from{transform:translateY(40%);opacity:0}}
+.tracker{position:absolute;bottom:7%;right:-9%;width:min(300px,72%);background:rgba(251,248,242,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--r-m);padding:20px 20px 16px;box-shadow:var(--sh);animation:enter 1s 1.3s var(--ease-out) both}
+.tracker h4{font:700 .95rem var(--sans);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tracker h4 small{font-weight:500;color:var(--muted);font-size:.78rem}
+.trow{display:grid;grid-template-columns:1fr repeat(7,16px);gap:6px;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.trow i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);transition:background .4s,border-color .4s,transform .5s var(--ease-out)}
+.trow i.on{background:var(--olive);border-color:var(--olive);transform:scale(1.05)}
+.trow i.on.c{background:var(--clay);border-color:var(--clay)}
+.tdays{display:grid;grid-template-columns:1fr repeat(7,16px);gap:6px;font-size:.66rem;color:var(--muted);text-align:center;margin-top:2px}
+.step-chip{position:absolute;top:12%;left:-8%;background:var(--olive);color:#fff;border-radius:999px;padding:12px 20px 12px 14px;display:flex;align-items:center;gap:10px;font-size:.92rem;box-shadow:var(--sh);animation:enter 1s 1.6s var(--ease-out) both}
+.step-chip .ck{width:26px;height:26px;border-radius:50%;background:var(--sage);display:grid;place-items:center;color:var(--olive)}
+.step-chip .ck svg{width:14px;height:14px}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.scroll-cue{position:absolute;bottom:28px;right:50%;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.78rem;color:var(--muted);letter-spacing:.12em}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--muted),transparent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;top:-50%;left:0;width:1px;height:50%;background:var(--clay);animation:cue 2s infinite var(--ease)}
+@keyframes cue{to{top:100%}}
+@media(max-width:940px){
+  .hero{padding:120px 0 70px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-vis{max-width:440px;margin-top:10px;max-height:none}
+  .tracker{right:-4%}.step-chip{left:-4%}
+  .scroll-cue{display:none}
+}
+
+/* ---------- value strip ---------- */
+.strip{background:var(--olive);color:var(--bone);overflow:hidden;padding:22px 0;position:relative}
+.strip-track{display:flex;width:max-content;animation:marq 48s linear infinite}
+.strip-track span{display:flex;align-items:center;gap:28px;padding-inline-end:28px;font:700 clamp(1.1rem,1.8vw,1.45rem) var(--serif);white-space:nowrap}
+.strip-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay)}
+@keyframes marq{to{transform:translateX(50%)}}
+.strip:hover .strip-track{animation-play-state:paused}
+
+/* =========================== RECOGNITION =========================== */
+.recog{padding:var(--pad) 0;background:var(--bone)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.sec-head .lede{justify-self:start}
+@media(max-width:900px){.sec-head{grid-template-columns:1fr;margin-bottom:48px}}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.rcard{position:relative;text-align:right;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:38px 36px 34px;cursor:pointer;transition:transform .6s var(--ease-out),border-color .4s,background .4s,box-shadow .6s var(--ease-out);overflow:hidden;font:inherit;color:inherit;display:flex;flex-direction:column;gap:18px;min-height:250px}
+.rcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(241,223,180,.55),transparent 55%);opacity:0;transition:opacity .5s;pointer-events:none}
+.rcard:hover::before{opacity:1}
+.rcard:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.rcard .num{font:900 1rem var(--serif);color:var(--muted);display:flex;justify-content:space-between;align-items:center;position:relative}
+.rcard h3{font-size:clamp(1.45rem,2.1vw,1.85rem);line-height:1.22;color:var(--olive);position:relative;max-width:18em}
+.rcard p{color:var(--muted);position:relative;font-size:1.02rem}
+.rcard .me{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem;color:var(--olive);position:relative}
+.rcard .box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--olive);display:grid;place-items:center;transition:all .4s var(--ease-out)}
+.rcard .box svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:all .4s var(--ease-out);color:#fff}
+.rcard[aria-pressed=true]{background:var(--sage-l);border-color:var(--sage)}
+.rcard[aria-pressed=true] .box{background:var(--olive)}
+.rcard[aria-pressed=true] .box svg{opacity:1;transform:none}
+.recog-answer{margin-top:34px;background:var(--olive);color:var(--bone);border-radius:var(--r-l);padding:0 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;max-height:0;opacity:0;overflow:hidden;transition:max-height .9s var(--ease-out),opacity .6s,padding .9s var(--ease-out)}
+.recog-answer.on{max-height:420px;opacity:1;padding:34px 40px}
+.recog-answer p{font:700 clamp(1.2rem,2vw,1.55rem)/1.4 var(--serif)}
+.recog-answer small{display:block;font:400 1rem/1.6 var(--sans);color:#cdd6c4;margin-top:8px}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}.rcard{padding:30px 26px;min-height:0}.recog-answer{grid-template-columns:1fr}.recog-answer.on{padding:28px 26px}}
+
+/* ---------- statement (scroll-lit) ---------- */
+.statement{padding:calc(var(--pad)*.9) 0;background:linear-gradient(var(--bone),var(--sage-l))}
+.statement p{font:900 clamp(2rem,4.6vw,4rem)/1.18 var(--serif);color:var(--olive);max-width:17em;margin-inline:auto;text-align:center;letter-spacing:-.015em}
+.statement .w{opacity:.16;transition:opacity .35s}
+.statement .w.lit{opacity:1}
+.statement .w.hl{color:var(--clay)}
+
+/* =========================== FIT =========================== */
+.fit{padding:var(--pad) 0;background:var(--sage-l)}
+.fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.fcol{border-radius:var(--r-l);padding:clamp(34px,4vw,54px);position:relative;overflow:hidden}
+.fcol.yes{background:var(--olive);color:var(--bone)}
+.fcol.no{background:var(--paper);border:1px solid var(--line)}
+.fcol h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:34px;line-height:1.15}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fcol li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.12);font-size:1.08rem}
+.fcol.no li{border-color:var(--line);color:var(--muted)}
+.fcol li .mk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .6s var(--ease-out)}
+.fcol.yes .mk{background:rgba(255,255,255,.1);color:var(--butter)}
+.fcol.no .mk{background:var(--bone);color:var(--muted)}
+.fcol li:hover .mk{transform:rotate(-12deg) scale(1.08)}
+.fcol .mk svg{width:18px;height:18px}
+.fcol .ring{position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.08);left:-160px;bottom:-200px}
+.fcol .ring::after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.fit-foot{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;font-size:1.06rem}
+@media(max-width:900px){.fit-grid{grid-template-columns:1fr}}
+
+/* =========================== STORY =========================== */
+.story{padding:var(--pad) 0;background:var(--paper);position:relative}
+.story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,110px);align-items:start}
+.story-aside{position:sticky;top:120px}
+.portrait{aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sand),var(--bone));display:grid;place-items:center;text-align:center;color:var(--muted);border:1.5px dashed var(--sage)}
+.portrait .ph-in{padding:30px}
+.portrait .ph-in svg{width:64px;height:64px;color:var(--sage);margin:0 auto 14px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coach-name{margin-top:24px}
+.coach-name h3{font-size:2rem;color:var(--olive)}
+.coach-name p{color:var(--muted);margin-top:6px}
+.chapters{display:grid;gap:0;counter-reset:ch;position:relative}
+.chapters::before{content:"";position:absolute;right:23px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.chapters .prog{position:absolute;right:23px;top:30px;width:1px;background:var(--clay);height:0}
+.chap{display:grid;grid-template-columns:48px 1fr;gap:28px;padding:0 0 56px;position:relative}
+.chap:last-child{padding-bottom:0}
+.chap .dot{width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font:900 1rem var(--serif);color:var(--muted);position:relative;z-index:1;transition:all .6s var(--ease-out)}
+.chap.act .dot{background:var(--clay);border-color:var(--clay);color:#fff;transform:scale(1.08)}
+.chap h3{font-size:clamp(1.45rem,2.2vw,1.9rem);color:var(--olive);margin:8px 0 14px}
+.chap .q{font-size:.86rem;letter-spacing:.1em;color:var(--clay);font-weight:700}
+/* placeholder style – visible until real text is entered */
+.ph{position:relative;background:repeating-linear-gradient(-45deg,rgba(169,185,156,.12) 0 10px,transparent 10px 20px),var(--bone);border:1.5px dashed var(--sage);border-radius:var(--r-m);padding:22px 24px 20px;color:var(--muted);font-size:1.02rem}
+.ph::before{content:"✏️ להזנה";position:absolute;top:-12px;left:18px;background:var(--olive);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+.ph b{color:var(--ink)}
+.principles{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr{background:var(--bone);border-radius:var(--r-m);padding:24px 22px;transition:transform .5s var(--ease-out),background .4s}
+.pr:hover{transform:translateY(-5px);background:var(--sage-l)}
+.pr h4{font-size:1.15rem;color:var(--olive);margin:12px 0 6px}
+.pr p{font-size:.95rem;color:var(--muted)}
+.pr svg{width:30px;height:30px;color:var(--clay)}
+@media(max-width:940px){.story-grid{grid-template-columns:1fr}.story-aside{position:static;max-width:420px}.principles{grid-template-columns:1fr}}
+
+/* =========================== PROCESS =========================== */
+.process{padding:var(--pad) 0;background:var(--olive);color:var(--bone);position:relative;overflow:hidden}
+.process .kicker{color:var(--butter)}
+.process .lede{color:#cdd6c4}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:20px}
+.steps-line{position:absolute;top:44px;right:5%;left:5%;height:2px;overflow:visible}
+.steps-line path{fill:none;stroke:var(--butter);stroke-width:2;stroke-dasharray:6 8;opacity:.55}
+.steps-line .run{stroke-dasharray:1400;stroke-dashoffset:1400;opacity:1;stroke:var(--clay);transition:stroke-dashoffset 2.4s var(--ease-out)}
+.steps.in .steps-line .run{stroke-dashoffset:0}
+.st{position:relative;z-index:1}
+.st .ic{width:88px;height:88px;border-radius:50%;background:var(--night);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;margin-bottom:30px;position:relative;transition:transform .7s var(--ease-out),background .5s}
+.st .ic svg{width:34px;height:34px;color:var(--butter)}
+.st .ic b{position:absolute;top:-4px;left:-4px;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font:900 .9rem var(--serif);display:grid;place-items:center}
+.st:hover .ic{transform:translateY(-6px) rotate(-6deg);background:#26321f}
+.st h3{font-size:1.5rem;margin-bottom:12px}
+.st p{color:#cdd6c4;font-size:1rem;max-width:20em}
+.st .pulse{position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--butter);opacity:0}
+.steps.in .st .pulse{animation:ping 2.6s var(--ease-out) infinite;animation-delay:calc(var(--d)*.35s + 1s)}
+@keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.45);opacity:0}}
+.process-cta{margin-top:80px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
+.process-cta p{font:700 1.3rem var(--serif)}
+.process .bgnum{position:absolute;font:900 34vw/.8 var(--serif);color:rgba(255,255,255,.025);bottom:-6vw;left:-2vw;pointer-events:none;user-select:none}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr;gap:50px 22px}.steps-line{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.st{display:grid;grid-template-columns:72px 1fr;gap:20px}.st .ic{width:72px;height:72px;margin:0}}
+
+/* =========================== OFFER (bento) =========================== */
+.offer{padding:var(--pad) 0;background:var(--bone)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(230px,auto);gap:18px}
+.bx{position:relative;border-radius:var(--r-l);padding:34px;background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:transform .7s var(--ease-out),box-shadow .7s var(--ease-out)}
+.bx:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.bx::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(241,223,180,.5),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.bx:hover::after{opacity:1}
+.bx>*{position:relative;z-index:1}
+.bx .ic{width:56px;height:56px;border-radius:18px;background:var(--sage-l);display:grid;place-items:center;transition:transform .6s var(--ease-out)}
+.bx:hover .ic{transform:rotate(-8deg) scale(1.06)}
+.bx .ic svg{width:26px;height:26px;color:var(--olive)}
+.bx h3{font-size:clamp(1.4rem,2vw,1.75rem);color:var(--olive);margin-bottom:10px}
+.bx p{color:var(--muted);font-size:1rem}
+.b1{grid-column:span 3;grid-row:span 2;background:var(--olive);color:var(--bone);border:0}
+.b1 h3{color:var(--bone);font-size:clamp(1.8rem,3vw,2.6rem)}
+.b1 p{color:#cdd6c4;font-size:1.08rem}
+.b1 .ic{background:rgba(255,255,255,.1)}.b1 .ic svg{color:var(--butter)}
+.b1::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.1),transparent 60%)}
+.b1 .chat{display:grid;gap:10px;margin-top:6px}
+.b1 .bub{max-width:80%;padding:12px 16px;border-radius:18px;font-size:.95rem;line-height:1.5}
+.b1 .bub.a{background:rgba(255,255,255,.1);justify-self:start;border-bottom-right-radius:6px}
+.b1 .bub.b{background:var(--butter);color:var(--ink);justify-self:end;border-bottom-left-radius:6px}
+.b2{grid-column:span 3}
+.b3{grid-column:span 3;padding:0;border:0}
+.b3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out)}
+.b3:hover img{transform:scale(1.05)}
+.b3 .cap{position:absolute;bottom:18px;right:18px;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--olive)}
+.b4,.b5,.b6{grid-column:span 2}
+.b6{background:var(--butter);border:0}
+.b6 .ic{background:rgba(255,255,255,.55)}
+.offer-note{margin-top:22px;font-size:.85rem;color:var(--muted)}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}.b1,.b2,.b3{grid-column:span 2}.b1{grid-row:auto}.b3{min-height:280px}.b4,.b5{grid-column:span 1}.b6{grid-column:span 2}}
+@media(max-width:620px){.bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5,.b6{grid-column:span 1}.bx{padding:28px}}
+
+/* ---------- image band ---------- */
+.band{position:relative;height:min(78vh,720px);overflow:hidden}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,36,25,.72),rgba(27,36,25,.12) 60%)}
+.band .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;padding-bottom:clamp(40px,7vw,90px)}
+.band blockquote{margin:0;color:#fff;font:900 clamp(1.9rem,4vw,3.4rem)/1.15 var(--serif);max-width:15em}
+.band blockquote span{color:var(--butter)}
+
+/* =========================== TESTIMONIALS =========================== */
+.voices{padding:var(--pad) 0;background:var(--paper)}
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--clay-l);border:1px solid #e6b79d;color:var(--clay-d);border-radius:var(--r-m);padding:16px 20px;font-size:.95rem;margin-bottom:40px}
+.notice svg{width:22px;height:22px;flex:none;margin-top:2px}
+.vgrid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:18px}
+.vcard{border-radius:var(--r-l);padding:34px;display:flex;flex-direction:column;gap:22px;background:var(--bone);border:1px solid var(--line);transition:transform .7s var(--ease-out),box-shadow .7s var(--ease-out);position:relative}
+.vcard:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--sh)}
+.vcard.big{background:var(--olive);color:var(--bone);border:0}
+.vcard .qm{font:900 5rem/.6 var(--serif);color:var(--clay);height:34px}
+.vcard.big .qm{color:var(--butter)}
+.vcard blockquote{margin:0;font:700 1.2rem/1.55 var(--serif)}
+.vcard.big blockquote{font-size:clamp(1.35rem,2vw,1.7rem)}
+.vcard .ph{background:repeating-linear-gradient(-45deg,rgba(169,185,156,.14) 0 10px,transparent 10px 20px);font-family:var(--sans);font-weight:400;font-size:1rem}
+.vcard.big .ph{color:#cdd6c4;border-color:rgba(255,255,255,.3)}
+.vcard.big .ph b{color:#fff}
+.vcard .who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.avatar{width:56px;height:56px;border-radius:50%;border:1.5px dashed var(--sage);display:grid;place-items:center;font-size:.7rem;text-align:center;line-height:1.2;color:var(--muted);flex:none}
+.vcard.big .avatar{color:#cdd6c4}
+.who b{display:block}.who small{color:var(--muted)}
+.vcard.big .who small{color:#cdd6c4}
+.vguide{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.88rem;color:var(--muted);list-style:none;padding:0}
+.vguide li::before{content:"✓ ";color:var(--olive);font-weight:700}
+@media(max-width:940px){.vgrid{grid-template-columns:1fr}}
+
+/* =========================== FAQ =========================== */
+.faq{padding:var(--pad) 0;background:var(--bone)}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,100px);align-items:start}
+.faq-aside{position:sticky;top:120px}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;cursor:pointer;font:700 clamp(1.1rem,1.6vw,1.3rem)/1.4 var(--serif);color:var(--olive)}
+.acc-btn:focus-visible{outline:3px solid var(--clay);outline-offset:4px}
+.acc-btn .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);flex:none;position:relative;transition:background .4s,border-color .4s,transform .6s var(--ease-out)}
+.acc-btn .pm::before,.acc-btn .pm::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:1.5px;background:var(--olive);transform:translate(-50%,-50%);transition:transform .5s var(--ease-out),background .3s}
+.acc-btn .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc-btn:hover .pm{border-color:var(--olive)}
+.acc-item.open .pm{background:var(--olive);border-color:var(--olive);transform:rotate(180deg)}
+.acc-item.open .pm::before,.acc-item.open .pm::after{background:#fff}
+.acc-item.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease-out)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-panel p{padding:0 0 30px;color:var(--muted);max-width:42em;opacity:0;transform:translateY(-8px);transition:opacity .5s .1s,transform .6s var(--ease-out)}
+.acc-item.open .acc-panel p{opacity:1;transform:none}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr}.faq-aside{position:static}}
+
+/* =========================== FINAL CTA =========================== */
+.final{position:relative;padding:var(--pad) 0;background:var(--night);color:var(--bone);overflow:hidden}
+.final .glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(176,86,47,.28),transparent 62%);top:-300px;left:-300px;pointer-events:none;animation:drift 18s ease-in-out infinite}
+.final .glow.g2{background:radial-gradient(circle,rgba(169,185,156,.18),transparent 62%);top:auto;bottom:-400px;left:auto;right:-300px;animation-delay:-9s}
+@keyframes drift{50%{transform:translate(80px,60px) scale(1.1)}}
+.final-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
+.final h2{color:var(--bone)}
+.final h2 .accent{color:var(--butter)}
+.final .lede{color:#cdd6c4;margin-top:26px}
+.final .kicker{color:var(--butter)}
+.days{display:flex;gap:8px;margin-top:40px;flex-wrap:wrap}
+.days i{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:.7rem;color:rgba(255,255,255,.55);transition:all .5s var(--ease-out)}
+.days i.on{background:var(--clay);border-color:var(--clay);color:#fff}
+.days-cap{font-size:.88rem;color:#9fae95;margin-top:12px}
+.form-card{background:var(--paper);color:var(--ink);border-radius:var(--r-l);padding:clamp(28px,3.5vw,46px);box-shadow:0 40px 90px -40px rgba(0,0,0,.7);position:relative}
+.form-card h3{font-size:1.9rem;color:var(--olive)}
+.form-card>p{color:var(--muted);margin:8px 0 28px;font-size:1rem}
+.field{position:relative;margin-bottom:16px}
+.field input{width:100%;padding:26px 20px 10px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1.05rem;transition:border-color .3s,box-shadow .3s}
+.field label{position:absolute;right:20px;top:18px;color:var(--muted);pointer-events:none;transition:all .3s var(--ease-out)}
+.field input:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 5px rgba(47,61,44,.1)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:8px;font-size:.76rem;font-weight:700;color:var(--olive)}
+.field .err{display:block;max-height:0;overflow:hidden;color:#a33b1a;font-size:.85rem;transition:max-height .4s,margin .4s}
+.field.bad input{border-color:#c0532a}
+.field.bad .err{max-height:40px;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--muted);margin:6px 0 22px;line-height:1.55}
+.consent input{width:20px;height:20px;accent-color:var(--olive);margin-top:2px;flex:none}
+.consent.bad{color:#a33b1a}
+.linkbtn{all:unset;cursor:pointer;text-decoration:underline;font-weight:500;color:var(--olive)}
+.form-card .btn{width:100%;justify-content:space-between}
+.form-card .btn[disabled]{opacity:.7;pointer-events:none}
+.spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}
+.loading .spin{display:block}.loading .arr{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:.82rem;color:var(--muted)}
+.secure svg{width:15px;height:15px}
+.done{text-align:center;padding:20px 0}
+.done .ok{width:84px;height:84px;margin:0 auto 18px}
+.done .ok circle{fill:none;stroke:var(--sage);stroke-width:3;stroke-dasharray:260;stroke-dashoffset:260;animation:draw .9s var(--ease-out) forwards}
+.done .ok path{fill:none;stroke:var(--olive);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .6s var(--ease-out) forwards}
+.done h3{margin-bottom:10px}
+.done p{color:var(--muted)}
+@media(max-width:940px){.final-grid{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--night);color:#9fae95;padding:0 0 110px;font-size:.92rem}
+.ftr .wrap{border-top:1px solid rgba(255,255,255,.08);padding-top:40px;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.ftr .brand-name{color:var(--bone)}
+.ftr nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.ftr nav button{all:unset;cursor:pointer;transition:color .3s}
+.ftr nav button:hover,.ftr nav button:focus-visible{color:#fff;text-decoration:underline}
+.disc{flex-basis:100%;font-size:.8rem;line-height:1.7;color:#7d8b74}
+
+/* ---------- mobile sticky CTA ---------- */
+.mcta{position:fixed;inset:auto 12px 12px;z-index:55;display:none}
+.mcta .btn{width:100%;justify-content:space-between;box-shadow:0 18px 40px -12px rgba(0,0,0,.4)}
+@media(max-width:760px){.mcta{display:block;transform:translateY(150%);transition:transform .6s var(--ease-out)}.mcta.on{transform:none}}
+
+/* ---------- cookies & modals ---------- */
+.cookie{position:fixed;bottom:20px;right:20px;z-index:90;width:min(430px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);padding:24px;box-shadow:0 30px 70px -24px rgba(0,0,0,.4);transform:translateY(calc(100% + 40px));transition:transform .8s var(--ease-out)}
+.cookie.on{transform:none}
+.cookie h4{font-size:1.2rem;color:var(--olive);margin-bottom:8px}
+.cookie p{font-size:.9rem;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.cookie .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cookie .cbtn{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;transition:background .3s,color .3s}
+.cookie .cbtn.p{background:var(--olive);color:#fff}
+.cookie .cbtn.s{box-shadow:inset 0 0 0 1.5px var(--olive);color:var(--olive)}
+.cookie .cbtn.s:hover{background:var(--olive);color:#fff}
+.cookie .cbtn:focus-visible{outline:3px solid var(--clay)}
+.cookie label{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
+.cookie .prefs{display:none;margin-bottom:12px}.cookie.more .prefs{display:block}
+@media(max-width:760px){.cookie{right:12px;bottom:12px}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,26,18,.55);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+.modal.on{display:grid;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.modal .in{background:var(--paper);border-radius:var(--r-l);max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:clamp(26px,4vw,44px);animation:pop .55s var(--ease-out)}
+@keyframes pop{from{transform:translateY(24px) scale(.97);opacity:.5}}
+.modal h2{font-size:2rem;color:var(--olive)}
+.modal h3{font:700 1.1rem var(--sans);color:var(--olive);margin:24px 0 6px}
+.modal p,.modal li{color:var(--muted);font-size:.96rem}
+.modal .x{all:unset;cursor:pointer;float:left;font-size:2rem;line-height:1;color:var(--olive);width:44px;height:44px;text-align:center;border-radius:50%}
+.modal .x:focus-visible{outline:3px solid var(--clay)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .rv,.enter{opacity:1;transform:none}.split .wd>span,.hero h1 .ln>span{transform:none}
+  .mask,.hero-vis .photo{clip-path:none}.mask img,.hero-vis .photo img{transform:none}
+  .statement .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6 8-6s6.8 1.8 8 6"/></g></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
+    <symbol id="i-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-3"/></g></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 4-4"/></g></symbol>
+    <symbol id="i-grow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5-7-5 0 4 2.5 5 7 5z"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.4 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.7C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c1-2 3-2 4 0s3 2 4 0"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8 12h3v3H8z"/></g></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></g></symbol>
+    <symbol id="i-flex" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="מקצב – לראש הדף">
+      <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#2f3d2c"/><circle cx="12" cy="19" r="3" fill="#f1dfb4"/><circle cx="19" cy="19" r="3" fill="#f1dfb4"/><circle cx="26" cy="19" r="3" fill="#b0562f"/></svg>
+      <span><span class="brand-name">מקצב</span><span class="brand-sub">הרגלים בריאים בקצב שלכם</span></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#recognize">זה מוכר?</a></li>
+      <li><a href="#story">הסיפור</a></li>
+      <li><a href="#process">איך זה עובד</a></li>
+      <li><a href="#offer">מה מקבלים</a></li>
+      <li><a href="#faq">שאלות</a></li>
+    </ul>
+    <a href="#join" class="btn" data-track="cta_header"><span><span class="lbl-long">לשיחת </span>היכרות</span><span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</header>
+
+<!-- journey rail: curiosity → identification → trust → solution → action -->
+<nav class="rail" id="rail" aria-label="מסע בדף">
+  <a href="#top" data-s="top"><i></i><span>סקרנות</span></a>
+  <a href="#recognize" data-s="recognize"><i></i><span>הזדהות</span></a>
+  <a href="#story" data-s="story"><i></i><span>אמון</span></a>
+  <a href="#process" data-s="process"><i></i><span>הפתרון</span></a>
+  <a href="#join" data-s="join"><i></i><span>צעד ראשון</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ============ 1 · HERO (curiosity) ============ -->
+<section class="hero" id="top" data-sec="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker enter" style="--t:.1s">תוכנית ליווי להרגלי תזונה ואורח חיים בריא</span>
+      <h1 class="h-xl" style="color:var(--olive)">
+        <span class="ln"><span>שינוי אמיתי</span></span>
+        <span class="ln"><span>לא חייב להיות</span></span>
+        <span class="ln"><span><em>מאבק.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 4, 120 4, 196 11"/></svg></em></span></span>
+      </h1>
+      <p class="lede enter" style="--t:.75s">לאנשים שרוצים להרגיש טוב יותר בגוף ובראש, אבל עייפים מלהתחיל מחדש כל יום ראשון. ליווי אישי שבונה איתכם הרגלי תזונה ואורח חיים, צעד קטן אחרי צעד קטן, <strong style="color:var(--ink)">בקצב שמתאים לחיים האמיתיים שלכם.</strong></p>
+      <div class="hero-cta enter" style="--t:.95s">
+        <a href="#join" class="btn btn-lg" data-track="cta_hero">אני רוצה להתחיל בדרך חדשה<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+        <a href="#process" class="link">איך זה עובד? <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hero-notes enter" style="--t:1.15s">
+        <li><svg><use href="#i-check"/></svg>ליווי אישי</li>
+        <li><svg><use href="#i-check"/></svg>גישה הדרגתית ומציאותית</li>
+        <li><svg><use href="#i-check"/></svg>בלי דיאטות קיצוניות</li>
+      </ul>
+    </div>
+
+    <div class="hero-vis" aria-hidden="false">
+      <div class="sun"></div>
+      <div class="photo"><img src="media/habits/cooking.jpg" alt="אנשים מבשלים יחד במטבח ביתי ומחייכים" width="1500" height="1000" fetchpriority="high"></div>
+      <div class="step-chip float" style="animation-delay:-2s"><span class="ck"><svg><use href="#i-check"/></svg></span>הצעד הקטן של היום</div>
+      <div class="tracker" role="img" aria-label="דוגמה למעקב הרגלים שבועי שמתמלא בהדרגה">
+        <h4>השבוע שלי <small>מעקב הרגלים</small></h4>
+        <div class="trow" data-row="0"><span>ארוחת בוקר</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="trow" data-row="1"><span>מים</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="trow" data-row="2"><span>הליכה קצרה</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="tdays"><span></span><span>א</span><span>ב</span><span>ג</span><span>ד</span><span>ה</span><span>ו</span><span>ש</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">גללו<i></i></div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="strip-track">
+  <span>צעדים קטנים</span><span>הרגלים שנשארים</span><span>בלי רגשות אשם</span><span>מותאם לשגרה שלכם</span><span>ליווי אישי</span><span>אוכל שאוהבים</span>
+  <span>צעדים קטנים</span><span>הרגלים שנשארים</span><span>בלי רגשות אשם</span><span>מותאם לשגרה שלכם</span><span>ליווי אישי</span><span>אוכל שאוהבים</span>
+</div></div>
+
+<!-- ============ 2 · RECOGNITION (identification) ============ -->
+<section class="recog" id="recognize" data-sec="recognize">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>01</b> האם זה מוכר לכם?</span>
+        <h2 class="h-l split" style="color:var(--olive)">אם אתם מהנהנים, אתם בדיוק במקום הנכון.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">סמנו את מה שמרגיש מוכר. אין כאן תשובות נכונות או לא נכונות, רק נקודת התחלה.</p>
+    </div>
+
+    <div class="rgrid" id="rgrid">
+      <button class="rcard rv" type="button" aria-pressed="false" style="--d:0">
+        <span class="num">01</span>
+        <h3>ניסיתם להתחיל שגרה חדשה, והיא לא החזיקה מעמד?</h3>
+        <p>זה קורה כמעט לכולם. רוב התוכניות בנויות לשבוע מושלם, והחיים פשוט לא נראים ככה.</p>
+        <span class="me"><span class="box"><svg><use href="#i-check"/></svg></span>זה מוכר לי</span>
+      </button>
+      <button class="rcard rv" type="button" aria-pressed="false" style="--d:1">
+        <span class="num">02</span>
+        <h3>מרגישים מבולבלים מכל העצות הסותרות ברשת?</h3>
+        <p>היום פחמימות זה רע, מחר זה דווקא בריא. אין פלא שקשה לדעת במה להאמין.</p>
+        <span class="me"><span class="box"><svg><use href="#i-check"/></svg></span>זה מוכר לי</span>
+      </button>
+      <button class="rcard rv" type="button" aria-pressed="false" style="--d:2">
+        <span class="num">03</span>
+        <h3>קשה למצוא דרך שמתאימה לשגרה שלכם?</h3>
+        <p>עבודה, משפחה, נסיעות, ערבים עמוסים. הדרך הנכונה צריכה להתאים לחיים, לא להפך.</p>
+        <span class="me"><span class="box"><svg><use href="#i-check"/></svg></span>זה מוכר לי</span>
+      </button>
+      <button class="rcard rv" type="button" aria-pressed="false" style="--d:3">
+        <span class="num">04</span>
+        <h3>רוצים להרגיש יותר אנרגטיים, ושזה יחזיק לאורך זמן?</h3>
+        <p>לא עוד התחלה נלהבת שנגמרת אחרי שבועיים, אלא שינוי שקט שהופך לחלק מכם.</p>
+        <span class="me"><span class="box"><svg><use href="#i-check"/></svg></span>זה מוכר לי</span>
+      </button>
+    </div>
+
+    <div class="recog-answer" id="recogAnswer" aria-live="polite">
+      <p><span id="recogCount">סימנתם משהו</span>. ואתם ממש לא לבד בזה.<small>זה לא אומר שמשהו לא בסדר איתכם. זה רק אומר שעוד לא הייתה לכם דרך שנבנתה בשבילכם, וזה בדיוק מה שנעשה יחד.</small></p>
+      <a href="#join" class="btn" data-track="cta_recognition">בואו נדבר<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- statement – words light up while scrolling -->
+<section class="statement" aria-label="מסר מרכזי">
+  <div class="wrap">
+    <p id="statement">זה לא עניין של כוח רצון. זה עניין של <span data-hl>דרך</span> שמתאימה <span data-hl>לכם</span>, ושל מישהו שהולך אותה איתכם.</p>
+  </div>
+</section>
+
+<!-- ============ 3 · FIT / NOT FIT ============ -->
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>02</b> בכנות</span>
+        <h2 class="h-l split" style="color:var(--olive)">למי התוכנית מתאימה, ולמי פחות.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">חשוב לנו שתבחרו בנו מהסיבות הנכונות. ככה כולנו מרוויחים.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fcol yes rv">
+        <div class="ring" aria-hidden="true"></div>
+        <h3>התוכנית יכולה להתאים לכם אם…</h3>
+        <ul>
+          <li><span class="mk"><svg><use href="#i-check"/></svg></span>אתם רוצים לבנות הרגלים בריאים</li>
+          <li><span class="mk"><svg><use href="#i-check"/></svg></span>אתם מחפשים ליווי ומסגרת</li>
+          <li><span class="mk"><svg><use href="#i-check"/></svg></span>אתם מעוניינים בגישה הדרגתית ומציאותית</li>
+          <li><span class="mk"><svg><use href="#i-check"/></svg></span>אתם רוצים תהליך שמתחשב בחיים האמיתיים שלכם</li>
+        </ul>
+      </div>
+      <div class="fcol no rv" style="--d:2">
+        <h3>התוכנית פחות מתאימה למי ש…</h3>
+        <ul>
+          <li><span class="mk"><svg><use href="#i-minus"/></svg></span>מחפש פתרונות קסם</li>
+          <li><span class="mk"><svg><use href="#i-minus"/></svg></span>מצפה לשינוי מובטח ללא תהליך</li>
+          <li><span class="mk"><svg><use href="#i-minus"/></svg></span>אינו מעוניין ללמוד ולבנות הרגלים לאורך זמן</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fit-foot rv">
+      <p class="soft">מרגישים שאתם בצד הירוק? זה זמן טוב לדבר.</p>
+      <a href="#join" class="link">לבדיקת התאמה ללא התחייבות <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · STORY (trust) ============
+     ✏️ כל הטקסטים המסומנים "להזנה" הם מקומות לסיפור האמיתי של המאמן/ת.
+     לא להמציא – רק לכתוב מה שקרה באמת. אחרי ההזנה: להחליף את <div class="ph"> ב-<p>.
+-->
+<section class="story" id="story" data-sec="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <aside class="story-aside">
+        <div class="portrait rv">
+          <!-- ✏️ להוסיף תמונה אמיתית: <img src="media/habits/coach.jpg" alt="[שם המאמן/ת]"> -->
+          <div class="ph-in"><svg><use href="#i-person"/></svg><b>כאן תופיע תמונה שלכם</b><br><small>תמונה אמיתית, טבעית ומחייכת עובדת הכי טוב</small></div>
+        </div>
+        <div class="coach-name rv" style="--d:1">
+          <h3>[שם המאמן/ת]</h3>
+          <p>[תפקיד / הכשרה מקצועית אמיתית]</p>
+        </div>
+      </aside>
+
+      <div>
+        <span class="kicker rv"><b>03</b> הסיפור שמאחורי הדרך</span>
+        <h2 class="h-l split" style="color:var(--olive);margin-bottom:60px">לפני שהייתי המלווה, הייתי בדיוק במקום שלכם.</h2>
+        <!-- ✏️ אם הכותרת לא נכונה לסיפור שלכם – לשנות אותה. -->
+
+        <div class="chapters" id="chapters">
+          <div class="prog" id="chProg"></div>
+          <article class="chap rv">
+            <span class="dot">1</span>
+            <div><span class="q">איך זה התחיל</span><h3>מה גרם לי להתעניין בתחום</h3>
+              <div class="ph"><b>כתבו כאן:</b> רגע, אירוע או תקופה אמיתיים שבהם התחלתם להתעניין בתזונה ובאורח חיים בריא. מה הרגשתם אז?</div></div>
+          </article>
+          <article class="chap rv">
+            <span class="dot">2</span>
+            <div><span class="q">הדרך לא הייתה פשוטה</span><h3>הקשיים והאתגרים שחוויתי</h3>
+              <div class="ph"><b>כתבו כאן:</b> אילו קשיים אמיתיים עברתם? מה ניסיתם שלא עבד? כנות כאן יוצרת הכי הרבה הזדהות.</div></div>
+          </article>
+          <article class="chap rv">
+            <span class="dot">3</span>
+            <div><span class="q">נקודת המפנה</span><h3>מה למדתי בדרך</h3>
+              <div class="ph"><b>כתבו כאן:</b> התובנה המרכזית שלמדתם, שהפכה את הכל. משהו שהייתם רוצים שמישהו יגיד לכם בהתחלה.</div></div>
+          </article>
+          <article class="chap rv">
+            <span class="dot">4</span>
+            <div><span class="q">השליחות</span><h3>למה החלטתי לעזור לאחרים</h3>
+              <div class="ph"><b>כתבו כאן:</b> מה גרם לכם להפוך את זה לעבודה שלכם? למי אתם הכי רוצים לעזור, ולמה?</div></div>
+          </article>
+          <article class="chap rv">
+            <span class="dot">5</span>
+            <div><span class="q">היום</span><h3>הגישה שלי כיום</h3>
+              <div class="ph"><b>כתבו כאן:</b> במה הגישה שלכם שונה? איך נראה תהליך איתכם? ההכשרות האמיתיות שלכם, אם רלוונטי.</div></div>
+          </article>
+        </div>
+
+        <!-- עקרונות הגישה – לערוך כך שישקפו את הדרך האמיתית שלכם -->
+        <div class="principles">
+          <div class="pr rv"><svg><use href="#i-step"/></svg><h4>צעדים קטנים</h4><p>שינוי אחד בכל פעם, עד שהוא הופך לטבעי.</p></div>
+          <div class="pr rv" style="--d:1"><svg><use href="#i-flex"/></svg><h4>גמישות</h4><p>יום פחות טוב הוא חלק מהדרך, לא סוף הדרך.</p></div>
+          <div class="pr rv" style="--d:2"><svg><use href="#i-heart"/></svg><h4>בלי אשמה</h4><p>יחס מכבד לעצמכם, לגוף ולאוכל.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · PROCESS (solution) ============ -->
+<section class="process" id="process" data-sec="process" data-dark>
+  <div class="bgnum" aria-hidden="true">4</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>04</b> איך התהליך עובד</span>
+        <h2 class="h-l split">ארבעה צעדים ברורים. בלי הפתעות.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">מהרגע שמשאירים פרטים ועד שההרגלים החדשים מרגישים כמו חלק מהיום. יודעים בדיוק מה הצעד הבא.</p>
+    </div>
+
+    <div class="steps" id="steps">
+      <svg class="steps-line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><path d="M1000 2 H0"/><path class="run" d="M1000 2 H0"/></svg>
+      <div class="st rv" style="--d:0"><div class="ic"><span class="pulse"></span><b>1</b><svg><use href="#i-form"/></svg></div><div><h3>משאירים פרטים</h3><p>חצי דקה, שם וטלפון. בלי התחייבות ובלי לחץ.</p></div></div>
+      <div class="st rv" style="--d:1"><div class="ic"><span class="pulse"></span><b>2</b><svg><use href="#i-talk"/></svg></div><div><h3>שיחת היכרות</h3><p>מדברים על השגרה שלכם, על מה שניסיתם ועל מה שחשוב לכם, ובודקים יחד אם יש התאמה.</p></div></div>
+      <div class="st rv" style="--d:2"><div class="ic"><span class="pulse"></span><b>3</b><svg><use href="#i-plan"/></svg></div><div><h3>בונים תוכנית</h3><p>תוכנית שמתאימה לצרכים, להעדפות ולסדר היום שלכם, לא תבנית אחת לכולם.</p></div></div>
+      <div class="st rv" style="--d:3"><div class="ic"><span class="pulse"></span><b>4</b><svg><use href="#i-grow"/></svg></div><div><h3>ליווי לאורך זמן</h3><p>עובדים יחד על הרגלים, מתאימים כשהחיים משתנים, ומתקדמים בקצב שלכם.</p></div></div>
+    </div>
+
+    <div class="process-cta rv">
+      <p>הצעד הראשון הוא הכי קטן.</p>
+      <a href="#join" class="btn" data-track="cta_process">אני רוצה לשמוע פרטים<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · OFFER ============
+     ✏️ להשאיר רק שירותים שבאמת קיימים בתוכנית. כל כרטיס הוא <article class="bx ..."> – אפשר למחוק או לערוך.
+-->
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>05</b> מה מקבלים בתוכנית</span>
+        <h2 class="h-l split" style="color:var(--olive)">כל מה שצריך כדי שזה יחזיק. ולא יותר מזה.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">מסגרת ברורה, כלים פשוטים, ומישהו שזוכר מה חשוב לכם גם כשאתם שוכחים.</p>
+    </div>
+
+    <div class="bento">
+      <article class="bx b1 rv">
+        <div class="ic"><svg><use href="#i-person"/></svg></div>
+        <div>
+          <h3>ליווי אישי</h3>
+          <p>לא אפליקציה ולא תבנית כללית. אדם אמיתי שמכיר אתכם, מקשיב, ומתאים את הדרך לאורך הזמן.</p>
+          <div class="chat" aria-hidden="true">
+            <div class="bub a">היה לי שבוע עמוס, לא הצלחתי כמעט כלום…</div>
+            <div class="bub b">זה בסדר גמור. בוא נבחר הרגל אחד קטן לשבוע הזה ונתחיל משם 🌱</div>
+          </div>
+        </div>
+      </article>
+      <article class="bx b2 rv" style="--d:1">
+        <div class="ic"><svg><use href="#i-bowl"/></svg></div>
+        <div><h3>התאמת הרגלי תזונה</h3><p>שינויים מעשיים בתזונה היומיומית, לפי מה שאתם אוהבים לאכול ומה שמתאים למשפחה ולשגרה.</p></div>
+      </article>
+      <article class="bx b3 rv" style="--d:2">
+        <img src="media/habits/breakfast.jpg" alt="שולחן ארוחת בוקר ביתית עם פירות, יוגורט וקפה" loading="lazy" width="1000" height="667">
+        <span class="cap">אוכל אמיתי, לא תפריט כפוי</span>
+      </article>
+      <article class="bx b4 rv">
+        <div class="ic"><svg><use href="#i-chart"/></svg></div>
+        <div><h3>תמיכה ומעקב</h3><p>מעקב פשוט אחרי ההתקדמות, ותמיכה ברגעים שבהם קשה.</p></div>
+      </article>
+      <article class="bx b5 rv" style="--d:1">
+        <div class="ic"><svg><use href="#i-tools"/></svg></div>
+        <div><h3>כלים להתמדה</h3><p>כלים מעשיים שעוזרים להפוך החלטה טובה להרגל קבוע.</p></div>
+      </article>
+      <article class="bx b6 rv" style="--d:2">
+        <div class="ic"><svg><use href="#i-cal"/></svg></div>
+        <div><h3>התאמה לשגרת החיים</h3><p>חגים, חופשות, ימים עמוסים. התוכנית מתגמשת איתכם.</p></div>
+      </article>
+    </div>
+    <p class="offer-note">פרטי הליווי, תדירות הפגישות ומשך התהליך נקבעים בשיחת ההיכרות, לפי מה שמתאים לכם.</p>
+  </div>
+</section>
+
+<!-- image band with parallax -->
+<div class="band" aria-label="תמונת אווירה">
+  <img src="media/habits/trail.jpg" alt="שני אנשים צועדים בשביל טבעי בין הרים" loading="lazy" id="bandImg" width="1400" height="933">
+  <div class="wrap"><blockquote class="split">לא צריך לראות את כל הדרך. <span>מספיק לראות את הצעד הבא.</span></blockquote></div>
+</div>
+
+<!-- ============ 7 · TESTIMONIALS ============
+     ⚠️ אין להמציא המלצות. אלה כרטיסי placeholder בלבד.
+     להחליף בהמלצות אמיתיות – שם/שם פרטי ותמונה רק באישור מפורש של הלקוח/ה.
+     אחרי ההזנה: למחוק את ה-.notice ואת המחלקה ph.
+-->
+<section class="voices" id="voices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>06</b> סיפורים מהדרך</span>
+        <h2 class="h-l split" style="color:var(--olive)">המילים של מי שכבר הלכו את הדרך.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">חוויות אמיתיות של אנשים שהשתתפו בתהליך, מובאות באישורם.</p>
+    </div>
+
+    <div class="notice rv" role="note"><svg><use href="#i-info"/></svg><div><b>אזור דוגמה (placeholder).</b> הכרטיסים כאן מראים איך תיראה המלצה. יש להחליף אותם בהמלצות אמיתיות, באישור הלקוחות, לפני פרסום הדף.</div></div>
+
+    <div class="vgrid">
+      <figure class="vcard big rv" style="margin:0">
+        <div class="qm" aria-hidden="true">”</div>
+        <blockquote><div class="ph"><b>[ציטוט אמיתי של לקוח/ה]</b><br>סיפור אישי קצר: איפה הם היו לפני התהליך, מה היה קשה, ואיך הרגישו במהלך הליווי ואחריו. במילים שלהם.</div></blockquote>
+        <figcaption class="who"><span class="avatar">תמונה<br>באישור</span><div><b>[שם פרטי]</b><small>[פרט רקע קצר, באישור]</small></div></figcaption>
+      </figure>
+      <figure class="vcard rv" style="margin:0;--d:1">
+        <div class="qm" aria-hidden="true">”</div>
+        <blockquote><div class="ph"><b>[ציטוט אמיתי]</b><br>חוויה מהתהליך: רגע או שינוי קטן שהיה משמעותי עבורם.</div></blockquote>
+        <figcaption class="who"><span class="avatar">תמונה<br>באישור</span><div><b>[שם פרטי]</b><small>[באישור הלקוח/ה]</small></div></figcaption>
+      </figure>
+      <figure class="vcard rv" style="margin:0;--d:2">
+        <div class="qm" aria-hidden="true">”</div>
+        <blockquote><div class="ph"><b>[ציטוט אמיתי]</b><br>מה הם היו אומרים למישהו שמתלבט אם להתחיל.</div></blockquote>
+        <figcaption class="who"><span class="avatar">תמונה<br>באישור</span><div><b>[שם פרטי]</b><small>[באישור הלקוח/ה]</small></div></figcaption>
+      </figure>
+    </div>
+    <ul class="vguide">
+      <li>שם או שם פרטי באישור</li><li>תמונה רק באישור</li><li>סיפור אישי קצר</li><li>חוויה אמיתית מהתהליך</li><li>בלי הבטחת תוצאות</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8 · FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <span class="kicker rv"><b>07</b> שאלות ותשובות</span>
+      <h2 class="h-l split" style="color:var(--olive)">מה שרוב האנשים שואלים לפני שמתחילים.</h2>
+      <p class="lede rv" style="margin-top:22px">לא מצאתם את מה שחיפשתם? השאירו פרטים ונשמח לענות בשיחה.</p>
+      <a href="#join" class="link rv" style="margin-top:14px">לשאלה אישית <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="acc" id="acc">
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a1" id="q1">איך מתחילים?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a1" role="region" aria-labelledby="q1"><div><p>פשוט משאירים שם וטלפון בטופס שבתחתית הדף. ניצור איתכם קשר לתיאום שיחת היכרות קצרה, ומשם נחליט יחד אם ואיך להמשיך.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a2" id="q2">האם התוכנית מתאימה לשגרת חיים עמוסה?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a2" role="region" aria-labelledby="q2"><div><p>היא נבנתה בדיוק בשביל זה. התהליך מתחיל משינויים קטנים שאפשר לשלב גם ביום עמוס, ומתעדכן כשהשגרה משתנה.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a3" id="q3">האם מקבלים ליווי אישי?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a3" role="region" aria-labelledby="q3"><div><p>כן. הליווי אישי ומותאם לכם. אופן הקשר והתדירות נקבעים יחד בשיחת ההיכרות. <!-- ✏️ לפרט את אופן הליווי בפועל --></p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a4" id="q4">כמה זמן נמשך התהליך?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a4" role="region" aria-labelledby="q4"><div><p>בניית הרגלים לוקחת זמן, ולכן התהליך נמשך בדרך כלל [משך התוכנית בפועל]. בשיחת ההיכרות נתאים את המסגרת לצרכים שלכם. <!-- ✏️ להזין משך אמיתי --></p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a5" id="q5">מה קורה אחרי שמשאירים פרטים?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a5" role="region" aria-labelledby="q5"><div><p>נחזור אליכם בהקדם לתיאום שיחת היכרות. השיחה לא מחייבת לשום דבר, ומטרתה להכיר ולבדוק אם יש התאמה.</p></div></div></div>
+      <div class="acc-item rv"><button class="acc-btn" aria-expanded="false" aria-controls="a6" id="q6">האם זה תחליף לייעוץ רפואי או תזונתי קליני?<span class="pm" aria-hidden="true"></span></button><div class="acc-panel" id="a6" role="region" aria-labelledby="q6"><div><p>לא. התוכנית עוסקת בבניית הרגלים ואורח חיים, ואינה מחליפה ייעוץ של רופא או דיאטנית קלינית. אם יש לכם מצב רפואי, מומלץ להתייעץ עם גורם רפואי לפני כל שינוי.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · FINAL CTA (action) ============ -->
+<section class="final" id="join" data-sec="join" data-dark>
+  <div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap final-grid">
+    <div>
+      <span class="kicker rv">הצעד הראשון</span>
+      <h2 class="h-l split">לא צריך לשנות הכל מחר. <span class="accent">מספיק צעד קטן אחד, היום.</span></h2>
+      <p class="lede rv" style="--d:2">שגרה בריאה לא נבנית בבת אחת. היא נבנית מיום אחד, ועוד יום, ועוד יום, בדרך שמתאימה לחיים שלכם. אנחנו כאן כדי ללכת אותה איתכם.</p>
+      <div class="days rv" style="--d:3" id="days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div>
+      <p class="days-cap rv" style="--d:3">כל עיגול הוא יום. הראשון מתחיל בטופס הזה.</p>
+    </div>
+
+    <div class="form-card rv" style="--d:1" id="formCard">
+      <h3>אני רוצה לשמוע פרטים</h3>
+      <p>השאירו שם וטלפון, ונחזור אליכם לשיחת היכרות ללא התחייבות.</p>
+      <!-- ✏️ חיבור למערכת לידים: להגדיר LEAD_ENDPOINT בסקריפט בתחתית הקובץ (Webhook / CRM / Formspree / Make / Zapier) -->
+      <form id="leadForm" novalidate>
+        <div class="field" id="fName">
+          <input id="name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="eName">
+          <label for="name">שם מלא</label>
+          <span class="err" id="eName">נשמח לדעת איך לפנות אליכם</span>
+        </div>
+        <div class="field" id="fPhone">
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required aria-describedby="ePhone" dir="rtl">
+          <label for="phone">טלפון</label>
+          <span class="err" id="ePhone">נראה שמספר הטלפון לא מלא. לדוגמה: 050-1234567</span>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent" id="cLabel"><input type="checkbox" id="consent" name="consent"><span>אני מאשר/ת שייצרו איתי קשר בנוגע לתוכנית, ומסכים/ה ל<button type="button" class="linkbtn" data-open="privacy">מדיניות הפרטיות</button>.</span></label>
+        <button class="btn btn-lg" type="submit" id="submitBtn" data-track="cta_form">שליחה<span class="spin" aria-hidden="true"></span><span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></button>
+        <p class="secure"><svg><use href="#i-lock"/></svg>הפרטים נשמרים בסודיות ולא מועברים לאף אחד.</p>
+        <p class="sr" id="formStatus" aria-live="assertive"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a href="#top" class="brand"><svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#f1dfb4"/><circle cx="12" cy="19" r="3" fill="#2f3d2c"/><circle cx="19" cy="19" r="3" fill="#2f3d2c"/><circle cx="26" cy="19" r="3" fill="#b0562f"/></svg><span class="brand-name">מקצב</span></a>
+    <nav aria-label="מידע משפטי"><button data-open="privacy">מדיניות פרטיות</button><button data-open="cookies">מדיניות עוגיות</button><button data-open="terms">תנאי שימוש</button><button data-open="access">הצהרת נגישות</button><button id="cookieSettings">הגדרות עוגיות</button></nav>
+    <span>© <span id="yr"></span> [שם העסק]</span>
+    <p class="disc">התוכנית עוסקת בבניית הרגלי תזונה ואורח חיים, ואינה מהווה ייעוץ, אבחון או טיפול רפואי, ואינה תחליף להתייעצות עם רופא או דיאטנית קלינית. התוצאות והחוויה משתנות מאדם לאדם ואינן מובטחות. במצבים רפואיים, הריון, הנקה או קושי באכילה יש להתייעץ עם גורם מקצועי מוסמך. התמונות באתר להמחשה.</p>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a href="#join" class="btn" data-track="cta_mobile_sticky">אני רוצה לשמוע פרטים<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></div>
+
+<!-- ============ COOKIE CONSENT ============ -->
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ckT" aria-live="polite">
+  <h4 id="ckT">כמה מילים על עוגיות</h4>
+  <p>אנחנו משתמשים בעוגיות הכרחיות כדי שהאתר יעבוד. באישורכם נשתמש גם בעוגיות מדידה ושיווק. אפשר לשנות את הבחירה בכל עת. <button class="linkbtn" data-open="cookies">למדיניות העוגיות</button></p>
+  <div class="prefs">
+    <label>הכרחיות (תמיד פעילות)<input type="checkbox" checked disabled></label>
+    <label for="ckA">מדידה וסטטיסטיקה<input type="checkbox" id="ckA"></label>
+    <label for="ckM">שיווק ופרסום<input type="checkbox" id="ckM"></label>
+  </div>
+  <div class="row"><button class="cbtn p" id="ckAll">אישור הכל</button><button class="cbtn s" id="ckNone">רק הכרחיות</button><button class="linkbtn" id="ckMore">התאמה אישית</button></div>
+</div>
+
+<!-- ============ LEGAL MODALS ============
+     ✏️ למלא את הפרטים בסוגריים המרובעים. מומלץ שעורך/ת דין יעברו על הנוסח הסופי.
+-->
+<div class="modal" id="m-privacy" role="dialog" aria-modal="true" aria-labelledby="mpT"><div class="in"><button class="x" aria-label="סגירה">×</button>
+  <h2 id="mpT">מדיניות פרטיות</h2><p>עודכן לאחרונה: [תאריך]</p>
+  <h3>1. כללי</h3><p>מדיניות זו מתארת איזה מידע נאסף באתר, למה הוא משמש ומה הזכויות שלכם, בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, תקנות הגנת הפרטיות (אבטחת מידע), התשע״ז-2017 ותיקון 13 לחוק, ובמידת הרלוונטיות גם ה-GDPR.</p>
+  <h3>2. איזה מידע נאסף</h3><ul><li>פרטים שמסרתם בטופס: שם מלא ומספר טלפון.</li><li>מקור ההגעה לאתר (למשל פרמטרי UTM של קמפיין), לצורך מדידת יעילות הפרסום.</li><li>מידע טכני ועוגיות, בהתאם להסכמתכם בלבד.</li></ul>
+  <h3>3. מטרות השימוש</h3><p>חזרה אליכם לתיאום שיחת היכרות, מתן השירות ושיפור האתר. משלוח דיוור שיווקי ייעשה רק בהסכמה נפרדת ומפורשת, בהתאם לסעיף 30א לחוק התקשורת. אין חובה חוקית למסור את המידע, אך בלעדיו לא נוכל לחזור אליכם.</p>
+  <h3>4. מידע רגיש</h3><p>איננו מבקשים מידע רפואי באתר. מידע אישי שתבחרו לשתף במהלך הליווי יישמר בסודיות וישמש רק לצורך הליווי.</p>
+  <h3>5. העברה לצדדים שלישיים</h3><p>לא נמכור את המידע שלכם. ייתכן שימוש בספקי שירות (אחסון, מערכת ניהול לידים, תקשורת) הפועלים עבורנו ומחויבים לסודיות, או מסירה כנדרש על פי דין.</p>
+  <h3>6. אבטחה ושמירה</h3><p>אנו נוקטים אמצעי אבטחה סבירים, ושומרים את המידע רק כל עוד הוא נחוץ למטרות שלשמן נאסף או כנדרש בדין.</p>
+  <h3>7. הזכויות שלכם</h3><p>לעיין במידע, לבקש לתקנו או למחקו, ולחזור בכם מהסכמה בכל עת, בפנייה אל: <b>[אימייל ליצירת קשר]</b>.</p>
+  <h3>8. פרטי בעל/ת האתר</h3><p><b>[שם מלא / שם העסק, מס׳ עוסק]</b>, <b>[כתובת]</b>, <b>[טלפון]</b>.</p>
+</div></div>
+<div class="modal" id="m-cookies" role="dialog" aria-modal="true" aria-labelledby="mcT"><div class="in"><button class="x" aria-label="סגירה">×</button>
+  <h2 id="mcT">מדיניות עוגיות</h2><p>עוגיות (Cookies) ואחסון מקומי הם קבצים קטנים שנשמרים בדפדפן.</p>
+  <h3>סוגי העוגיות</h3><ul><li><b>הכרחיות</b> – לתפעול האתר ולשמירת בחירת העוגיות שלכם. לא ניתן לבטל.</li><li><b>מדידה</b> – נתוני שימוש מצרפיים לשיפור האתר (למשל Google Analytics). רק בהסכמה.</li><li><b>שיווק</b> – מדידת קמפיינים והתאמת פרסום (למשל Meta Pixel). רק בהסכמה.</li></ul>
+  <h3>שינוי והסרה</h3><p>אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית הדף, או למחוק עוגיות בהגדרות הדפדפן. הבחירה נשמרת ל-12 חודשים.</p>
+</div></div>
+<div class="modal" id="m-terms" role="dialog" aria-modal="true" aria-labelledby="mtT"><div class="in"><button class="x" aria-label="סגירה">×</button>
+  <h2 id="mtT">תנאי שימוש</h2>
+  <h3>השירות</h3><p>התוכנית כוללת ליווי לבניית הרגלי תזונה ואורח חיים. היא אינה טיפול רפואי, אינה מאבחנת ואינה תחליף לייעוץ של רופא או דיאטנית קלינית.</p>
+  <h3>תוצאות</h3><p>החוויה והתוצאות משתנות מאדם לאדם ותלויות בגורמים רבים. אין התחייבות לתוצאה מסוימת. המלצות המופיעות באתר משקפות חוויה אישית של משתתפים, מובאות באישורם, ואינן מעידות על תוצאה עתידית.</p>
+  <h3>ביטול עסקה</h3><p>ביטול והחזרים בהתאם לחוק הגנת הצרכן, התשמ״א-1981 ותקנות הגנת הצרכן (ביטול עסקה), התשע״א-2010, ובהתאם לתנאים שיוסכמו בעת ההרשמה.</p>
+  <h3>אחריות</h3><p>המשתתף/ת אחראי/ת להתייעץ עם גורם רפואי במידת הצורך לפני ביצוע שינויים תזונתיים או גופניים.</p>
+</div></div>
+<div class="modal" id="m-access" role="dialog" aria-modal="true" aria-labelledby="maT"><div class="in"><button class="x" aria-label="סגירה">×</button>
+  <h2 id="maT">הצהרת נגישות</h2>
+  <p>אנו פועלים להנגשת האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי 5568 (WCAG 2.0 AA).</p>
+  <h3>מה עשינו</h3><ul><li>ניווט מלא במקלדת, קישור "דילוג לתוכן" ומיקוד נראה לעין.</li><li>טקסט חלופי לתמונות ותוויות לשדות הטופס.</li><li>ניגודיות צבעים וגופן קריא.</li><li>כיבוי אנימציות למי שהגדיר/ה "הפחתת תנועה" במערכת ההפעלה.</li></ul>
+  <h3>נתקלתם בבעיה?</h3><p>נשמח לשמוע ולתקן: <b>[אימייל]</b> · <b>[טלפון]</b>. רכז/ת נגישות: <b>[שם]</b>.</p>
+</div></div>
+
+<script>
+/* =====================================================================
+   ✏️ CONFIG – חיבור הטופס למערכת לידים
+   LEAD_ENDPOINT: כתובת שמקבלת POST עם JSON (Webhook של Make / Zapier /
+   CRM / Formspree וכו'). כל עוד ריק – הטופס עובד במצב הדגמה.
+   ===================================================================== */
+const CONFIG = {
+  LEAD_ENDPOINT: '',            // e.g. 'https://hook.eu1.make.com/xxxx'
+  SOURCE: 'habits-landing'
+};
+
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer:fine)').matches;
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- analytics hook (no-op until consent + tool installed) ---------- */
+  const track = (name, data = {}) => { (window.dataLayer = window.dataLayer || []).push({ event: name, ...data }); };
+  $$('[data-track]').forEach(el => el.addEventListener('click', () => track('cta_click', { id: el.dataset.track })));
+
+  /* ---------- split headings into words ---------- */
+  $$('.split').forEach(el => {
+    let i = 0;
+    const walk = n => [...n.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { f.append(t); return; }
+          const o = document.createElement('span'); o.className = 'wd';
+          const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++);
+          o.append(s); f.append(o);
+        });
+        ch.replaceWith(f);
+      } else if (ch.nodeType === 1 && !ch.matches('svg')) walk(ch);
+    });
+    walk(el);
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv,.split,.mask,#steps').forEach(el => io.observe(el));
+
+  /* ---------- hero habit tracker fills in ---------- */
+  const pattern = [[1,1,1,0,1,1,1],[1,1,1,1,1,0,1],[0,1,0,1,1,0,1]];
+  const dots = $$('.trow').map(r => $$('i', r));
+  let k = 0; const order = [];
+  for (let d = 0; d < 7; d++) for (let r = 0; r < 3; r++) if (pattern[r][d]) order.push([r, d]);
+  const fill = () => {
+    if (k >= order.length) return;
+    const [r, d] = order[k++]; dots[r][d].classList.add('on'); if (r === 2) dots[r][d].classList.add('c');
+    setTimeout(fill, reduce ? 0 : 110);
+  };
+  setTimeout(fill, reduce ? 0 : 1700);
+
+  /* ---------- recognition cards (micro-commitment) ---------- */
+  const answer = $('#recogAnswer'), cnt = $('#recogCount');
+  const words = ['', 'סימנתם דבר אחד', 'סימנתם שני דברים', 'סימנתם שלושה דברים', 'סימנתם את כולם'];
+  $$('.rcard').forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+    const n = $$('.rcard[aria-pressed=true]').length;
+    answer.classList.toggle('on', n > 0); if (n) cnt.textContent = words[n];
+    track('recognition_toggle', { count: n });
+  }));
+
+  /* ---------- statement: words light up with scroll ---------- */
+  const st = $('#statement');
+  const parts = [];
+  [...st.childNodes].forEach(n => {
+    if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => parts.push(/^\s+$/.test(t) || !t ? t : `<span class="w">${t}</span>`));
+    else parts.push(`<span class="w hl">${n.textContent}</span>`);
+  });
+  st.innerHTML = parts.join('');
+  const sw = $$('.w', st);
+
+  /* ---------- pointer spotlight on cards & buttons ---------- */
+  if (fine) document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.rcard,.bx,.btn'); if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* ---------- scroll engine (single rAF) ---------- */
+  const hdr = $('#hdr'), rail = $('#rail'), mcta = $('#mcta'), band = $('#bandImg'), chProg = $('#chProg'), chs = $('#chapters');
+  const secs = $$('[data-sec]'); const railLinks = $$('a', rail);
+  let lastY = scrollY, queued = false, formDone = false;
+  const onFrame = () => {
+    queued = false;
+    const y = scrollY, vh = innerHeight;
+    hdr.classList.toggle('solid', y > 30);
+    hdr.classList.toggle('away', y > lastY && y > 900);
+    lastY = y;
+    rail.classList.toggle('on', y > vh * .6);
+    const joinTop = $('#join').getBoundingClientRect().top;
+    mcta.classList.toggle('on', y > vh * .8 && joinTop > vh * .9);
+
+    /* active section for rail */
+    let cur = secs[0];
+    secs.forEach(s => { if (s.getBoundingClientRect().top < vh * .45) cur = s; });
+    railLinks.forEach(a => a.classList.toggle('act', a.dataset.s === cur.dataset.sec));
+    const onDark = document.elementsFromPoint ? document.elementsFromPoint(40, vh / 2).some(el => el.hasAttribute && el.hasAttribute('data-dark')) : false;
+    rail.classList.toggle('dark', onDark);
+
+    /* statement words */
+    const sr = st.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .85 - sr.top) / (sr.height + vh * .35)));
+    const lit = Math.round(p * sw.length * 1.15);
+    sw.forEach((w, i) => w.classList.toggle('lit', i < lit));
+
+    /* story progress line + active chapter */
+    const cr = chs.getBoundingClientRect();
+    const cp = Math.min(1, Math.max(0, (vh * .55 - cr.top) / (cr.height - 60)));
+    chProg.style.height = (cp * (cr.height - 60)) + 'px';
+    $$('.chap', chs).forEach(c => c.classList.toggle('act', c.getBoundingClientRect().top < vh * .55));
+
+    /* band parallax */
+    if (!reduce) { const br = band.parentElement.getBoundingClientRect(); if (br.bottom > 0 && br.top < vh) band.style.transform = `translate3d(0,${(br.top + br.height / 2 - vh / 2) * -.12}px,0)`; }
+
+    /* final days fill */
+    const dr = $('#days').getBoundingClientRect();
+    const dp = Math.min(1, Math.max(0, (vh * .9 - dr.top) / (vh * .5)));
+    if (!formDone) $$('#days i').forEach((d, i) => d.classList.toggle('on', i < Math.round(dp * 3)));
+  };
+  const req = () => { if (!queued) { queued = true; requestAnimationFrame(onFrame); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); onFrame();
+
+  /* ---------- accordion ---------- */
+  $$('.acc-btn').forEach(b => b.addEventListener('click', () => {
+    const item = b.closest('.acc-item'), open = !item.classList.contains('open');
+    $$('.acc-item.open').forEach(o => { if (o !== item) { o.classList.remove('open'); $('.acc-btn', o).setAttribute('aria-expanded', 'false'); } });
+    item.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+    if (open) track('faq_open', { q: b.textContent.trim() });
+  }));
+
+  /* ---------- lead form ---------- */
+  const form = $('#leadForm'), btn = $('#submitBtn'), status = $('#formStatus');
+  const params = new URLSearchParams(location.search);
+  const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k => { if (params.get(k)) utm[k] = params.get(k); });
+  const phoneOk = v => { const d = v.replace(/[^\d]/g, ''); return /^0(5\d|[2-4689]|7\d)\d{7}$/.test(d) || /^9725\d{8}$/.test(d); };
+  const setBad = (id, bad) => $(id).classList.toggle('bad', bad);
+  $('#name').addEventListener('input', () => setBad('#fName', false));
+  $('#phone').addEventListener('input', () => setBad('#fPhone', false));
+  $('#consent').addEventListener('change', () => $('#cLabel').classList.remove('bad'));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), phone = form.phone.value.trim();
+    const nBad = name.length < 2, pBad = !phoneOk(phone), cBad = !$('#consent').checked;
+    setBad('#fName', nBad); setBad('#fPhone', pBad); $('#cLabel').classList.toggle('bad', cBad);
+    if (nBad || pBad || cBad) {
+      status.textContent = 'יש לתקן את השדות המסומנים';
+      (nBad ? form.name : pBad ? form.phone : $('#consent')).focus();
+      return;
+    }
+    if (form.company.value) return; // honeypot – bot
+
+    const lead = { name, phone, consent: true, source: CONFIG.SOURCE, page: location.href, ts: new Date().toISOString(), ...utm };
+    btn.disabled = true; btn.classList.add('loading'); status.textContent = 'שולח…';
+    try {
+      if (CONFIG.LEAD_ENDPOINT) {
+        const r = await fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+      } else {
+        console.info('[demo] lead captured – set CONFIG.LEAD_ENDPOINT to send it:', lead);
+        await new Promise(r => setTimeout(r, 700));
+      }
+      track('lead_submit', { source: CONFIG.SOURCE });
+      const first = name.split(/\s+/)[0];
+      const card = $('#formCard');
+      card.innerHTML = `<div class="done" role="status"><svg class="ok" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg><h3 style="color:var(--olive);font-size:2rem"></h3><p>קיבלנו את הפרטים. נחזור אליכם בהקדם לתיאום שיחת היכרות.<br>הצעד הראשון כבר מאחוריכם.</p></div>`;
+      $('h3', card).textContent = `תודה, ${first}!`;
+      formDone = true; $$('#days i').forEach((d, i) => setTimeout(() => d.classList.add('on'), i * 60));
+    } catch (err) {
+      btn.disabled = false; btn.classList.remove('loading');
+      status.textContent = 'משהו השתבש בשליחה. אפשר לנסות שוב בעוד רגע.';
+      alert('משהו השתבש בשליחה. אפשר לנסות שוב בעוד רגע.');
+    }
+  });
+
+  /* ---------- modals (focus-safe) ---------- */
+  let lastFocus = null;
+  const openModal = id => { const m = $('#m-' + id); if (!m) return; lastFocus = document.activeElement; m.classList.add('on'); $('.x', m).focus(); };
+  const closeModal = m => { m.classList.remove('on'); if (lastFocus) lastFocus.focus(); };
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.open)));
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.classList.contains('x')) closeModal(m); }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal.on').forEach(closeModal); });
+
+  /* ---------- cookie consent (12 months) ---------- */
+  const ck = $('#cookie'), KEY = 'makzev_consent';
+  const getC = () => { try { const c = JSON.parse(localStorage.getItem(KEY)); return c && c.exp > Date.now() ? c : null; } catch { return null; } };
+  const applyConsent = () => {
+    const c = getC(); if (!c) return;
+    /* ✏️ כאן טוענים כלי מדידה רק לאחר הסכמה:
+       if (c.analytics) { ...Google Analytics... }
+       if (c.marketing) { ...Meta Pixel... } */
+  };
+  const save = (analytics, marketing) => { try { localStorage.setItem(KEY, JSON.stringify({ analytics, marketing, exp: Date.now() + 365 * 864e5 })); } catch {} ck.classList.remove('on', 'more'); applyConsent(); };
+  if (!getC()) setTimeout(() => ck.classList.add('on'), 2200); else applyConsent();
+  $('#ckAll').onclick = () => save(true, true);
+  $('#ckNone').onclick = () => save(false, false);
+  $('#ckMore').onclick = () => { if (ck.classList.contains('more')) save($('#ckA').checked, $('#ckM').checked); else { ck.classList.add('more'); $('#ckMore').textContent = 'שמירת הבחירה'; } };
+  $('#cookieSettings').onclick = () => { const c = getC(); $('#ckA').checked = !!(c && c.analytics); $('#ckM').checked = !!(c && c.marketing); ck.classList.add('on', 'more'); $('#ckMore').textContent = 'שמירת הבחירה'; };
+})();
+</script>
+</body>
+</html>
