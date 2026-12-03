@@ -322,6 +322,26 @@ button,input{font:inherit}
 .band blockquote{margin:0;color:#fff;font:900 clamp(1.9rem,4vw,3.4rem)/1.15 var(--serif);max-width:15em}
 .band blockquote span{color:var(--butter)}
 
+
+/* =========================== OBJECTIONS =========================== */
+.obj{padding:var(--pad) 0;background:var(--sage-l)}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ob{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(32px,4vw,50px);transition:transform .7s var(--ease-out),box-shadow .7s var(--ease-out)}
+.ob:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.ob.dark{background:var(--olive);color:var(--bone);border:0}
+.ob-q{display:inline-block;font:700 .95rem var(--sans);color:var(--clay);border:1.5px solid currentColor;border-radius:999px;padding:6px 16px}
+.ob.dark .ob-q{color:var(--butter)}
+.ob h3{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.2;color:var(--olive);margin:22px 0 24px}
+.ob.dark h3{color:var(--bone)}
+.ob ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:14px}
+.ob li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted)}
+.ob li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay);margin-top:11px}
+.ob.dark li{color:#cdd6c4}.ob.dark li b{color:#fff}
+.ob.dark li::before{background:var(--butter)}
+.ob-a{border-top:1px solid var(--line);padding-top:22px;font:700 1.15rem/1.55 var(--serif);color:var(--olive)}
+.ob.dark .ob-a{border-color:rgba(255,255,255,.14);color:var(--butter)}
+@media(max-width:900px){.obj-grid{grid-template-columns:1fr}}
+
 /* =========================== TESTIMONIALS =========================== */
 .voices{padding:var(--pad) 0;background:var(--paper)}
 .notice{display:flex;gap:14px;align-items:flex-start;background:var(--clay-l);border:1px solid #e6b79d;color:var(--clay-d);border-radius:var(--r-m);padding:16px 20px;font-size:.95rem;margin-bottom:40px}
@@ -527,7 +547,7 @@ button,input{font:inherit}
         <span class="ln"><span>לא חייב להיות</span></span>
         <span class="ln"><span><em>מאבק.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 50 4, 120 4, 196 11"/></svg></em></span></span>
       </h1>
-      <p class="lede enter" style="--t:.75s">לאנשים שרוצים להרגיש טוב יותר בגוף ובראש, אבל עייפים מלהתחיל מחדש כל יום ראשון. ליווי אישי שבונה איתכם הרגלי תזונה ואורח חיים, צעד קטן אחרי צעד קטן, <strong style="color:var(--ink)">בקצב שמתאים לחיים האמיתיים שלכם.</strong></p>
+      <p class="lede enter" style="--t:.75s">תדמיינו שאתם קמים בבוקר עם אנרגיה, אוכלים בלי לחשוב פעמיים, הבגדים מרגישים נוח, ואתם כבר לא "מתחילים מחדש" כל יום ראשון. <strong style="color:var(--ink)">ככה זה מרגיש כשהבריאות הופכת להרגל, ולא למלחמה.</strong> ליווי אישי שמביא אתכם לשם, בקצב שמתאים לחיים האמיתיים שלכם.</p>
       <div class="hero-cta enter" style="--t:.95s">
         <a href="#join" class="btn btn-lg" data-track="cta_hero">אני רוצה להתחיל בדרך חדשה<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
         <a href="#process" class="link">איך זה עובד? <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -729,7 +749,7 @@ button,input{font:inherit}
       <div class="st rv" style="--d:0"><div class="ic"><span class="pulse"></span><b>1</b><svg><use href="#i-form"/></svg></div><div><h3>משאירים פרטים</h3><p>חצי דקה, שם וטלפון. בלי התחייבות ובלי לחץ.</p></div></div>
       <div class="st rv" style="--d:1"><div class="ic"><span class="pulse"></span><b>2</b><svg><use href="#i-talk"/></svg></div><div><h3>שיחת היכרות</h3><p>מדברים על השגרה שלכם, על מה שניסיתם ועל מה שחשוב לכם, ובודקים יחד אם יש התאמה.</p></div></div>
       <div class="st rv" style="--d:2"><div class="ic"><span class="pulse"></span><b>3</b><svg><use href="#i-plan"/></svg></div><div><h3>בונים תוכנית</h3><p>תוכנית שמתאימה לצרכים, להעדפות ולסדר היום שלכם, לא תבנית אחת לכולם.</p></div></div>
-      <div class="st rv" style="--d:3"><div class="ic"><span class="pulse"></span><b>4</b><svg><use href="#i-grow"/></svg></div><div><h3>ליווי לאורך זמן</h3><p>עובדים יחד על הרגלים, מתאימים כשהחיים משתנים, ומתקדמים בקצב שלכם.</p></div></div>
+      <div class="st rv" style="--d:3"><div class="ic"><span class="pulse"></span><b>4</b><svg><use href="#i-grow"/></svg></div><div><h3>מרגישים את השינוי</h3><p>יותר אנרגיה, שקט עם האוכל והרגלים שכבר לא דורשים מאמץ. עם ליווי צמוד לאורך כל הדרך.</p></div></div>
     </div>
 
     <div class="process-cta rv">
@@ -747,17 +767,17 @@ button,input{font:inherit}
     <div class="sec-head">
       <div>
         <span class="kicker rv"><b>05</b> מה מקבלים בתוכנית</span>
-        <h2 class="h-l split" style="color:var(--olive)">כל מה שצריך כדי שזה יחזיק. ולא יותר מזה.</h2>
+        <h2 class="h-l split" style="color:var(--olive)">מה ישתנה אצלכם.</h2>
       </div>
-      <p class="lede rv" style="--d:2">מסגרת ברורה, כלים פשוטים, ומישהו שזוכר מה חשוב לכם גם כשאתם שוכחים.</p>
+      <p class="lede rv" style="--d:2">אתם לא צריכים עוד ידע. אתם צריכים שזה יקרה. אז הנה מה שתרגישו, ומה בתוכנית גורם לזה לקרות.</p>
     </div>
 
     <div class="bento">
       <article class="bx b1 rv">
         <div class="ic"><svg><use href="#i-person"/></svg></div>
         <div>
-          <h3>ליווי אישי</h3>
-          <p>לא אפליקציה ולא תבנית כללית. אדם אמיתי שמכיר אתכם, מקשיב, ומתאים את הדרך לאורך הזמן.</p>
+          <h3>לא תהיו לבד ברגע שקשה</h3>
+          <p>שבוע עמוס, ערב חלש, אירוע משפחתי. במקום להישבר, שולחים הודעה וחוזרים למסלול. <b style="color:var(--butter)">(ליווי אישי)</b></p>
           <div class="chat" aria-hidden="true">
             <div class="bub a">היה לי שבוע עמוס, לא הצלחתי כמעט כלום…</div>
             <div class="bub b">זה בסדר גמור. בוא נבחר הרגל אחד קטן לשבוע הזה ונתחיל משם 🌱</div>
@@ -766,23 +786,23 @@ button,input{font:inherit}
       </article>
       <article class="bx b2 rv" style="--d:1">
         <div class="ic"><svg><use href="#i-bowl"/></svg></div>
-        <div><h3>התאמת הרגלי תזונה</h3><p>שינויים מעשיים בתזונה היומיומית, לפי מה שאתם אוהבים לאכול ומה שמתאים למשפחה ולשגרה.</p></div>
+        <div><h3>תדעו בדיוק מה לאכול. בלי בלבול.</h3><p>נגמרו העצות הסותרות. אוכלים אוכל שאוהבים, מרגישים שובע ואנרגיה, וזה מתאים גם לשאר המשפחה. <b>(התאמת הרגלי תזונה)</b></p></div>
       </article>
       <article class="bx b3 rv" style="--d:2">
         <img src="media/habits/breakfast.jpg" alt="שולחן ארוחת בוקר ביתית עם פירות, יוגורט וקפה" loading="lazy" width="1000" height="667">
-        <span class="cap">אוכל אמיתי, לא תפריט כפוי</span>
+        <span class="cap">אוכלים טוב. מרגישים טוב.</span>
       </article>
       <article class="bx b4 rv">
         <div class="ic"><svg><use href="#i-chart"/></svg></div>
-        <div><h3>תמיכה ומעקב</h3><p>מעקב פשוט אחרי ההתקדמות, ותמיכה ברגעים שבהם קשה.</p></div>
+        <div><h3>תראו שזה זז</h3><p>ההתקדמות מול העיניים, שבוע אחרי שבוע. <b>(מעקב ותמיכה)</b></p></div>
       </article>
       <article class="bx b5 rv" style="--d:1">
         <div class="ic"><svg><use href="#i-tools"/></svg></div>
-        <div><h3>כלים להתמדה</h3><p>כלים מעשיים שעוזרים להפוך החלטה טובה להרגל קבוע.</p></div>
+        <div><h3>תפסיקו להתחיל מחדש</h3><p>ההרגלים נשארים גם כשהמוטיבציה יורדת. <b>(כלים להתמדה)</b></p></div>
       </article>
       <article class="bx b6 rv" style="--d:2">
         <div class="ic"><svg><use href="#i-cal"/></svg></div>
-        <div><h3>התאמה לשגרת החיים</h3><p>חגים, חופשות, ימים עמוסים. התוכנית מתגמשת איתכם.</p></div>
+        <div><h3>זה ממשיך לעבוד גם בשבוע עמוס</h3><p>חגים, חופשות, עבודה. החיים לא עוצרים, וגם ההתקדמות לא. <b>(התאמה לשגרה)</b></p></div>
       </article>
     </div>
     <p class="offer-note">פרטי הליווי, תדירות הפגישות ומשך התהליך נקבעים בשיחת ההיכרות, לפי מה שמתאים לכם.</p>
@@ -795,6 +815,42 @@ button,input{font:inherit}
   <div class="wrap"><blockquote class="split">לא צריך לראות את כל הדרך. <span>מספיק לראות את הצעד הבא.</span></blockquote></div>
 </div>
 
+<!-- ============ OBJECTIONS ============ -->
+<section class="obj" id="obj">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker rv"><b>06</b> בכנות</span>
+        <h2 class="h-l split" style="color:var(--olive)">שתי השאלות שעוצרות כמעט כל אחד.</h2>
+      </div>
+      <p class="lede rv" style="--d:2">אם אחת מהן עוברת לכם עכשיו בראש, זה סימן טוב. זה אומר שאתם רציניים.</p>
+    </div>
+    <div class="obj-grid">
+      <article class="ob rv">
+        <span class="ob-q">״זה יקר לי״</span>
+        <h3>מה עולה לכם להישאר בדיוק איפה שאתם?</h3>
+        <ul>
+          <li>עוד שנה של ניסיונות שמתחילים בהתלהבות ונגמרים אחרי שבועיים.</li>
+          <li>עוד כסף על דיאטות, אפליקציות ומנויים שלא החזיקו.</li>
+          <li>עוד בקרים בלי אנרגיה, ועוד ערבים עם רגשות אשם.</li>
+        </ul>
+        <p class="ob-a">המחיר האמיתי הוא לא של התוכנית. הוא של עוד שנה בלי שינוי. השקעה אחת בהרגלים שנשארים חוסכת את כל הניסיונות הבאים.</p>
+      </article>
+      <article class="ob dark rv" style="--d:1">
+        <span class="ob-q">״איך אדע שזה יעבוד דווקא לי?״</span>
+        <h3>לא צריך להאמין לנו. צריך שיחה אחת.</h3>
+        <ul>
+          <li><b>שיחת היכרות ללא עלות וללא התחייבות.</b> בודקים יחד אם זה מתאים לכם.</li>
+          <li><b>אם זה לא מתאים, נגיד לכם בכנות.</b> אנחנו לא מחפשים כל לקוח, אלא את אלה שנוכל לעזור להם.</li>
+          <li><b>הסיבה שזה שונה:</b> ניסיונות קודמים נגמרו כי הייתם לבד. פה לא תהיו.</li>
+        </ul>
+        <p class="ob-a">עשרים דקות. אחריהן תדעו בדיוק אם זה הצעד הנכון בשבילכם.</p>
+      </article>
+    </div>
+    <div class="rv" style="margin-top:44px;text-align:center"><a href="#join" class="btn btn-lg" data-track="cta_objections">אני רוצה לבדוק התאמה<span class="arr"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+</section>
+
 <!-- ============ 7 · TESTIMONIALS ============
      ⚠️ אין להמציא המלצות. אלה כרטיסי placeholder בלבד.
      להחליף בהמלצות אמיתיות – שם/שם פרטי ותמונה רק באישור מפורש של הלקוח/ה.
@@ -804,7 +860,7 @@ button,input{font:inherit}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="kicker rv"><b>06</b> סיפורים מהדרך</span>
+        <span class="kicker rv"><b>07</b> סיפורים מהדרך</span>
         <h2 class="h-l split" style="color:var(--olive)">המילים של מי שכבר הלכו את הדרך.</h2>
       </div>
       <p class="lede rv" style="--d:2">חוויות אמיתיות של אנשים שהשתתפו בתהליך, מובאות באישורם.</p>
@@ -839,7 +895,7 @@ button,input{font:inherit}
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-aside">
-      <span class="kicker rv"><b>07</b> שאלות ותשובות</span>
+      <span class="kicker rv"><b>08</b> שאלות ותשובות</span>
       <h2 class="h-l split" style="color:var(--olive)">מה שרוב האנשים שואלים לפני שמתחילים.</h2>
       <p class="lede rv" style="margin-top:22px">לא מצאתם את מה שחיפשתם? השאירו פרטים ונשמח לענות בשיחה.</p>
       <a href="#join" class="link rv" style="margin-top:14px">לשאלה אישית <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -862,7 +918,7 @@ button,input{font:inherit}
     <div>
       <span class="kicker rv">הצעד הראשון</span>
       <h2 class="h-l split">לא צריך לשנות הכל מחר. <span class="accent">מספיק צעד קטן אחד, היום.</span></h2>
-      <p class="lede rv" style="--d:2">שגרה בריאה לא נבנית בבת אחת. היא נבנית מיום אחד, ועוד יום, ועוד יום, בדרך שמתאימה לחיים שלכם. אנחנו כאן כדי ללכת אותה איתכם.</p>
+      <p class="lede rv" style="--d:2">בעוד כמה חודשים תסתכלו אחורה ותשמחו שהתחלתם היום. שגרה בריאה לא נבנית בבת אחת. היא נבנית מיום אחד, ועוד יום, ועוד יום, בדרך שמתאימה לחיים שלכם. אנחנו כאן כדי ללכת אותה איתכם.</p>
       <div class="days rv" style="--d:3" id="days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div>
       <p class="days-cap rv" style="--d:3">כל עיגול הוא יום. הראשון מתחיל בטופס הזה.</p>
     </div>

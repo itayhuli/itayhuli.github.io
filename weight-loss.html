@@ -299,6 +299,28 @@ section{position:relative;padding:130px 0;overflow-x:clip}
 .hs-bar i{display:block;height:100%;width:0;background:var(--mint2);margin-inline-start:0}
 @media(max-width:860px){.hs{height:auto;padding:110px 0}.hs-sticky{position:static;height:auto}.hs-track{flex-direction:column;width:auto;padding:0 4vw;transform:none!important}.hstep{width:100%;height:auto;grid-template-columns:1fr}.hstep img{height:200px}.hs-bar,.hs-count{display:none}}
 
+
+/* ============ OBJECTIONS ============ */
+.obj{background:var(--milk)}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.ob{background:var(--cream);border:1px solid var(--line);border-radius:32px;padding:44px 40px;transition:transform .5s var(--ease),box-shadow .5s}
+.ob:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.ob.dark{background:var(--deep);color:var(--milk);border:0}
+.ob-q{display:inline-block;background:var(--milk);color:var(--deep);font-weight:700;padding:.4em 1.1em;border-radius:999px;font-size:.95rem}
+.ob.dark .ob-q{background:var(--mint2)}
+.ob h3{font-size:clamp(1.7rem,2.6vw,2.3rem);margin:20px 0 22px;color:var(--deep)}
+.ob.dark h3{color:var(--milk)}
+.ob ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.ob li{display:flex;gap:12px;align-items:flex-start}
+.ob li::before{content:"✦";color:var(--green);flex:none}
+.ob.dark li::before{color:var(--mint2)}
+.ob.dark li{color:#d7ead3}
+.ob-a{border-top:1px dashed var(--line);padding-top:20px;font-size:1.08rem}
+.ob.dark .ob-a{border-color:rgba(255,255,255,.2)}
+.ob-a b{color:var(--green);font-size:1.15em}
+.ob.dark .ob-a b{color:var(--mint2)}
+@media(max-width:860px){.obj-grid{grid-template-columns:1fr}.ob{padding:34px 26px}}
+
 /* ============ PACKAGES ============ */
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;align-items:stretch}
@@ -528,7 +550,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
 
 <nav id="nav"><div class="wrap">
   <a href="#top" class="logo"><i></i><span>גילי<small>ליווי אישי לירידה במשקל</small></span></a>
-  <ul><li><a href="#about">מי אני</a></li><li><a href="#why">למה אני</a></li><li><a href="#fit">למי זה מתאים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#plans">מסלולים</a></li><li><a href="#stories">המלצות</a></li></ul>
+  <ul><li><a href="#about">מי אני</a></li><li><a href="#why">למה אני</a></li><li><a href="#fit">למי זה מתאים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#obj">למה עכשיו</a></li><li><a href="#plans">מסלולים</a></li><li><a href="#stories">המלצות</a></li></ul>
   <div class="nav-r">
     <div class="gsw" role="group" aria-label="איך לפנות אליך"><span class="pill"></span><button data-set="f" aria-pressed="true">אישה</button><button data-set="m" aria-pressed="false">גבר</button></div>
     <a href="#contact" class="btn btn-main mag">לשיחת היכרות</a>
@@ -543,7 +565,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
     <div>
       <span class="tag fade-in d1"><b></b> נפתחו מקומות לליווי אישי החודש</span>
       <h1 id="h1"><span class="w1">להוריד</span> <span class="w1">במשקל</span> <span class="w1">בפעם</span> <span class="hl"><span class="w1">האחרונה</span><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 Q 60 2 110 10 T 197 7"/></svg></span><span class="w1">.</span></h1>
-      <p class="lead fade-in d2">אני גילי, ואני מלווה <b>גברים ונשים</b> לירידה במשקל שנשארת. בלי רעב, בלי דיאטות כאסח, ובלי לוותר על החיים. <span data-f="את לא צריכה עוד דיאטה. את צריכה מישהי שתהיה איתך בדרך." data-m="אתה לא צריך עוד דיאטה. אתה צריך מישהי שתהיה איתך בדרך.">את לא צריכה עוד דיאטה. את צריכה מישהי שתהיה איתך בדרך.</span></p>
+      <p class="lead fade-in d2"><span data-f="תדמייני את הבוקר שבו הג׳ינס נסגר בלי לשאוף אוויר, יש לך כוח עד הערב, ואת מפסיקה לחשוב על אוכל כל היום." data-m="תדמיין את הבוקר שבו המכנסיים נסגרים בלי לשאוף אוויר, יש לך כוח עד הערב, ואתה מפסיק לחשוב על אוכל כל היום.">תדמייני את הבוקר שבו הג׳ינס נסגר בלי לשאוף אוויר, יש לך כוח עד הערב, ואת מפסיקה לחשוב על אוכל כל היום.</span> <b>ככה זה מרגיש כשהשיטה סוף סוף מתאימה לך.</b> אני גילי, ואני מביאה לשם <b>גברים ונשים</b>, בלי רעב ובלי לוותר על החיים.</p>
       <div class="cta-row fade-in d3">
         <a href="#contact" class="btn btn-main mag"><span data-f="אני רוצה להתחיל" data-m="אני רוצה להתחיל">אני רוצה להתחיל</span> ←</a>
         <a class="btn btn-wa mag" data-wa="היי גילי! הגעתי מדף הנחיתה ואשמח לשמוע פרטים על הליווי 🙂" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>דברו איתי בוואטסאפ</a>
@@ -624,17 +646,17 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   <div class="wrap why-wrap">
     <div class="why-side">
       <span class="eyebrow rv">למה דווקא אני?</span>
-      <h2 class="h2 sp">כי לא אמכור לך עוד תפריט. אבנה איתך דרך.</h2>
-      <p class="sub rv">יש אלפי דיאטות בחינם באינטרנט. מה שאין שם זה מישהי שמכירה אותך, את השגרה שלך ואת הרגעים שבהם קשה, ויודעת להחזיק אותך בדיוק שם.</p>
+      <h2 class="h2 sp">מה ישתנה אצלך. לא מה תלמד/י.</h2>
+      <p class="sub rv">אף אחד לא באמת רוצה "תהליך". רוצים לראות את המספר יורד, להרגיש טוב בבגדים ולדעת שזה לא יחזור. זה מה שאנחנו בונים.</p>
       <a href="#contact" class="btn btn-main mag rv">בואו נכיר ←</a>
     </div>
     <div class="stack">
-      <div class="card" style="--k:0"><span class="em">🍽️</span><div><div class="n">01</div><h3>תפריט שבאמת אוהבים</h3><p>לא חסה וטונה. אוכל אמיתי שמתאים לטעם שלך, לתקציב ולמשפחה. גם ארוחת שישי, גם מסעדה, גם פיצה.</p></div></div>
-      <div class="card" style="--k:1"><span class="em">💬</span><div><div class="n">02</div><h3>אני איתך, באמת</h3><p>ליווי אישי בוואטסאפ 6 ימים בשבוע. ברגע שבא לוותר, יש למי לכתוב, ומי שעונה זו אני, לא בוט.</p></div></div>
-      <div class="card" style="--k:2"><span class="em">🧠</span><div><div class="n">03</div><h3>עובדים על הראש, לא רק על הצלחת</h3><p>אכילה רגשית, נשנושי לילה, "מחר מתחילים". אנחנו מטפלים בשורש, ולכן התוצאות נשארות.</p></div></div>
-      <div class="card" style="--k:3"><span class="em">⏱️</span><div><div class="n">04</div><h3>בנוי לאנשים עסוקים</h3><p>אימונים של 20 דקות מהבית, בלי ציוד ובלי מנוי. מתאים להורים, לעובדי משמרות ולמי שאין לו דקה.</p></div></div>
-      <div class="card" style="--k:4"><span class="em">⚖️</span><div><div class="n">05</div><h3>מותאם לגברים ולנשים</h3><p>גוף של גבר וגוף של אישה מגיבים אחרת. התוכנית נבנית לפי הגוף שלך, הגיל, ההורמונים ואורח החיים.</p></div></div>
-      <div class="card" style="--k:5"><span class="em">🛡️</span><div><div class="n">06</div><h3>בלי סיכון</h3><p>שיחת היכרות ראשונה חינם. ואם בשבועיים הראשונים זה לא מרגיש נכון, מקבלים את הכסף בחזרה.</p></div></div>
+      <div class="card" style="--k:0"><span class="em">🍽️</span><div><div class="n">01</div><h3>יורדים במשקל, ועדיין אוכלים פיצה בשישי</h3><p>בלי חסה וטונה ובלי "אסור". אוכלים את האוכל שאוהבים, והמשקל ממשיך לרדת.</p></div></div>
+      <div class="card" style="--k:1"><span class="em">💬</span><div><div class="n">02</div><h3>לא נשברים ביום רביעי בערב</h3><p>בדיוק ברגע שבא לוותר, יש הודעה ממני. ככה עוברים את השבוע הראשון, ואת השני, ואת העשירי.</p></div></div>
+      <div class="card" style="--k:2"><span class="em">🧠</span><div><div class="n">03</div><h3>מפסיקים לחשוב על אוכל כל היום</h3><p>בלי נשנושי לילה ובלי רגשות אשם אחרי כל ביס. שקט בראש שלא הרגשתם שנים.</p></div></div>
+      <div class="card" style="--k:3"><span class="em">⏱️</span><div><div class="n">04</div><h3>גוף חזק יותר ב-20 דקות ביום</h3><p>בלי מכון ובלי שעות פנויות. מרגישים את ההבדל במדרגות, בגב ובאנרגיה כבר בשבועות הראשונים.</p></div></div>
+      <div class="card" style="--k:4"><span class="em">⚖️</span><div><div class="n">05</div><h3>המשקל לא חוזר אחרי שמסיימים</h3><p>בסוף התהליך יוצאים עם הרגלים ותוכנית שמירה, כדי שבעוד שנה לא תצטרכו להתחיל שוב מאפס.</p></div></div>
+      <div class="card" style="--k:5"><span class="em">🛡️</span><div><div class="n">06</div><h3>אין מה להפסיד</h3><p>שיחת ההיכרות חינם. ואם בשבועיים הראשונים זה לא מרגיש נכון, מקבלים את הכסף בחזרה.</p></div></div>
     </div>
   </div>
 </section>
@@ -713,6 +735,38 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   </div>
 </section>
 
+<!-- ======= OBJECTIONS ======= -->
+<section class="obj" id="obj">
+  <div class="wrap center">
+    <span class="eyebrow rv">בואו נדבר על מה שעובר לך בראש</span>
+    <h2 class="h2 sp">״זה יקר לי״ ו״אני לא יודע/ת אם זה יעבוד לי״.</h2>
+    <p class="sub rv">שתי המחשבות הכי טבעיות שיש. מגיעה לך תשובה כנה על שתיהן.</p>
+  </div>
+  <div class="wrap obj-grid">
+    <div class="ob rv l">
+      <span class="ob-q">💸 ״זה יקר לי״</span>
+      <h3>בואו נעשה רגע חשבון.</h3>
+      <ul>
+        <li>כמה כבר הוצאת על דיאטות, אפליקציות ומנויים לחדר כושר שלא החזיקו?</li>
+        <li>כמה בגדים קנית במידה גדולה יותר, כי הישנים כבר לא נסגרים?</li>
+        <li>וכמה עוד שנה כזאת שווה לך, בלי אנרגיה ובלי ביטחון?</li>
+      </ul>
+      <p class="ob-a">ליווי מלא יוצא בערך <b>₪14 ליום</b>. פחות מקפה ומאפה. וההבדל הוא שהפעם זה עובד לאורך זמן, אז לא תצטרכו לשלם על עוד ניסיון בשנה הבאה.</p>
+    </div>
+    <div class="ob dark rv r">
+      <span class="ob-q">🤔 ״איך אני יודע/ת שזה יעבוד דווקא לי?״</span>
+      <h3>את הסיכון לוקחת אני, לא את/ה.</h3>
+      <ul>
+        <li><b>שיחת היכרות חינם.</b> אם אני לא חושבת שאוכל לעזור לך, אגיד לך את זה בפנים.</li>
+        <li><b>14 ימי התחייבות.</b> לא מרגיש נכון? מקבלים את הכסף בחזרה.</li>
+        <li><b>לא נשארים לבד.</b> הסיבה שדיאטות נכשלות היא שבשבוע השלישי אין אף אחד לידך. פה יש.</li>
+      </ul>
+      <p class="ob-a">כל מה שצריך לעשות עכשיו זה שיחה אחת של 20 דקות. אחריה תדעו בדיוק אם זה בשבילכם.</p>
+    </div>
+  </div>
+  <div class="wrap center rv" style="margin-top:44px"><a href="#contact" class="btn btn-main mag">לשיחה חינם, בלי התחייבות ←</a></div>
+</section>
+
 <!-- ======= PLANS ======= -->
 <section id="plans">
   <!-- ✏️ המחירים כאן הם דוגמה – לעדכן למחירים האמיתיים -->
@@ -730,7 +784,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
     </div>
     <div class="plan hot rv" style="transition-delay:.12s"><span class="pop">⭐ הכי פופולרי</span>
       <h3>שינוי אמיתי</h3><div class="dur">3 חודשים · התהליך המלא</div>
-      <div class="price">₪<span class="count" data-to="1290">0</span><small>/ 3 חודשים</small></div><div class="per">כ-₪430 לחודש · אפשר בתשלומים</div>
+      <div class="price">₪<span class="count" data-to="1290">0</span><small>/ 3 חודשים</small></div><div class="per">כ-₪14 ליום · פחות מקפה ומאפה · אפשר בתשלומים</div>
       <ul><li>כל מה שבמסלול התנעה</li><li>ליווי בוואטסאפ 6 ימים בשבוע</li><li>שיחת זום אישית כל שבוע</li><li>עבודה על אכילה רגשית והרגלים</li><li>מתכונים ותפריטים לאירועים ולמסעדות</li><li>תוכנית שמירה בסיום</li></ul>
       <a class="btn btn-light mag" data-wa="היי גילי! מתעניין/ת במסלול ״שינוי אמיתי״ (3 חודשים) 💚" target="_blank" rel="noopener">אני רוצה את זה ←</a>
     </div>
