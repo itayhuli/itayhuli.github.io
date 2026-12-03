@@ -1244,7 +1244,7 @@ new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList.contains('on'))m.t
 /* ---------- counters ---------- */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
   const el=e.target,to=parseFloat(el.dataset.to),t0=performance.now(),d=reduce?1:1900;
-  (function tick(t){const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=v.toLocaleString('he-IL');if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
+  (function tick(t){const k=Math.max(0,Math.min(1,(t-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=v.toLocaleString('he-IL');if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
 $$('.count').forEach(el=>cio.observe(el));
 
 /* ---------- scroll engine ---------- */
