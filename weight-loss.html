@@ -528,6 +528,46 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
 
+
+/* ============ V4 ============ */
+/* hero: guarantee + micro-proof */
+.hero-proof{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.gbadge{display:inline-flex;align-items:center;gap:10px;background:var(--milk);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.9rem;box-shadow:0 10px 24px -18px rgba(31,74,51,.5)}
+.gbadge .seal{width:38px;height:38px;flex:none;animation:spin 14s linear infinite}
+.gbadge b{display:block;color:var(--deep)}
+.mquote{display:flex;align-items:center;gap:10px;background:rgba(255,250,240,.7);border-radius:16px;padding:10px 14px;font-size:.9rem;max-width:330px;border:1px solid var(--line)}
+.mquote .av{width:36px;height:36px;font-size:.9rem}
+.mquote i{font-style:normal;color:var(--soft)}
+/* morphing blob behind portrait */
+.morph{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;opacity:.9}
+.portrait{isolation:isolate}
+/* expand on scroll */
+.expand{height:260vh;padding:0;position:relative}
+.ex-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.ex-media{position:absolute;inset:0;clip-path:inset(var(--iy,22%) var(--ix,26%) round var(--ir,40px));will-change:clip-path}
+.ex-media img{width:100%;height:100%;object-fit:cover;transform:scale(var(--is,1.25));will-change:transform}
+.ex-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(15,35,24,.55),rgba(15,35,24,.75));opacity:var(--io,0)}
+.ex-txt{position:relative;z-index:2;text-align:center;color:#fff;padding:0 6vw;opacity:var(--to,0);transform:translateY(calc((1 - var(--to,0))*40px))}
+.ex-txt h2{font-size:clamp(2.4rem,6vw,5.4rem);line-height:1.05;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ex-txt h2 span{color:var(--mint2)}
+.ex-txt p{font-size:clamp(1.05rem,1.6vw,1.3rem);margin-top:18px;opacity:.9}
+.ex-pre{position:absolute;top:12%;width:100%;text-align:center;font:900 clamp(1.4rem,3vw,2.4rem) var(--serif);color:var(--deep);opacity:var(--po,1);z-index:2}
+/* milestones */
+.miles{background:var(--milk);overflow:hidden}
+.mtrack{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:70px}
+.mline{position:absolute;top:30px;right:0;left:0;height:4px;background:var(--line);border-radius:4px}
+.mline i{position:absolute;inset:0;right:0;background:linear-gradient(270deg,var(--mint2),var(--green));border-radius:4px;transform:scaleX(var(--mp,0));transform-origin:right}
+.ms{position:relative;padding-top:74px}
+.ms .pin{position:absolute;top:12px;right:0;width:40px;height:40px;border-radius:50%;background:var(--milk);border:4px solid var(--line);transition:all .6s var(--spring);display:grid;place-items:center;font-size:1rem}
+.ms.on .pin{border-color:var(--green);background:var(--green);transform:scale(1.15);box-shadow:0 0 0 8px rgba(95,174,106,.18)}
+.ms .when{font:900 1.05rem var(--serif);color:var(--green)}
+.ms h3{font-size:1.55rem;color:var(--deep);margin:6px 0 10px}
+.ms p{color:var(--soft);font-size:1rem}
+.ms{opacity:.35;transform:translateY(20px);transition:opacity .7s,transform .8s var(--ease)}
+.ms.on{opacity:1;transform:none}
+.miles .note{text-align:right;margin-top:40px}
+@media(max-width:860px){.mtrack{grid-template-columns:1fr;gap:10px}.mline{top:0;bottom:0;right:18px;left:auto;width:4px;height:auto}.mline i{transform:scaleY(var(--mp,0));transform-origin:top}.ms{padding:0 64px 30px 0}.ms .pin{top:0}}
+
 /* ============ V3 · PREMIUM LAYER ============ */
 /* blur-to-sharp heading reveal */
 .sp .w>span{filter:blur(10px);opacity:0;transition:transform 1.1s var(--ease),filter 1.1s var(--ease),opacity .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
@@ -590,7 +630,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
 }
 .js-marq .mrow{animation:none!important}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.rv,.fade-in,.ch{opacity:1;transform:none}.imgrev,.frame{clip-path:none}.sp .w>span{transform:none;filter:none;opacity:1}.day{height:auto}.day-sticky{position:relative;height:auto;padding:100px 0}.scene{position:relative;opacity:1;filter:none;transform:none}.scenes{height:auto;display:grid;gap:40px}.scene figure{height:300px}.mani .mw{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}.rv,.fade-in,.ch{opacity:1;transform:none}.imgrev,.frame{clip-path:none}.sp .w>span{transform:none;filter:none;opacity:1}.day{height:auto}.day-sticky{position:relative;height:auto;padding:100px 0}.scene{position:relative;opacity:1;filter:none;transform:none}.scenes{height:auto;display:grid;gap:40px}.scene figure{height:300px}.mani .mw{opacity:1}.expand{height:auto}.ex-sticky{position:relative;height:80vh}.ex-media{clip-path:none}.ex-txt{opacity:1;transform:none}.ex-pre{display:none}.ms{opacity:1;transform:none}}
 </style>
 </head>
 <body class="lock">
@@ -637,6 +677,10 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
         <div class="faces"><span style="background:#c9ecc4">ש</span><span style="background:#f3dcae">א</span><span style="background:#e6d0f0">מ</span><span style="background:#cfe3f5">י</span><span style="background:#fde2cf">+</span></div>
         <div><span class="stars">★★★★★</span><br>גברים ונשים כבר עשו את השינוי</div>
       </div>
+      <div class="hero-proof fade-in d4">
+        <div class="gbadge"><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path fill="#a6dca0" d="M20 1l3.5 3.2 4.7-.7 1.9 4.4 4.4 1.9-.7 4.7L37 18l-3.2 3.5.7 4.7-4.4 1.9-1.9 4.4-4.7-.7L20 35l-3.5-3.2-4.7.7-1.9-4.4-4.4-1.9.7-4.7L3 18l3.2-3.5-.7-4.7 4.4-1.9 1.9-4.4 4.7.7z"/><path d="M13 19l5 5 9-10" fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>14 יום החזר מלא</b>לא מרגיש נכון? הכסף חוזר.</div></div>
+        <div class="mquote"><span class="av" style="background:#c9ecc4">ש</span><div>״פעם ראשונה שלא הרגשתי בדיאטה.״ <i>· שירן</i></div></div>
+      </div>
       <div class="hand" aria-hidden="true"><svg viewBox="0 0 70 44"><path d="M66 6 C 50 2, 20 6, 14 30 M14 30 L 6 20 M14 30 L 24 24"/></svg>שיחה ראשונה עליי, בלי התחייבות 🙂</div>
     </div>
     <div class="pic">
@@ -664,6 +708,7 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   <!-- ✏️ להחליף לתמונה האמיתית של גילי: media/gili/gili.jpg -->
   <div class="wrap about-grid">
     <div class="portrait rv r">
+      <svg class="morph" viewBox="0 0 200 200" aria-hidden="true"><path fill="#d4f0cf" transform="translate(100 100) scale(1.25)"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M44,-58C57,-47,67,-32,71,-15C75,2,72,21,62,35C52,49,35,58,16,64C-3,70,-24,73,-41,65C-58,57,-71,38,-74,18C-77,-2,-70,-23,-57,-37C-44,-51,-25,-58,-6,-60C13,-62,31,-69,44,-58Z;M51,-63C64,-51,70,-31,72,-12C74,7,72,27,60,40C48,53,26,59,5,64C-16,69,-37,73,-52,63C-67,53,-76,29,-74,8C-72,-13,-59,-31,-45,-44C-31,-57,-15,-65,4,-70C23,-75,38,-75,51,-63Z;M44,-58C57,-47,67,-32,71,-15C75,2,72,21,62,35C52,49,35,58,16,64C-3,70,-24,73,-41,65C-58,57,-71,38,-74,18C-77,-2,-70,-23,-57,-37C-44,-51,-25,-58,-6,-60C13,-62,31,-69,44,-58Z" /></path></svg>
       <div class="badge-rot"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#cp">ליווי אישי · גברים ונשים · תוצאות שנשארות · </textPath></text></svg><b>🌿</b></div>
       <div class="ph imgrev" data-cur="img"><img src="media/gili/gili.jpg" alt="גילי, מלווה בתהליכי ירידה במשקל" loading="lazy"></div>
       <div class="ph2 imgrev"><img src="media/gili/plate.jpg" alt="צלחת אוכל בריאה וצבעונית" loading="lazy"></div>
@@ -762,6 +807,15 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
   </div>
 </section>
 
+<!-- ======= EXPAND ON SCROLL ======= -->
+<section class="expand" id="expand" aria-label="המסר">
+  <div class="ex-sticky">
+    <div class="ex-pre">ועכשיו, תדמיינו את זה.</div>
+    <div class="ex-media"><img src="media/gili/group.jpg" alt="גברים ונשים רצים יחד באור של בוקר" loading="lazy"></div>
+    <div class="ex-txt"><h2>זו לא עוד דיאטה.<br><span>זה השינוי האחרון שתצטרכו לעשות.</span></h2><p>כי כשהדרך מתאימה לחיים, לא צריך להתחיל אותה שוב.</p></div>
+  </div>
+</section>
+
 <!-- ======= FIT / NOT FIT ======= -->
 <section class="fit" id="fit">
   <div class="wrap center">
@@ -815,6 +869,23 @@ footer .lg button{all:unset;cursor:pointer;text-decoration:underline}
           <a class="btn btn-light" data-wa="היי גילי! אני מתעניין בליווי לגברים 💪" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>אני רוצה לשמוע עוד</a></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ======= MILESTONES ======= -->
+<section class="miles" id="miles">
+  <div class="wrap">
+    <span class="eyebrow rv">מה מרגישים, ומתי</span>
+    <h2 class="h2 sp">ככה נראה השינוי מבפנים.</h2>
+    <p class="sub rv">לא קסם של שבועיים. שינוי שמרגישים כבר בהתחלה, ושרק הולך ומתחזק.</p>
+    <div class="mtrack" id="mtrack">
+      <div class="mline"><i></i></div>
+      <div class="ms"><span class="pin">🌱</span><span class="when">שבוע 1</span><h3>הגוף נושם</h3><p>פחות נפיחות, פחות עייפות אחרי האוכל, ושינה טובה יותר. ובעיקר: תחושה שסוף סוף יש תוכנית.</p></div>
+      <div class="ms"><span class="pin">👖</span><span class="when">שבועות 3–4</span><h3>הבגדים מרגישים אחרת</h3><p>המכנסיים יושבים אחרת, המשקל מתחיל לזוז, והנשנושים בערב כבר לא מנהלים את היום.</p></div>
+      <div class="ms"><span class="pin">💬</span><span class="when">חודש 2</span><h3>אנשים מתחילים לשאול</h3><p>״מה עשית?״. האנרגיה גבוהה, הביטחון חוזר, וזה כבר לא מרגיש כמו מאמץ.</p></div>
+      <div class="ms"><span class="pin">🏆</span><span class="when">חודש 3 והלאה</span><h3>זה פשוט מי שאתם</h3><p>ההרגלים אוטומטיים, יש תוכנית שמירה, והמשקל נשאר איפה שרציתם.</p></div>
+    </div>
+    <p class="note rv">* התחושות והקצב משתנים מאדם לאדם. זה תיאור של תהליך טיפוסי, לא הבטחה לתוצאה.</p>
   </div>
 </section>
 
@@ -1166,7 +1237,9 @@ if(reduce){start()}else{
 
 /* ---------- reveal ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target)}),{threshold:.14,rootMargin:'0px 0px -40px 0px'});
-$$('.rv,.sp,.imgrev,.fbox,.sig').forEach(el=>io.observe(el));
+$$('.rv,.sp,.fbox,.sig').forEach(el=>io.observe(el));
+/* clipped images can't be observed directly – reveal them with their container */
+new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList.contains('on'))m.target.querySelectorAll('.imgrev').forEach((im,i)=>setTimeout(()=>im.classList.add('on'),i*250))})).observe(document.querySelector('.portrait'),{attributes:true,attributeFilter:['class']});
 
 /* ---------- counters ---------- */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
@@ -1271,8 +1344,38 @@ if(!reduce){document.body.classList.add('js-marq');
 function v3Frame(y,vh){
   if(y<vh*1.1){heroTxt.style.transform=`translateY(${y*.22}px)`;heroTxt.style.opacity=Math.max(0,1-y/vh*1.3)}
   const mr=mani.getBoundingClientRect();const mp=Math.min(1,Math.max(0,(vh*.85-mr.top)/(mr.height+vh*.35)));const lit=Math.round(mp*mws.length*1.15);mws.forEach((w,i)=>w.classList.toggle('lit',i<lit));
-  dayFrame(vh);
+  dayFrame(vh);v4Frame(vh);
   const dr=day.getBoundingClientRect();if(dr.top<vh*.5&&dr.bottom>vh*.5)sticky.classList.remove('on');
+}
+
+
+/* ===== V4: smooth inertial scroll (desktop) ===== */
+(()=>{if(!fine||reduce)return;
+  let target=scrollY,cur=scrollY,running=false,selfSet=false;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.defaultPrevented)return;
+    if(e.target.closest('.modal,.cookie,textarea,input[type=range]'))return;
+    e.preventDefault();
+    if(!running){target=cur=scrollY}
+    const d=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    target=Math.max(0,Math.min(max(),target+d));
+    if(!running){running=true;document.documentElement.style.scrollBehavior='auto';requestAnimationFrame(step)}
+  },{passive:false});
+  function step(){cur+=(target-cur)*.1;if(Math.abs(target-cur)<.5){cur=target;running=false;document.documentElement.style.scrollBehavior=''}
+    selfSet=true;scrollTo(0,cur);if(running)requestAnimationFrame(step)}
+  addEventListener('scroll',()=>{if(selfSet){selfSet=false;return}if(!running){target=cur=scrollY}},{passive:true});
+})();
+
+/* ===== V4: expand-on-scroll + milestones ===== */
+const ex=$('#expand'),exS=$('.ex-sticky',ex),mt=$('#mtrack'),mss=$$('.ms',mt);
+function v4Frame(vh){
+  const r=ex.getBoundingClientRect();
+  if(r.bottom>0&&r.top<vh){const p=Math.max(0,Math.min(1,-r.top/(r.height-vh)));const e=Math.min(1,p/.6);const ease=1-Math.pow(1-e,3);
+    exS.style.setProperty('--iy',(22*(1-ease))+'%');exS.style.setProperty('--ix',(26*(1-ease)*(innerWidth<760?.4:1))+'%');exS.style.setProperty('--ir',(40*(1-ease))+'px');
+    exS.style.setProperty('--is',1.25-.25*ease);exS.style.setProperty('--io',ease);exS.style.setProperty('--po',1-ease*2);exS.style.setProperty('--to',Math.max(0,(p-.45)/.3))}
+  const mr=mt.getBoundingClientRect();const mp=Math.max(0,Math.min(1,(vh*.7-mr.top)/(mr.height*.9)));mt.style.setProperty('--mp',mp);
+  mss.forEach((m,i)=>m.classList.toggle('on',mp>=i/(mss.length)+.02||m.getBoundingClientRect().top<vh*.55&&innerWidth<860));
 }
 
 /* ---------- before/after ---------- */
