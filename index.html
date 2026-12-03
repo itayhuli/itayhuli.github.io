@@ -455,6 +455,103 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion:reduce){.sound:not(.on)::after{animation:none}.sound{transition:none}}
 html.a-still .sound::after{animation:none}
 
+
+/* ===== motion layer (fx.js adds .fx; nothing here applies under reduced motion) ===== */
+.fx #hero-title{position:relative}
+.fx .hero h1 span{animation:none}
+.fx #hero-title>span{opacity:0}
+.fx.fx-h1-done #hero-title>span{opacity:1;transition:opacity .7s var(--ease)}
+.fx-h1{position:absolute;pointer-events:none;z-index:2;transition:opacity .6s var(--ease)}
+.fx-h1.out{opacity:0}
+.fx .h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.fx .h2 .w>span{display:inline-block;transform:translateY(110%);transition:transform .95s var(--ease) calc(var(--i) * 70ms)}
+.fx .h2.in .w>span{transform:none}
+.dot.lv.saved{animation-name:stay;background:var(--ink);opacity:.85}
+.flow-note{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;display:grid;font-size:14px}
+.flow-note b{grid-area:1/1;justify-self:center;white-space:nowrap;padding:3px 14px;border-radius:999px;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.flow-note .a{color:var(--soft);box-shadow:inset 0 0 0 1px var(--line);background:var(--paper)}
+.flow-note .b{color:var(--goldInk);background:var(--gold)}
+.flow.converted .flow-note .a{opacity:0;transform:translateY(-8px)}
+.flow:not(.converted) .flow-note .b{opacity:0;transform:translateY(8px)}
+.fx .goal{box-shadow:0 0 0 calc(8px + var(--save,0) * 16px) color-mix(in srgb,#25d366 calc(18% + var(--save,0) * 22%),transparent);transform:scale(calc(1 + var(--save,0) * .12));transition:box-shadow .3s,transform .3s}
+.fx .qs::before{transform-origin:top;transform:scaleY(var(--draw,0));transition:transform .15s linear}
+.fx .q::before{transition:background .45s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease)}
+.fx .q.lit::before{background:var(--gold);box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 28%,transparent);transform:scale(1.1)}
+.fx .q h3{transition:transform .6s var(--ease)}
+.fx .q:not(.lit) h3{transform:translateX(-14px)}
+.fx .mrow strong{display:inline-block;transform:translateX(calc(var(--slide,0) * 90px));will-change:transform}
+.fx .manifesto{overflow-x:clip}
+html.fx{overflow-x:clip}
+@media (max-width:640px){.fx .mrow strong{transform:translateX(calc(var(--slide,0) * 28px))}}
+.al li.on{background:var(--tint)}
+.al li.on .pin{background:var(--gold);color:var(--goldInk)}
+.fx-spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(560px circle at var(--mx,-999px) var(--my,-999px),rgba(111,151,227,.09),transparent 62%)}
+.fx .mag{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .35s var(--ease),background .25s,color .25s,box-shadow .25s}
+.fx .btn.mag:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 2px))}
+.fx .sound.mag:hover{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.04)}
+.fx .tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease),box-shadow .4s}
+.fx .tilt.tilting{transition:transform .1s linear,box-shadow .4s}
+.fx .path.tilt:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.fx .path{position:relative}
+.fx .tilt.tilting::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.11),transparent 60%)}
+html.a-still .fx-spot,html.a-still .fx-h1{display:none}
+html.a-still #hero-title>span,html.a-still .h2 .w>span{opacity:1!important;transform:none!important}
+html.a-still .mag,html.a-still .tilt,html.a-still .mrow strong,html.a-still .q h3{transform:none!important}
+html.a-still .qs::before{transform:none!important}
+
+
+/* ===== cinematic layer (fx-wow.js adds .wow) ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+html.intro body::after{content:"";position:fixed;inset:0;z-index:200;background:#060a14;animation:introFail 0s 2.6s forwards}
+@keyframes introFail{to{visibility:hidden}}
+.curtain{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,#0e2552,#060a14 72%);transition:transform 1s cubic-bezier(.75,0,.2,1)}
+.curtain.lift{transform:translateY(-101%)}
+.c-in{display:grid;justify-items:center;gap:16px;transition:opacity .45s,transform 1s cubic-bezier(.75,0,.2,1)}
+.curtain.lift .c-in{opacity:0;transform:translateY(-60px)}
+.c-in svg{width:116px;height:116px}
+.c-ring{fill:none;stroke:#6f97e3;stroke-width:3;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transform:rotate(-90deg);transform-origin:60px 60px;animation:cdraw .85s cubic-bezier(.6,0,.2,1) .05s forwards;filter:drop-shadow(0 0 6px rgba(111,151,227,.8))}
+.c-in text{font:900 58px 'Frank Ruhl Libre',Georgia,serif;fill:#eaf0fa;opacity:0;animation:cfade .5s ease .35s forwards}
+.c-name{font:900 30px/1 'Frank Ruhl Libre',Georgia,serif;color:#eaf0fa;margin:0;opacity:0;transform:translateY(10px);animation:cup .55s cubic-bezier(.2,.7,.2,1) .45s forwards;display:grid;justify-items:center;gap:8px}
+.c-name span{font:500 15px Heebo,Arial,sans-serif;color:#9fb0cf;letter-spacing:.02em}
+@keyframes cdraw{to{stroke-dashoffset:0}}
+@keyframes cfade{to{opacity:1}}
+@keyframes cup{to{opacity:1;transform:none}}
+.has-sky .lead,.has-sky .assure{color:#c3d0ea}
+.has-sky .lead strong{color:#fff}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:calc(1 - var(--dim,0) * .65)}
+.wow .cols{z-index:1}
+.wow .hero-in{z-index:2}
+.wow .hero-copy{transform:translateY(var(--hy,0px))}
+.wow .vid{transform:translateY(var(--vy,0px))}
+.wow .player{border:1.5px solid transparent;background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ang),rgba(111,151,227,.18) 0 52%,#6f97e3 68%,#eaf0fa 75%,#6f97e3 82%,rgba(111,151,227,.18) 96%) border-box;animation:ang 5s linear infinite;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 60px -10px rgba(111,151,227,.35)}
+.wow .cform{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),rgba(111,151,227,.12) 0 55%,#6f97e3 72%,#eaf0fa 78%,#6f97e3 84%,rgba(111,151,227,.12) 96%) border-box;animation:ang 7s linear infinite}
+@keyframes ang{to{--ang:360deg}}
+.marquee{position:relative;z-index:2;overflow:hidden;padding-block:clamp(16px,2.4vw,30px);border-block:1px solid var(--line);background:var(--paper);direction:ltr}
+.mq-track{display:flex;width:max-content;align-items:center;gap:clamp(22px,3vw,48px);will-change:transform}
+.mq-track span{font:900 clamp(44px,7.6vw,124px)/1.05 var(--serif);white-space:nowrap;direction:rtl;unicode-bidi:isolate;color:var(--ink);letter-spacing:-.01em}
+.mq-track span.o{color:transparent;-webkit-text-stroke:1.5px rgba(234,240,250,.55)}
+.mq-star{display:block;flex:none}
+.mq-star svg{display:block;width:clamp(22px,3vw,40px);height:clamp(22px,3vw,40px);fill:var(--gold)}
+.tilt-band{background:var(--gold);transform:rotate(-2.2deg);margin:-26px -5vw -26px;z-index:4;border:0;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+.tilt-band .mq-track span{color:#05080f}
+.tilt-band .mq-track span.o{-webkit-text-stroke-color:rgba(5,8,15,.65)}
+.tilt-band .mq-star svg{fill:#05080f}
+.wow #contact{clip-path:circle(calc(var(--reveal,1) * 150%) at 50% 100%)}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--soft);transition:opacity .4s;pointer-events:none}
+.cue i{display:block;width:1.5px;height:46px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.cue.gone{opacity:0}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(234,240,250,.7);border-radius:50%;pointer-events:none;z-index:150;opacity:0;display:grid;place-items:center;transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s}
+.cur.on{opacity:1}
+.cur.big{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(111,151,227,.16);border-color:#6f97e3}
+.cur.lab{width:86px;height:86px;margin:-43px 0 0 -43px;background:#eaf0fa;border-color:#eaf0fa}
+.cur span{font:700 15px var(--sans);color:#05080f}
+@media (max-width:640px){.tilt-band{margin:-18px -8vw -18px}}
+html.a-still .cur,html.a-still .cue,html.a-still .curtain{display:none}
+html.a-still .wow #contact{clip-path:none}
+html.a-still .wow .player,html.a-still .wow .cform{animation:none}
+html.a-still .wow .hero-copy,html.a-still .wow .vid{transform:none}
+
 /* "stop animations" in the accessibility menu: same still picture as reduced motion */
 html.a-still .dot{transform:translate(calc(var(--x) * (-100cqw + 70px)),calc(var(--x) * var(--cy)));opacity:.85}
 html.a-still .dot.lv{opacity:calc(.6 - var(--x))}
@@ -941,6 +1038,8 @@ footer .wrap{grid-template-columns:1fr}
 </defs></svg>
 </div>
 <script src="main.js"></script>
+<script src="fx.js"></script>
+<script src="fx-wow.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
