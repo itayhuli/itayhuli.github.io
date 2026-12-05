@@ -471,9 +471,10 @@ window.NEXUS_CK_DELAY=4800;
     intro.classList.add('open');setTimeout(ready,250);
     setTimeout(function(){intro.remove();document.documentElement.style.overflow=''},1200);
   }
-  if(reduce||sessionStorage.getItem('nx-intro2')){intro.remove();ready();finished=true}
+  var seen=false;try{seen=sessionStorage.getItem('nx-intro2')}catch(e){}
+  if(reduce||seen){intro.remove();ready();finished=true}
   else{
-    sessionStorage.setItem('nx-intro2','1');document.documentElement.style.overflow='hidden';
+    try{sessionStorage.setItem('nx-intro2','1')}catch(e){}document.documentElement.style.overflow='hidden';
     requestAnimationFrame(function(){intro.classList.add('run')});
     var s=$$('[data-s]',intro),seq=[[0,150],[1,1150],[2,1950],[3,2900]];
     seq.forEach(function(p,i){timers.push(setTimeout(function(){
