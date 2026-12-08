@@ -1,5 +1,5 @@
 /* Shared: accessibility menu, cookie notice, skip link, legal pages */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111216,#f4f2ec);--soft:light-dark(#55585f,#b4b6bc);--gold:#5c86d6;--goldInk:#05080f;--line:light-dark(#e6e4dd,#2a2d35);--panel:light-dark(#faf8f2,#161920);--a11y:#1a56db}
+:root{color-scheme:light dark;--bg:light-dark(#fffcf5,#0f1115);--ink:light-dark(#111216,#f4f2ec);--soft:light-dark(#55585f,#b4b6bc);--gold:#c9a24a;--goldInk:#2b2416;--line:light-dark(#e6e4dd,#2a2d35);--panel:light-dark(#faf8f2,#161920);--a11y:#1a56db}
 [hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :focus-visible{outline:3px solid var(--a11y);outline-offset:3px}
@@ -21,13 +21,13 @@
 .a11y-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:15px}
 .a11y-foot a,.a11y-foot .linkbtn{color:#0b3fb0;font-weight:700}
 
-.cookie{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b1f44;color:#f4f2ec;padding:16px max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;direction:rtl;font:16px/1.55 Heebo,Arial,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fffcf5;color:#2b2416;border-top:1.5px solid #c9a24a;padding:16px max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;direction:rtl;font:16px/1.55 Heebo,Arial,sans-serif;box-shadow:0 -10px 30px rgba(120,86,16,.18)}
 .cookie p{margin:0;max-width:62em}
-.cookie strong{color:#a9c1ff}
-.cookie a{color:#a9c1ff}
+.cookie strong{color:#8a6a22}
+.cookie a{color:#8a6a22}
 .cookie .cbtns{display:flex;gap:10px;flex-wrap:wrap}
-.cookie button{min-height:46px;padding:0 22px;border-radius:999px;font:700 16px Heebo,Arial,sans-serif;cursor:pointer;border:2px solid #a9c1ff}
-.cookie button{background:#a9c1ff;color:#05080f}
+.cookie button{min-height:46px;padding:0 22px;border-radius:999px;font:700 16px Heebo,Arial,sans-serif;cursor:pointer;border:2px solid #c9a24a}
+.cookie button{background:linear-gradient(135deg,#f0dca4,#d8b45e 40%,#c29a42 65%,#e6cd8a);color:#2b2416}
 .cdlg{max-width:min(520px,calc(100vw - 32px));width:100%;border:0;border-radius:20px;padding:22px;background:#fff;color:#111;direction:rtl;text-align:right;font:16px/1.55 Heebo,Arial,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .cdlg::backdrop{background:rgba(10,12,16,.55)}
 .cdlg h2{font:800 22px 'Frank Ruhl Libre',Georgia,serif;margin:0 0 14px}
