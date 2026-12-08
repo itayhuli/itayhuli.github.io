@@ -393,6 +393,75 @@ html.intro body::after{content:"";position:fixed;inset:0;z-index:300;background:
 @keyframes opSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
 @media (prefers-reduced-motion:reduce){.opening{display:none}}
 
+
+/* ===== motion layer: titles, highlights, ribbon, kinetic type, tilt, glow ===== */
+/* section titles: each word rises out of a mask, then a gold glint passes */
+.js .split[data-r]{opacity:1;filter:none;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.08em .12em;margin-block:-.08em -.12em}
+.split .w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:100% 100%;transition:transform 1s cubic-bezier(.2,.75,.15,1) calc(var(--i)*70ms + var(--d,0s))}
+.split.in .w>span{transform:none}
+.h2.split,.final h2.split{position:relative}
+.split .glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,240,200,.9) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:soft-light;opacity:0}
+.split.in .glint{animation:glint 1.6s ease calc(var(--n)*70ms + .5s) forwards}
+@keyframes glint{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
+/* gold marker that paints across key phrases */
+mark.hl{background:linear-gradient(transparent 58%,rgba(216,180,94,.42) 58%,rgba(236,215,156,.5) 92%,transparent 92%) no-repeat 100% 0/100% 100%;color:var(--ink);font-weight:500;padding-inline:2px}
+.js mark.hl{background-size:0 100%;transition:background-size 1.2s cubic-bezier(.6,0,.2,1) .55s}
+.js .in mark.hl{background-size:100% 100%}
+/* gold ribbon */
+.ribbon{position:relative;z-index:1;overflow:hidden;background:var(--leafDeep);color:#fffcf5;padding:16px 0;box-shadow:0 18px 40px -26px rgba(120,86,16,.8)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.ribbon::before{right:0;background:linear-gradient(-90deg,#8a6a22,transparent)}
+.ribbon::after{left:0;background:linear-gradient(90deg,#8a6a22,transparent)}
+.rib-track{display:flex;width:max-content;animation:ribbon 38s linear infinite}
+.rib-row{display:flex;align-items:center;flex:none}
+.rib-row span{font:700 clamp(17px,1.6vw,21px)/1 var(--serif);white-space:nowrap;padding-inline:22px;letter-spacing:.01em;text-shadow:0 1px 0 rgba(90,64,10,.35)}
+.rib-row i{font-style:normal;color:#fff3cf;font-size:14px}
+@keyframes ribbon{to{transform:translateX(50%)}}
+.ribbon:hover .rib-track{animation-play-state:paused}
+/* kinetic outlined type, moved by the scroll */
+.kinetic{position:relative;z-index:1;overflow:hidden;padding-block:clamp(10px,2vw,30px) clamp(36px,5vw,70px);background:var(--paper);display:grid;gap:4px}
+.kinetic p{margin:0;display:flex;align-items:center;gap:.4em;white-space:nowrap;font:900 clamp(54px,9vw,140px)/1.05 var(--serif);letter-spacing:-.02em;will-change:transform}
+.kinetic span{color:transparent;-webkit-text-stroke:1.4px var(--gold)}
+.kinetic .k1 span:nth-of-type(2),.kinetic .k2 span:nth-of-type(1){color:var(--goldDeep);-webkit-text-stroke:0;background:var(--leafDeep);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kinetic i{font-style:normal;color:var(--gold);font-size:.35em}
+.kinetic p>*,.rib-row>*{flex:none}
+.kinetic .k1{transform:translateX(calc(var(--k,0)*1px - 260px))}
+.kinetic .k2{transform:translateX(calc(var(--k,0)*-1px + 120px))}
+/* cards: tilt toward the pointer, with a soft gold light under it */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt.tilting{transition:transform .15s ease-out!important}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(236,215,156,.35),transparent 45%);z-index:0}
+.tilt:hover::before{opacity:1}
+.losses li,.path{position:relative}
+.losses li>*,.path>*{position:relative;z-index:1}
+/* soft gold light that follows the cursor */
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(236,205,130,.22),transparent 62%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
+.glow.on{opacity:1}
+/* floating gold rings in the cream sections */
+.orns{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orns i{position:absolute;border-radius:50%;border:1px solid rgba(201,162,74,.35);will-change:transform}
+.orns i::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(201,162,74,.22)}
+.band>.wrap{position:relative;z-index:1}
+/* buttons: a slow gold breath on the main calls to action */
+.btn-gold{isolation:isolate}
+.hero .btn-gold,.final .btn-gold{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 14px 30px -14px rgba(150,110,25,.7),0 0 0 0 rgba(216,180,94,0)}50%{box-shadow:0 14px 30px -14px rgba(150,110,25,.7),0 0 0 8px rgba(216,180,94,.18)}}
+@media (prefers-reduced-motion:reduce){
+.split .w>span{transform:none;transition:none}.split .glint{display:none}
+.js mark.hl{background-size:100% 100%;transition:none}
+.rib-track{animation:none}.rib-row+.rib-row{display:none}.rib-row{flex-wrap:wrap;justify-content:center;width:100vw}
+.kinetic p{transform:none!important}
+.glow,.orns{display:none}
+.hero .btn-gold,.final .btn-gold{animation:none}
+}
+html.a-still .split .w>span{transform:none!important}
+html.a-still mark.hl{background-size:100% 100%!important}
+html.a-still .rib-track{animation:none}
+html.a-still .kinetic p{transform:none!important}
+html.a-still .tilt{transform:none!important}
+html.a-still .glow,html.a-still .orns{display:none}
+
 /* reveal: soft focus pull */
 .js [data-r]{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
 .js [data-r].in{opacity:1;transform:none;filter:none}
@@ -543,6 +612,8 @@ footer .wrap{grid-template-columns:1fr}
   </div>
 </section>
 
+<div class="ribbon" aria-hidden="true"><div class="rib-track"><div class="rib-row"><span>דפי נחיתה חדשים מאפס</span><i>✦</i><span>שדרוג דפים קיימים</span><i>✦</i><span>עבודה ישירה מולי</span><i>✦</i><span>רק דפי נחיתה</span><i>✦</i><span>עיצוב שמרגיש כמו העסק שלכם</span><i>✦</i><span>דף שמזמין לפנות</span><i>✦</i></div><div class="rib-row"><span>דפי נחיתה חדשים מאפס</span><i>✦</i><span>שדרוג דפים קיימים</span><i>✦</i><span>עבודה ישירה מולי</span><i>✦</i><span>רק דפי נחיתה</span><i>✦</i><span>עיצוב שמרגיש כמו העסק שלכם</span><i>✦</i><span>דף שמזמין לפנות</span><i>✦</i></div></div></div>
+
 <section class="band cream" id="about" aria-labelledby="about-t">
   <div class="wrap who">
     <div class="arch" data-r>
@@ -610,7 +681,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="story-t" data-r>סיפור שהרבה בעלי עסקים מכירים</h2>
-      <p class="sub" data-r style="--d:.1s">אם תזהו בו את עצמכם, דעו שאתם לא לבד. ויש לזה פתרון.</p>
+      <p class="sub" data-r style="--d:.1s">אם תזהו בו את עצמכם, דעו שאתם לא לבד. <mark class="hl">ויש לזה פתרון</mark>.</p>
     </div>
     <div class="beats" data-r>
       <div class="beat"><small>זה מתחיל ככה</small><h3>יש לכם עסק טוב</h3><p>אתם טובים במה שאתם עושים, והלקוחות שלכם יודעים את זה. עכשיו אתם רוצים שעוד אנשים יגלו אתכם.</p></div>
@@ -626,7 +697,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="cost-t" data-r>כמה עולה לכם לחכות עוד קצת?</h2>
-      <p class="sub" data-r style="--d:.08s">דף שלא עובד לא נראה כמו בעיה. הוא פשוט מאבד לכם לקוחות בשקט, כל יום מחדש.</p>
+      <p class="sub" data-r style="--d:.08s">דף שלא עובד לא נראה כמו בעיה. הוא פשוט <mark class="hl">מאבד לכם לקוחות בשקט</mark>, כל יום מחדש.</p>
     </div>
     <ul class="losses">
       <li data-r><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><b>כסף</b><h3>שהולך על פרסום, ולא חוזר</h3><p>כל קליק עולה לכם. גולש שנכנס ויוצא בלי לפנות הוא כסף ששילמתם, ושום דבר לא חזר ממנו.</p></li>
@@ -640,12 +711,14 @@ footer .wrap{grid-template-columns:1fr}
   </div>
 </section>
 
+<div class="kinetic" aria-hidden="true"><p class="k1"><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span><i>✦</i><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span><i>✦</i><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span></p><p class="k2"><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span><i>✦</i><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span><i>✦</i><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span></p></div>
+
 <section class="band cream" id="services" aria-labelledby="paths-t">
   <div class="wrap">
     <div class="head center">
       <h2 class="h2" id="paths-t" data-r>שני שירותים. מטרה אחת.</h2>
       <svg class="flourish" data-r viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9c18-10 30 10 48 0s30-10 48 0c8 4 14 4 20 0"/></svg>
-      <p class="sub" data-r style="--d:.08s">אני כאן כדי לעזור לעסק שלכם להיראות מקצועי יותר ולהציג את עצמו בצורה הטובה ביותר. לפעמים זה דף חדש, ולפעמים שדרוג של מה שכבר יש. קודם נבין מה נכון לכם.</p>
+      <p class="sub" data-r style="--d:.08s">אני כאן כדי לעזור לעסק שלכם להיראות מקצועי יותר ולהציג את עצמו בצורה הטובה ביותר. לפעמים זה דף חדש, ולפעמים שדרוג של מה שכבר יש. <mark class="hl">קודם נבין מה נכון לכם</mark>.</p>
     </div>
     <div class="manifesto" data-r>
       <div class="mrow"><small>אם דף חדש הוא הפתרון הנכון</small><strong>נבנה אותו.</strong></div>
@@ -675,7 +748,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="check-t" data-r>לא בטוחים שאתם צריכים דף חדש? בואו נבדוק קודם.</h2>
-      <p class="sub" data-r style="--d:.08s">שלחו לי את הקישור. אעבור על הדף, אבין מה עובד ומה מפריע, ואחזור אליכם עם מה שראיתי. אין סיבה להשקיע בדף חדש אם לא צריך.</p>
+      <p class="sub" data-r style="--d:.08s">שלחו לי את הקישור. אעבור על הדף, אבין מה עובד ומה מפריע, ואחזור אליכם עם מה שראיתי. <mark class="hl">אין סיבה להשקיע בדף חדש אם לא צריך</mark>.</p>
     </div>
     <div class="check">
       <div class="audit" data-r>
@@ -710,7 +783,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <div class="head">
       <h2 class="h2" id="proc-t" data-r>מה מצפה לכם בתהליך</h2>
-      <p class="sub" data-r style="--d:.08s">בכל שלב תדעו איפה אנחנו עומדים. שום דבר לא עולה לאוויר בלי האישור שלכם.</p>
+      <p class="sub" data-r style="--d:.08s">בכל שלב תדעו איפה אנחנו עומדים. <mark class="hl">שום דבר לא עולה לאוויר בלי האישור שלכם</mark>.</p>
     </div>
     <ol class="steps" data-r>
       <li class="step"><b aria-hidden="true">1</b><h3>שיחה או בדיקה</h3><p>מדברים על העסק, או שאני עובר על הדף הקיים, ומבינים יחד מה נכון. <strong>לפעמים התשובה היא שלא צריך דף חדש.</strong></p></li>
@@ -744,7 +817,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <div class="final-copy">
       <h2 id="final-t" data-r>בואו ניקח את העסק שלכם לשלב הבא.</h2>
-      <p data-r style="--d:.08s">כל יום שעובר, מישהו שחיפש בדיוק אתכם ממשיך הלאה. בין אם אתם צריכים דף נחיתה חדש מאפס ובין אם דף קיים שצריך שדרוג, בואו נדאג שבפעם הבאה הוא יישאר אצלכם.</p>
+      <p data-r style="--d:.08s">כל יום שעובר, מישהו שחיפש בדיוק אתכם ממשיך הלאה. בין אם אתם צריכים דף נחיתה חדש מאפס ובין אם דף קיים שצריך שדרוג, בואו נדאג ש<mark class="hl">בפעם הבאה הוא יישאר אצלכם</mark>.</p>
       <div class="final-card" data-r style="--d:.16s">
         <div class="whoc"><img src="itay.jpg" alt="" width="800" height="800" loading="lazy"><div><b>מעדיפים לדבר ישירות?</b><span>איתי עונה לכם בעצמו</span></div></div>
         <a class="soc wa" href="https://wa.me/972522010678"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</span><span class="num" dir="ltr">052-201-0678</span></a>
@@ -841,6 +914,7 @@ footer .wrap{grid-template-columns:1fr}
 </div>
 <script src="main.js"></script>
 <script src="lux.js"></script>
+<script src="motion.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
