@@ -355,6 +355,44 @@ footer .flinks a:hover,footer .flinks .linkbtn:hover{color:var(--ink)}
 .js .fab{visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility 0s .3s}
 .js.show-fab .fab{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
 
+
+/* ===== opening scene ===== */
+html.intro body::after{content:"";position:fixed;inset:0;z-index:300;background:#fffcf5;animation:opFail 0s 3.6s forwards}
+@keyframes opFail{to{visibility:hidden}}
+.op-run .hero h1 span{animation-play-state:paused}
+.opening{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:auto}
+.op-door{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(120% 90% at 100% 50%,#fffaf0,#f6ecd4 80%);transition:transform 1.05s cubic-bezier(.77,0,.18,1)}
+.op-door.r{right:0;background:radial-gradient(120% 90% at 0% 50%,#fffaf0,#f6ecd4 80%)}
+.op-door.l{left:0}
+.op-door::after{content:"";position:absolute;top:0;bottom:0;width:1.5px;background:linear-gradient(transparent,#c9a24a 30%,#e6cd8a 50%,#c9a24a 70%,transparent);opacity:0;transition:opacity .4s}
+.op-door.l::after{right:0}.op-door.r::after{left:0}
+.opening.line .op-door::after{opacity:1}
+.opening.open .op-door.l{transform:translateX(-101%)}
+.opening.open .op-door.r{transform:translateX(101%)}
+.op-c{position:relative;z-index:2;display:grid;justify-items:center;gap:18px;transition:opacity .45s,transform 1s cubic-bezier(.77,0,.18,1)}
+.opening.open .op-c{opacity:0;transform:scale(1.12)}
+.op-c svg{width:128px;height:128px;overflow:visible}
+.op-ring{fill:none;stroke:url(#opg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352;transform:rotate(-90deg);transform-origin:64px 64px;animation:opDraw 1s cubic-bezier(.6,0,.2,1) .1s forwards}
+.op-ring2{fill:none;stroke:#c9a24a;stroke-width:.8;opacity:0;animation:opFade .8s ease .7s forwards}
+.op-mono{font:900 64px 'Frank Ruhl Libre',Georgia,serif;fill:url(#opg2);opacity:0;animation:opPop .7s cubic-bezier(.2,.7,.2,1) .55s forwards;transform-origin:64px 64px}
+.op-name{font:900 clamp(30px,4vw,40px)/1 'Frank Ruhl Libre',Georgia,serif;color:#2b2416;margin:0;display:flex;gap:.25em}
+.op-name span{display:inline-block;opacity:0;transform:translateY(18px);animation:opUp .7s cubic-bezier(.2,.7,.2,1) forwards}
+.op-name span:nth-child(1){animation-delay:.85s}.op-name span:nth-child(2){animation-delay:.97s}
+.op-rule{display:flex;align-items:center;gap:12px;color:#8a6a22;font:500 15px Heebo,Arial,sans-serif;letter-spacing:.02em;opacity:0;animation:opFade .6s ease 1.15s forwards}
+.op-rule i{display:block;height:1.5px;width:0;background:linear-gradient(90deg,transparent,#c9a24a);animation:opLine .8s cubic-bezier(.6,0,.2,1) 1.15s forwards}
+.op-rule i:last-child{background:linear-gradient(-90deg,transparent,#c9a24a)}
+.op-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#d8b45e;box-shadow:0 0 10px 2px rgba(216,180,94,.7);opacity:0;z-index:3;pointer-events:none}
+.opening.open .op-spark{animation:opSpark .9s cubic-bezier(.2,.7,.2,1) forwards}
+.op-skip{position:absolute;z-index:4;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);border:1px solid #ebdfc4;background:rgba(255,252,245,.8);color:#6b5d43;font:500 14px Heebo,Arial,sans-serif;padding:8px 18px;border-radius:999px;cursor:pointer;transition:opacity .3s}
+.opening.open .op-skip{opacity:0;pointer-events:none}
+@keyframes opDraw{to{stroke-dashoffset:0}}
+@keyframes opFade{to{opacity:1}}
+@keyframes opPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes opUp{to{opacity:1;transform:none}}
+@keyframes opLine{to{width:min(90px,14vw)}}
+@keyframes opSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.opening{display:none}}
+
 /* reveal: soft focus pull */
 .js [data-r]{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
 .js [data-r].in{opacity:1;transform:none;filter:none}
