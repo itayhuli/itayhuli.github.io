@@ -54,7 +54,7 @@ if (cv && !reduce) {
     W = hero.clientWidth; H = hero.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(90, W * H / 14000));
+    const n = Math.round(Math.min(W < 700 ? 40 : 90, W * H / 14000));
     specks = Array.from({ length: n }, () => ({
       x: rnd() * W, y: rnd() * H,
       r: 0.6 + rnd() * 2.2,
@@ -69,7 +69,16 @@ if (cv && !reduce) {
   dustRO.observe(hero);
   const dustObs = new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }));
   dustObs.observe(hero);
-  let last = performance.now();
+  /* one pre-drawn glowing speck, stamped with drawImage: far cheaper than a new gradient per speck per frame */
+  const spr = document.createElement('canvas');
+  spr.width = spr.height = 64;
+  const sc = spr.getContext('2d');
+  const sg = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  sg.addColorStop(0, 'rgba(214,176,86,1)');
+  sg.addColorStop(1, 'rgba(214,176,86,0)');
+  sc.fillStyle = sg;
+  sc.fillRect(0, 0, 64, 64);
+  let last = performance.now(), started = false;
   const frame = now => {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -81,17 +90,15 @@ if (cv && !reduce) {
       p.x += p.vx * dt;
       p.tw += p.sp * dt;
       if (p.y < -10) { p.y = H + 10; p.x = rnd() * W; }
-      const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.tw));
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-      g.addColorStop(0, 'rgba(214,176,86,' + a + ')');
-      g.addColorStop(1, 'rgba(214,176,86,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 3, 0, 6.283);
-      ctx.fill();
+      ctx.globalAlpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.tw));
+      const s = p.r * 6;
+      ctx.drawImage(spr, p.x - s / 2, p.y - s / 2, s, s);
     }
+    ctx.globalAlpha = 1;
   };
-  requestAnimationFrame(frame);
+  /* start after the page has loaded and settled, so it never competes with the first paint */
+  const go = () => { if (!started) { started = true; requestAnimationFrame(frame); } };
+  if (document.readyState === 'complete') setTimeout(go, 600); else addEventListener('load', () => setTimeout(go, 600), { once: true });
 }
 
 /* ---------- reels: tap to play with sound, one at a time ---------- */
