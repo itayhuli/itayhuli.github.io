@@ -122,6 +122,8 @@ const validate = () => {
   if (picked && picked.dataset.track === 'improve') checks.push(['f-url', /^\S+\.\S{2,}$/.test(v('f-url')) ? '' : 'הדביקו את הקישור לדף, למשל mysite.co.il']);
   let first = null;
   checks.forEach(([id, msg]) => { if (!setErr(id, msg) && !first) first = $(id); });
+  /* consent box: required, never ticked in advance */
+  if (!setErr('f-consent', $('f-consent').checked ? '' : 'כדי לשלוח, סמנו שקראתם את מדיניות הפרטיות ותנאי השימוש ושאתם מסכימים שאחזור אליכם') && !first) first = $('f-consent');
   const sErr = $('f-service-err');
   sErr.hidden = !!picked;
   sErr.textContent = picked ? '' : 'בחרו את השירות שמעניין אתכם';
@@ -143,13 +145,14 @@ const summary = () => {
     if (v('f-fix')) lines.push('מה דורש שיפור: ' + v('f-fix'));
     if (v('f-goal')) lines.push('מה רוצים להשיג: ' + v('f-goal'));
   }
+  lines.push('אישור: קראתי את מדיניות הפרטיות ותנאי השימוש ואני מסכים/ה שתחזור אליי בנוגע לפנייה.');
   return lines.join('\n');
 };
 
 /* an error disappears as soon as the visitor fixes that field */
 form.addEventListener('input', e => {
   const t = e.target;
-  if (t.getAttribute('aria-invalid') === 'true' && $(t.id + '-err')) setErr(t.id, '');
+  if (t.getAttribute('aria-invalid') === 'true' && $(t.id + '-err') && (t.type !== 'checkbox' || t.checked)) setErr(t.id, '');
 });
 
 const show = el => { [body, sent, fail].forEach(x => { x.hidden = x !== el; }); };
