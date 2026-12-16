@@ -150,9 +150,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 .leadbar{background:#fff;border:1px solid #efe3b8;border-radius:22px;padding:22px 20px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);outline:6px solid rgba(255,204,0,.18)}
 .leadbar .lt{font:800 22px/1.2 Rubik;text-align:center}
 .fields{display:grid;gap:10px;margin-top:16px}
-.fields label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.fields input{width:100%;height:54px;border:1px solid #dcdcd6;border-radius:12px;padding:0 14px;font:16px Rubik;background:#fbfbf9;text-align:right}
-.fields input:focus{outline:3px solid rgba(255,204,0,.6);border-color:#e0b400}
+.fields label:not(.cbox) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fields input:not([type=checkbox]){width:100%;height:54px;border:1px solid #dcdcd6;border-radius:12px;padding:0 14px;font:16px Rubik;background:#fbfbf9;text-align:right}
+.fields input:not([type=checkbox]):focus{outline:3px solid rgba(255,204,0,.6);border-color:#e0b400}
 .fields .btn{width:100%}
 .leadbar .fine{text-align:center;margin-top:10px}
 .sec h2,.sec>.in>.lead{text-align:center;margin-inline:auto}
@@ -222,12 +222,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
   </div>
 </section></div>
 
-<section class="in leadwrap"><form class="leadbar" id="lead">
+<section class="in leadwrap"><form class="leadbar" id="lead" novalidate>
   <h2 class="lt">לבדיקה חינם של הדף שלכם</h2>
   <div class="fields">
     <label><span>שם מלא</span><input id="f-name" name="name" autocomplete="name" required placeholder="שם מלא"></label>
     <label><span>טלפון</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="טלפון"></label>
     <label><span>קישור לדף (לא חובה)</span><input id="f-url" name="url" inputmode="url" dir="ltr" placeholder="קישור לדף (לא חובה)"></label>
+    <div class="lcons"><label class="cbox"><input type="checkbox" name="consent" id="f-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label></div>
     <button class="btn gold" type="submit">שליחה בוואטסאפ</button>
   </div>
   <p class="fine" id="lead-msg">הלחיצה פותחת וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p>
@@ -256,8 +257,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
   <h2>שני שירותים. מטרה אחת.</h2>
   <p class="lead">לפעמים צריך דף חדש, ולפעמים מספיק לשפר את מה שכבר יש. קודם נבין מה נכון לכם.</p>
   <div class="pair">
-    <div class="svc"><small>עדיין אין לכם דף נחיתה?</small><h3>דף נחיתה חדש, מאפס</h3><p>דף שמציג את העסק בצורה ברורה, מעביר את הערך שלכם ומקל על לקוחות לפנות.</p><ul><li>הצגה מסודרת של העסק</li><li>הסבר ברור של מה שאתם מציעים</li><li>דרך פשוטה ליצור קשר</li></ul><a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%97%D7%93%D7%A9%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener">אני רוצה דף נחיתה חדש</a></div>
-    <div class="svc"><small>כבר יש לכם דף נחיתה?</small><h3>שדרוג הדף הקיים</h3><p>הדף קיים אבל לא מביא מספיק פניות? מזהים מה מפריע, ומשפרים רק את מה שצריך.</p><ul><li>מבט מבחוץ על הדף</li><li>מה עובד ומה מפריע לגולשים</li><li>שיפור ממוקד, בלי לבנות הכול מחדש</li></ul><a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%95%D7%AA%D7%95" target="_blank" rel="noopener">אני רוצה לשדרג את הדף</a></div>
+    <div class="svc"><small>עדיין אין לכם דף נחיתה?</small><h3>דף נחיתה חדש, מאפס</h3><p>דף שמציג את העסק בצורה ברורה, מעביר את הערך שלכם ומקל על לקוחות לפנות.</p><ul><li>הצגה מסודרת של העסק</li><li>הסבר ברור של מה שאתם מציעים</li><li>דרך פשוטה ליצור קשר</li></ul><form class="wform" data-intro="היי איתי, אני רוצה דף נחיתה חדש." novalidate><label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label><label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" required placeholder="לדוגמה: קוסמטיקאית בחיפה"></label><label class="fl"><span>קישור לאתר או לאינסטגרם של העסק <em>(לא חובה)</em></span><input name="url" inputmode="url" dir="ltr" placeholder="https://"></label><label class="cbox"><input type="checkbox" name="consent" id="fn-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label><p class="ferr" role="alert"></p><button class="btn dark" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>אני רוצה דף נחיתה חדש</button><p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p></form></div>
+    <div class="svc"><small>כבר יש לכם דף נחיתה?</small><h3>שדרוג הדף הקיים</h3><p>הדף קיים אבל לא מביא מספיק פניות? מזהים מה מפריע, ומשפרים רק את מה שצריך.</p><ul><li>מבט מבחוץ על הדף</li><li>מה עובד ומה מפריע לגולשים</li><li>שיפור ממוקד, בלי לבנות הכול מחדש</li></ul><form class="wform" data-intro="היי איתי, יש לי דף נחיתה ואני רוצה לשדרג אותו." novalidate><label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label><label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" required placeholder="לדוגמה: קוסמטיקאית בחיפה"></label><label class="fl"><span>קישור לדף הנחיתה שלכם <em>(לא חובה)</em></span><input name="url" inputmode="url" dir="ltr" placeholder="https://"></label><label class="cbox"><input type="checkbox" name="consent" id="fu-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label><p class="ferr" role="alert"></p><button class="btn dark" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>אני רוצה לשדרג את הדף</button><p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p></form></div>
   </div>
 </div></section>
 

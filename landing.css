@@ -30,3 +30,27 @@
 /* shared menus keep their own colours */
 .a11y-panel,.cookie,.cdlg,.flinks{--soft:#55585f;--line:#e6e4dd}
 .fabs{bottom:calc(16px + var(--cbh,0px) + env(safe-area-inset-bottom,0px))}
+
+/* service forms and privacy consent */
+.wform{display:grid;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid #eee}
+.fl{display:grid;gap:6px;font:500 15px Rubik,sans-serif}
+.fl em{font-style:normal;font-weight:400;color:#777}
+.fl input{width:100%;height:50px;border:1px solid #dcdcd6;border-radius:12px;padding:0 14px;font:16px Rubik,sans-serif;background:#fbfbf9;text-align:right;color:#151515}
+.fl input::placeholder{color:#999}
+.fl input:focus{outline:3px solid rgba(255,204,0,.6);border-color:#e0b400}
+.fl input[aria-invalid=true]{border-color:#b3261e}
+.cbox{position:relative;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.55;color:#333;text-align:right}
+.cbox input{position:absolute;opacity:0;width:22px;height:22px;margin:0}
+.cb-mark{flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;border:1.8px solid #b9b9b2;background:#fff;display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s}
+.cb-mark svg{width:15px;height:15px}
+.cbox input:checked+.cb-mark{background:#ffcc00;border-color:#151515;color:#151515}
+.cbox input:focus-visible+.cb-mark{outline:3px solid #1a56db;outline-offset:3px}
+.cbox input[aria-invalid=true]+.cb-mark{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.cbox a{color:#151515;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ferr{color:#b3261e;font-size:14.5px;font-weight:500}
+.ferr:empty{display:none}
+.wform .btn{width:100%;margin-top:4px}
+.wform .fine{text-align:center;margin:0}
+.lcons{margin:2px 0}
+@media(min-width:900px){.fields .lcons{grid-column:1/-1;order:5}}
+.ferr.ok{color:#333;font-weight:400}
