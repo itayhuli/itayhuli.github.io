@@ -554,6 +554,19 @@ body{font-size:16px}
 .cform{padding:22px 18px;border-radius:26px}
 footer .wrap{grid-template-columns:1fr}
 }
+.quick{margin-top:22px;padding:18px 20px;border:1.5px dashed var(--gold);border-radius:20px;background:rgba(255,255,255,.6)}
+.gift{margin:0 0 14px;font-size:16px;line-height:1.6}
+.gift b{color:#8a6a22}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 14px 30px -14px rgba(18,140,60,.7)}
+.btn-wa:hover{background:#1ebe5b}
+.btn-wa svg{width:24px;height:24px;flex:none}
+.cf-quick{margin:-6px 0 18px;padding:12px 16px;border-radius:14px;background:rgba(37,211,102,.12);font-size:16px}
+.cf-quick a{color:#0b7a3a;font-weight:700}
+.fab{width:auto;padding:0 20px 0 16px;border-radius:999px;gap:10px;display:flex;align-items:center;font:700 16px/1 var(--sans);text-decoration:none}
+.fab span{white-space:nowrap}
+.fab svg{width:28px;height:28px}
+.js .fab{visibility:visible;opacity:1;transform:none}
+@media (max-width:640px){.quick{order:6;margin-top:0}.quick .btn{width:100%}.assure{order:7}}
 </style>
 <link rel="canonical" href="https://itayhuli.github.io/">
 <meta name="robots" content="index,follow">
@@ -602,6 +615,7 @@ footer .wrap{grid-template-columns:1fr}
       <h1 id="hero-title"><span>נכנסים,</span><span>מסתכלים,</span><span class="gold-text">ויוצאים בלי לפנות?</span></h1>
       <p class="lead">כל יום שהדף לא ברור, אנשים שכבר התעניינו בכם הולכים למישהו אחר. אני <strong>איתי חולי</strong>, ואני <strong>בונה דפי נחיתה חדשים מאפס</strong> ו<strong>משדרג דפים קיימים</strong>, כדי שהם יישארו אצלכם.</p>
       <div class="ctas"><a class="btn btn-gold" href="#contact" data-pick="new">אני רוצה דף נחיתה חדש <span class="arr" aria-hidden="true">←</span></a><a class="btn btn-line" href="#contact" data-pick="improve">אני רוצה לשדרג את דף הנחיתה שלי</a></div>
+      <div class="quick"><p class="gift"><b>🎁 בדיקה חינם:</b> שלחו לי בוואטסאפ קישור לדף שלכם, ואחזור אליכם עם 3 דברים שכדאי לשפר בו. בלי התחייבות.</p><a class="btn btn-wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%D7%99.%20%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%9C%D7%93%D7%A3%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>אני רוצה בדיקה חינם בוואטסאפ</a></div>
       <ul class="assure"><li>טופס קצר, ואני חוזר אליכם בעצמי</li><li>בנוי קודם לטלפון</li><li>אם הדף שלכם טוב, אגיד לכם</li></ul>
     </div>
     <div class="vid">
@@ -812,7 +826,7 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap faqw">
     <div class="head-s">
       <h2 class="h2" id="faq-t" data-r>שאלות שעולות לפני שמתחילים</h2>
-      <p class="sub" data-r style="--d:.08s">לא מצאתם תשובה? <a href="https://wa.me/972522010678">שאלו אותי בוואטסאפ</a>.</p>
+      <p class="sub" data-r style="--d:.08s">לא מצאתם תשובה? <a href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D">שאלו אותי בוואטסאפ</a>.</p>
     </div>
     <div class="faq">
       <details open><summary>כבר יש לי אתר. אני צריך גם דף נחיתה?</summary><p>לא בהכרח. אם אתם מפרסמים שירות מסוים ושולחים אנשים לאתר הכללי, דף ייעודי ייתן להם דרך קצרה וברורה יותר. נבדוק את זה יחד.</p></details>
@@ -834,7 +848,7 @@ footer .wrap{grid-template-columns:1fr}
       <p data-r style="--d:.08s">כל יום שעובר, מישהו שחיפש בדיוק אתכם ממשיך הלאה. בין אם אתם צריכים דף נחיתה חדש מאפס ובין אם דף קיים שצריך שדרוג, בואו נדאג ש<mark class="hl">בפעם הבאה הוא יישאר אצלכם</mark>.</p>
       <div class="final-card" data-r style="--d:.16s">
         <div class="whoc"><img src="itay.jpg" alt="" width="800" height="800" loading="lazy"><div><b>מעדיפים לדבר ישירות?</b><span>איתי עונה לכם בעצמו</span></div></div>
-        <a class="soc wa" href="https://wa.me/972522010678"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</span><span class="num" dir="ltr">052-201-0678</span></a>
+        <a class="soc wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</span><span class="num" dir="ltr">052-201-0678</span></a>
         <a class="soc ig" href="https://www.instagram.com/itayhuli.official/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>אינסטגרם</span><span class="num" dir="ltr">@itayhuli.official</span></a>
       </div>
     </div>
@@ -844,6 +858,7 @@ footer .wrap{grid-template-columns:1fr}
         <p class="hp" aria-hidden="true"><label>לא למילוי <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="cf-body">
           <h3 id="cf-title">ספרו לי איפה אתם עומדים</h3>
+          <p class="cf-quick">אין זמן לטופס? <a href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D">שלחו לי הודעה קצרה בוואטסאפ</a> ואני חוזר אליכם.</p>
 
           <fieldset class="fs">
             <legend><span class="n" aria-hidden="true">1</span>הפרטים שלכם</legend>
@@ -920,11 +935,11 @@ footer .wrap{grid-template-columns:1fr}
   <div class="wrap">
     <a class="brand" href="#main" aria-label="איתי חולי, לראש הדף"><span class="mono" aria-hidden="true">א</span><b>איתי חולי</b><small>דפי נחיתה</small></a>
     <nav class="flinks" aria-label="מסמכים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav>
-    <span class="ficons"><a class="wa" href="https://wa.me/972522010678" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="ig" href="https://www.instagram.com/itayhuli.official/" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a></span>
+    <span class="ficons"><a class="wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="ig" href="https://www.instagram.com/itayhuli.official/" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a></span>
     <p class="copy">© 2026 איתי חולי · דפי נחיתה לעסקים · <span dir="ltr">052-201-0678</span></p>
   </div>
 </footer>
-<aside aria-label="יצירת קשר מהיר"><a class="fab" href="https://wa.me/972522010678" aria-label="שלחו הודעה בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a></aside>
+<aside aria-label="יצירת קשר מהיר"><a class="fab" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>כתבו לי בוואטסאפ</span></a></aside>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
