@@ -1,4 +1,4 @@
-/* Shared on every page: accessibility menu */
+/* Shared on every page: accessibility menu and cookie / consent management */
 {
 const d = document.documentElement;
 d.lang = 'he';
@@ -68,6 +68,92 @@ document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e
 document.body.append(btn, panel);
 apply();
 
-/* The site uses no cookies and no tracking tools, so it shows no cookie notice.
-   Before adding any analytics or ad tool, ask for consent first and update privacy.html. */
+/* ================= cookies and consent =================
+   TODAY THE SITE USES NO COOKIES AND NO TRACKING TOOLS, so the notice is
+   informational only and nothing needs consent.
+   Before adding any non-essential tool (Google Analytics, Meta Pixel, Hotjar...),
+   register it here instead of pasting its code into the HTML. It will then:
+   - switch the notice to "accept / reject / settings" with equal buttons,
+   - stay OFF until the visitor turns its category on (nothing pre-ticked),
+   - be listed in the settings dialog, where consent can be withdrawn.
+   Also update privacy.html and cookies.html. Example:
+   { category: 'analytics', name: 'Google Analytics', load() { ...insert the script... } } */
+const TOOLS = [];
+const CATS = {
+  analytics: ['מדידה וסטטיסטיקה', 'עוזרות להבין כמה אנשים נכנסים לאתר, מאיפה הגיעו ובאילו חלקים השתמשו.'],
+  marketing: ['שיווק ופרסום', 'מאפשרות למדוד את הצלחת המודעות ולהציג פרסום מותאם ברשתות.']
+};
+const KEY = 'consent';
+const used = c => TOOLS.some(t => t.category === c);
+const needsConsent = TOOLS.length > 0;
+let consent = get(KEY);
+if (consent && consent.v !== 2) consent = null;
+
+const loaded = new Set();
+const runTools = () => {
+  if (!consent) return;
+  TOOLS.forEach(t => { if (consent[t.category] && !loaded.has(t)) { loaded.add(t); try { t.load(); } catch (e) {} } });
+};
+window.siteConsent = () => consent;
+
+const bar = document.createElement('div');
+bar.className = 'cookie';
+bar.setAttribute('role', 'region');
+bar.setAttribute('aria-label', 'הודעת עוגיות');
+bar.innerHTML = needsConsent
+  ? '<p><strong>עוגיות.</strong> אנחנו משתמשים בעוגיות חיוניות כדי שהאתר יעבוד. בעוגיות נוספות, למדידה או לפרסום, נשתמש רק אם תאשרו. אפשר לשנות את הבחירה בכל עת. <a href="cookies.html">מדיניות העוגיות</a></p>' +
+    '<div class="cbtns"><button type="button" data-c="all">אישור הכול</button><button type="button" data-c="none">דחייה</button><button type="button" data-c="prefs">הגדרות</button></div>'
+  : '<p><strong>עוגיות ופרטיות.</strong> האתר לא משתמש בעוגיות ולא בכלי מעקב, מדידה או פרסום. נשמרות במכשיר שלכם רק הגדרות הנגישות שבחרתם וסגירת ההודעה הזו. <a href="cookies.html">מדיניות העוגיות</a></p>' +
+    '<div class="cbtns"><button type="button" data-c="ok">הבנתי</button></div>';
+bar.hidden = !!consent;
+
+const dlg = document.createElement('dialog');
+dlg.className = 'cdlg';
+dlg.setAttribute('aria-labelledby', 'cdlg-t');
+const catRow = c => used(c)
+  ? '<label class="crow"><input type="checkbox" data-cat="' + c + '"><span><strong>' + CATS[c][0] + '</strong>' + CATS[c][1] + '<small>' + TOOLS.filter(t => t.category === c).map(t => t.name).join(', ') + '</small></span></label>'
+  : '<div class="crow off"><span><strong>' + CATS[c][0] + '</strong>לא בשימוש באתר כרגע.</span></div>';
+dlg.innerHTML =
+  '<h2 id="cdlg-t">הגדרות עוגיות</h2>' +
+  '<div class="crow on"><span><strong>חיוניות</strong>שמירת הגדרות הנגישות והבחירה שלכם בהודעה הזו. נשמרות רק במכשיר שלכם ותמיד פעילות.</span></div>' +
+  Object.keys(CATS).map(catRow).join('') +
+  '<div class="cbtns">' + (needsConsent ? '<button type="button" data-c="save">שמירת הבחירה</button>' : '') +
+  '<button type="button" data-c="close">' + (needsConsent ? 'ביטול' : 'סגירה') + '</button></div>' +
+  '<p class="cmore"><a href="cookies.html">מדיניות העוגיות המלאה</a></p>';
+
+const save = obj => {
+  const changedOff = consent && Object.keys(CATS).some(c => consent[c] && !obj[c]);
+  consent = Object.assign({ v: 2, date: new Date().toISOString() }, obj);
+  put(KEY, consent);
+  bar.hidden = true;
+  lift();
+  if (changedOff) location.reload(); else runTools();
+};
+const openPrefs = () => {
+  dlg.querySelectorAll('[data-cat]').forEach(i => { i.checked = !!(consent && consent[i.dataset.cat]); });
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+};
+const onClick = e => {
+  const t = e.target.closest('[data-c]');
+  if (!t) return;
+  const c = t.dataset.c;
+  if (c === 'ok') save({});
+  else if (c === 'all') save({ analytics: used('analytics'), marketing: used('marketing') });
+  else if (c === 'none') save({ analytics: false, marketing: false });
+  else if (c === 'prefs') openPrefs();
+  else if (c === 'save') { const o = {}; dlg.querySelectorAll('[data-cat]').forEach(i => { o[i.dataset.cat] = i.checked; }); save(o); dlg.close(); }
+  else if (c === 'close') dlg.close();
+};
+bar.addEventListener('click', onClick);
+dlg.addEventListener('click', onClick);
+const skipLink = document.querySelector('.skip');
+if (skipLink) skipLink.after(bar); else document.body.prepend(bar);
+document.body.append(dlg);
+/* keep the floating accessibility and WhatsApp buttons above the notice */
+const lift = () => d.style.setProperty('--cbh', bar.offsetHeight + 'px');
+const liftObs = new ResizeObserver(lift);
+liftObs.observe(bar);
+lift();
+document.querySelectorAll('[data-cookies]').forEach(b => b.addEventListener('click', openPrefs));
+runTools();
 }
