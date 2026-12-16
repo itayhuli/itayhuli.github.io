@@ -32,7 +32,7 @@ h2{font:800 clamp(30px,6vw,44px)/1.12 Rubik;letter-spacing:-.015em}
 /* header */
 .top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
 .brand{font:800 20px Rubik}
-.brand span{display:block;font:400 13px Rubik;color:#777;margin-top:-2px}
+.brand span{display:block;font:400 13px Rubik;color:#6b6b6b;margin-top:-2px}
 .chip{display:flex;align-items:center;gap:8px;background:#f3f3f1;border-radius:999px;padding:9px 14px;font:500 15px Rubik}
 .chip svg{width:18px;height:18px;color:#1faa53}
 nav.links{display:none;gap:26px;font:500 15px Rubik;color:#444}
@@ -81,7 +81,7 @@ h1{font:900 clamp(38px,7vw,58px)/1.08 Rubik;letter-spacing:-.02em}
 .svcs .lead{color:#3b3200}
 .pair{display:grid;gap:14px;margin-top:30px}
 .svc{background:#fff;border-radius:24px;padding:26px 22px}
-.svc small{font:500 14px Rubik;color:#777}
+.svc small{font:500 14px Rubik;color:#6b6b6b}
 .svc h3{font:800 24px/1.2 Rubik;margin-top:4px}
 .svc p{color:var(--g);font-size:16px;margin-top:8px}
 .svc ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px;font-size:15.5px}
@@ -99,7 +99,7 @@ h1{font:900 clamp(38px,7vw,58px)/1.08 Rubik;letter-spacing:-.02em}
 .out{display:grid;gap:10px}
 .out div{background:var(--soft);border-radius:16px;padding:14px 16px;font-size:15.5px;color:#444}
 .out b{display:block;color:var(--k);font-size:16px}
-.fine{font-size:13.5px;color:#777}
+.fine{font-size:13.5px;color:#6b6b6b}
 
 /* process */
 .steps{display:grid;gap:0;margin-top:30px;counter-reset:s}
@@ -133,7 +133,7 @@ details p{padding:0 20px 20px;color:var(--g);font-size:16px}
 .final .btn{margin-top:28px;background:var(--y);color:var(--k)}
 .final .btn .wa{color:var(--k)}
 .final .ph{display:block;margin-top:16px;color:#bbb;font-size:15px}
-footer{padding-block:26px;font-size:14px;color:#777;border-top:1px solid var(--line)}
+footer{padding-block:26px;font-size:14px;color:#6b6b6b;border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 
@@ -231,7 +231,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
     <div class="lcons"><label class="cbox"><input type="checkbox" name="consent" id="f-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label></div>
     <button class="btn gold" type="submit">שליחה בוואטסאפ</button>
   </div>
-  <p class="fine" id="lead-msg">הלחיצה פותחת וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p>
+  <p class="fine" id="lead-msg" role="status">הלחיצה פותחת וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p>
 </form></section>
 
 <section class="sec about" id="about"><div class="in grid">
@@ -286,9 +286,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
   <h2>הסרטונים שלי</h2>
   <p class="lead">באינסטגרם אני משתף טיפים על דפי נחיתה ואת הדרך שלי.</p>
   <div class="reels">
-    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-1.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-2.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
-    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-3.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="סרטון 1 באינסטגרם (נפתח בחלון חדש)"><img src="media/reel-1.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="סרטון 2 באינסטגרם (נפתח בחלון חדש)"><img src="media/reel-2.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="סרטון 3 באינסטגרם (נפתח בחלון חדש)"><img src="media/reel-3.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
   </div>
   <a class="ig" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><svg class="ml"><use href="#iglogo"/></svg>לעוד סרטונים באינסטגרם @itayhuli.official ←</a>
 </div></section>
