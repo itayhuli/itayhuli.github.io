@@ -17,8 +17,8 @@ if (d.classList.contains('intro')) {
     sparks += '<i class="op-spark" style="--sx:' + Math.round(Math.cos(a) * r) + 'px;--sy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (i % 4) * 0.04 + 's"></i>';
   }
   op.innerHTML = '<div aria-hidden="true"><div class="op-door l"></div><div class="op-door r"></div>' + sparks + '</div>' +
-    '<div class="op-c" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a3"/><stop offset=".45" stop-color="#f0bd00"/><stop offset="1" stop-color="#ffe066"/></linearGradient>' +
-    '<linearGradient id="opg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6800"/><stop offset=".5" stop-color="#f2c200"/><stop offset="1" stop-color="#7a5e00"/></linearGradient></defs>' +
+    '<div class="op-c" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".45" stop-color="#ffcc00"/><stop offset="1" stop-color="#ffe066"/></linearGradient>' +
+    '<linearGradient id="opg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".5" stop-color="#ffcc00"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient></defs>' +
     '<circle class="op-ring2" cx="64" cy="64" r="63"/><circle class="op-ring" cx="64" cy="64" r="56"/><text class="op-mono" x="64" y="86" text-anchor="middle">א</text></svg>' +
     '<p class="op-name"><span>איתי</span><span>חולי</span></p><p class="op-rule"><i></i>דפי נחיתה<i></i></p></div>' +
     '<button type="button" class="op-skip" aria-label="דילוג על אנימציית הפתיחה">דילוג</button>';
