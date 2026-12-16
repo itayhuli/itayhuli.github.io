@@ -17,8 +17,8 @@ if (d.classList.contains('intro')) {
     sparks += '<i class="op-spark" style="--sx:' + Math.round(Math.cos(a) * r) + 'px;--sy:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (i % 4) * 0.04 + 's"></i>';
   }
   op.innerHTML = '<div aria-hidden="true"><div class="op-door l"></div><div class="op-door r"></div>' + sparks + '</div>' +
-    '<div class="op-c" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dca4"/><stop offset=".45" stop-color="#c29a42"/><stop offset="1" stop-color="#e6cd8a"/></linearGradient>' +
-    '<linearGradient id="opg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a22"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#7a5c18"/></linearGradient></defs>' +
+    '<div class="op-c" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".45" stop-color="#ffcc00"/><stop offset="1" stop-color="#ffe066"/></linearGradient>' +
+    '<linearGradient id="opg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".5" stop-color="#ffcc00"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient></defs>' +
     '<circle class="op-ring2" cx="64" cy="64" r="63"/><circle class="op-ring" cx="64" cy="64" r="56"/><text class="op-mono" x="64" y="86" text-anchor="middle">א</text></svg>' +
     '<p class="op-name"><span>איתי</span><span>חולי</span></p><p class="op-rule"><i></i>דפי נחיתה<i></i></p></div>' +
     '<button type="button" class="op-skip" aria-label="דילוג על אנימציית הפתיחה">דילוג</button>';
@@ -74,8 +74,8 @@ if (cv && !reduce) {
   spr.width = spr.height = 64;
   const sc = spr.getContext('2d');
   const sg = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
-  sg.addColorStop(0, 'rgba(214,176,86,1)');
-  sg.addColorStop(1, 'rgba(214,176,86,0)');
+  sg.addColorStop(0, 'rgba(255,210,40,1)');
+  sg.addColorStop(1, 'rgba(255,210,40,0)');
   sc.fillStyle = sg;
   sc.fillRect(0, 0, 64, 64);
   let last = performance.now(), started = false;

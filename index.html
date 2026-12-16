@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-s="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,566 +7,178 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>איתי חולי – בניית דפי נחיתה ושדרוג דפים קיימים</title>
 <meta name="description" content="איתי חולי בונה דפי נחיתה חדשים מאפס ומשדרג דפי נחיתה קיימים, כדי שהעסק שלכם ייראה מקצועי, יציג את עצמו במיטבו ויקבל יותר פניות.">
-<script src="boot.js?v=1796842252"></script>
-<link rel="preload" href="fonts/frank-ruhl-libre-hebrew-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=1796842252">
-<link rel="stylesheet" href="site.css?v=1796842252">
+<script src="boot.js?v=1797461000"></script>
+<link rel="preload" href="gf/Rubik-900-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=1797461000">
+<link rel="stylesheet" href="gf/fonts.css?v=1797461000">
+<link rel="stylesheet" href="landing.css?v=1797461000">
 <style>
-/* VOICE occasion: a personal, luxurious one-page site; warm, confident, never loud
-   IDEA a gilded invitation: ivory paper, champagne gold leaf, an arch-framed portrait, reels in gilt frames
-   PICTURE the promo video in a gold-leaf frame, then Itay himself in an arch, then his three best reels fanned like cards
-   COLOUR ivory #fffcf5, champagne #f6ecd4, gold leaf #c9a24a to #e9d29a, warm espresso ink #2b2416 (no black)
-   TYPE Frank Ruhl Libre 900 display + Heebo text
-   LAYOUT laptop: headline right, framed video left; phone: headline, video, text, buttons */
-:root{--paper:#fffcf5;--cream:#fbf4e3;--champ:#f3e6c4;--card:#fffefa;--ink:#2b2416;--soft:#6b5d43;--line:#ebdfc4;--gold:#c9a24a;--goldDeep:#8a6a22;--goldLight:#ecd79c;--leaf:linear-gradient(135deg,#f0dca4 0%,#d8b45e 38%,#c29a42 62%,#e6cd8a 100%);--leafDeep:linear-gradient(100deg,#7a5c18 15%,#b08a33 38%,#e2c780 50%,#b08a33 62%,#7a5c18 85%);--serif:'Frank Ruhl Libre',Georgia,serif;--sans:Heebo,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--shadow:0 30px 70px -40px rgba(92,66,14,.45)}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,footer,.top{position:relative;z-index:1}
-h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.06;letter-spacing:-.012em;margin:0;color:var(--ink)}
-p{margin:0}
-a{color:inherit}
-img{display:block}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.band{position:relative;padding-block:clamp(76px,9vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1220px;margin-inline:auto}
-.cream{background:var(--cream)}
-.h2{font-size:clamp(36px,4.6vw,62px)}
-.sub{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,68px)}
-.head.center{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px}
-.head.center .sub{margin-inline:auto}
-.flourish{display:block;width:120px;height:18px;margin-top:18px}
-.head.center .flourish{margin-inline:auto}
-.flourish path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:0}
-.js .flourish path{stroke-dashoffset:220;transition:stroke-dashoffset 1.6s var(--ease) .3s}
-.js .in .flourish path,.js .in.flourish path{stroke-dashoffset:0}
-.gold-text{background:var(--leafDeep);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:var(--goldDeep);-webkit-text-fill-color:transparent;animation:sheen 7s linear infinite}
-@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
-
-/* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;font:700 17px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s;text-align:center;isolation:isolate}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn-gold{background:var(--leaf);color:var(--ink);box-shadow:0 14px 30px -14px rgba(150,110,25,.7),inset 0 1px 0 rgba(255,255,255,.6)}
-.btn-gold::after{content:"";position:absolute;inset:-2px auto -2px -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);z-index:-1}
-.btn-gold:hover::after{left:120%}
-.btn-gold .arr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--goldLight);margin-inline-end:-14px;transition:transform .3s var(--ease)}
-.btn-gold:hover .arr{transform:translateX(-5px)}
-.btn-line{background:rgba(255,255,255,.55);color:var(--ink);border-color:var(--gold)}
-.btn-line:hover{background:var(--card);box-shadow:0 12px 26px -16px rgba(150,110,25,.6)}
-.btn-sm{min-height:44px;padding:0 20px;font-size:15px}
+*{box-sizing:border-box;margin:0;min-width:0}
+:root{color-scheme:light;--y:#ffcc00;--k:#151515;--g:#5c5c5c;--line:#e8e8e4;--soft:#f6f6f3}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--k);font:17px/1.6 Rubik,Heebo,sans-serif;direction:rtl;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.in{max-width:1120px;margin-inline:auto;padding-inline:max(20px,4vw)}
+h2{font:800 clamp(30px,6vw,44px)/1.12 Rubik;letter-spacing:-.015em}
+.lead{color:var(--g);font-size:17.5px;margin-top:12px;max-width:36em}
+.sec{padding-block:clamp(56px,9vw,100px)}
+.wa{width:22px;height:22px;flex:none}
+.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:16px;font:700 17.5px Rubik}
+.btn.dark{background:var(--k);color:#fff}
+.btn.dark .wa{color:#25d366}
+.btn.line{border:1.5px solid var(--k)}
 
 /* header */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.scrolled{border-bottom-color:var(--line)}
-.top-in{max-width:1220px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
-.mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 19px/1 var(--serif);padding-top:2px;background:var(--leaf);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
-.brand b{font:900 21px/1 var(--serif)}
-.brand small{font-size:14px;color:var(--soft);font-weight:500;margin-inline-start:2px}
-.links{display:flex;gap:26px}
-.links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);position:relative;padding-block:6px}
-.links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
-.links a:hover{color:var(--ink)}
-.links a:hover::after{transform:scaleX(1)}
-.top-end{display:flex;align-items:center;gap:10px}
-.ig-mini{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:1.5px solid var(--line);transition:border-color .3s,transform .3s}
-.ig-mini:hover{border-color:var(--gold);transform:translateY(-2px)}
-.ig-mini svg{width:20px;height:20px}
-.progress{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--leaf);transform-origin:right;transform:scaleX(0)}
-@supports (animation-timeline:scroll()){.progress{animation:prog linear both;animation-timeline:scroll(root)}}
-@keyframes prog{to{transform:scaleX(1)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.brand{font:800 20px Rubik}
+.brand span{display:block;font:400 13px Rubik;color:#777;margin-top:-2px}
+.chip{display:flex;align-items:center;gap:8px;background:#f3f3f1;border-radius:999px;padding:9px 14px;font:500 15px Rubik}
+.chip svg{width:18px;height:18px;color:#1faa53}
+nav.links{display:none;gap:26px;font:500 15px Rubik;color:#444}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:clamp(36px,5vw,72px) clamp(72px,8vw,120px)}
-.orb{position:absolute;border-radius:50%;pointer-events:none;opacity:.55}
-.orb.a{width:520px;height:520px;background:radial-gradient(circle,#f1dc9e,transparent 70%);top:-160px;left:-120px;animation:drift 22s ease-in-out infinite alternate}
-.orb.b{width:420px;height:420px;background:radial-gradient(circle,#f6e7c2,transparent 70%);bottom:-140px;right:12%;animation:drift 26s ease-in-out -8s infinite alternate-reverse}
-@keyframes drift{to{transform:translate(80px,60px) scale(1.12)}}
-.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.hero-in{position:relative;z-index:1;max-width:1220px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,4.5vw,72px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);font-size:15px;font-weight:500;margin-bottom:26px;color:var(--soft)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,74,.22)}
-.hero h1{font-size:clamp(48px,6vw,90px);line-height:1}
-.hero h1 span{display:block}
-.js .hero h1 span{clip-path:inset(0 0 0 100%);animation:wipe 1.1s cubic-bezier(.7,0,.2,1) forwards}
-.js .hero h1 span:nth-child(2){animation-delay:.18s}
-.js .hero h1 span:nth-child(3){animation-delay:.36s}
-@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-.lead{font-size:clamp(18px,1.55vw,21px);color:var(--soft);margin-top:28px;max-width:31em}
-.lead strong{color:var(--ink)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.assure{list-style:none;margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:500}
-.assure li{display:flex;align-items:center;gap:9px}
-.assure li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--leaf) no-repeat center/10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%232b2416' stroke-width='2.2'/%3E%3C/svg%3E"),var(--leaf)}
+/* hero: the circle stays exactly as approved */
+.stage{position:relative;height:340px;margin-top:4px;overflow:hidden}
+.sun{position:absolute;width:280px;height:280px;border-radius:50%;background:var(--y);left:50%;top:40px;transform:translateX(-50%)}
+.ring{position:absolute;width:336px;height:336px;border-radius:50%;border:1.5px dashed #d9d9d4;left:50%;top:12px;transform:translateX(-50%)}
+.me{position:absolute;left:50%;transform:translateX(-50%);bottom:-70px;width:196px}
+.badge{position:absolute;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.28);font:500 13.5px/1.3 Rubik;display:flex;gap:9px;align-items:center}
+.badge i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.b1{right:8px;top:36px}.b1 i{background:#e8f8ee;color:#1faa53}
+.b2{left:8px;top:236px}.b2 i{background:#fff4c2}
+.badge b{display:block;font-weight:700;font-size:14px}
+.card{position:relative;background:#fff;border-radius:30px 30px 0 0;margin-top:-6px;padding:28px 0 34px;box-shadow:0 -18px 30px -24px rgba(0,0,0,.25)}
+h1{font:900 clamp(38px,7vw,58px)/1.08 Rubik;letter-spacing:-.02em}
+.card .sub{color:var(--g);margin-top:14px;font-size:17.5px;max-width:30em}
+.card .btn{width:100%;margin-top:24px}
+.alt{display:block;text-align:center;margin-top:14px;font:500 16px Rubik;color:#333}
+.alt b{border-bottom:2px solid var(--y)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;color:#666;font-size:14px}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y)}
 
-.vid{position:relative}
-.frame{position:relative;padding:10px;border-radius:30px;background:var(--leaf);box-shadow:0 50px 90px -46px rgba(120,86,16,.7)}
-.frame::before{content:"";position:absolute;inset:4px;border-radius:26px;border:1px solid rgba(255,255,255,.65);pointer-events:none;z-index:2}
-.corner{position:absolute;width:56px;height:56px;border:1.5px solid var(--gold);z-index:3;pointer-events:none}
-.corner.tr{top:-16px;right:-16px;border-left:0;border-bottom:0;border-top-right-radius:22px}
-.corner.bl{bottom:-16px;left:-16px;border-right:0;border-top:0;border-bottom-left-radius:22px}
-.player{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#2b2416}
-.player video{width:100%;height:100%;object-fit:cover;display:block}
-.sound{position:absolute;top:14px;inset-inline-start:14px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;border:0;background:rgba(255,252,245,.95);color:var(--ink);font:700 16px var(--sans);cursor:pointer;box-shadow:0 10px 26px rgba(43,36,22,.35);transition:transform .25s var(--ease)}
-.sound:hover{transform:scale(1.04)}
-.sound svg{width:24px;height:24px;flex:none}
-.sound .i-on,.sound.on .i-off{display:none}
-.sound.on .i-on{display:block}
-.sound:not(.on)::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:ping 2.2s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(236,215,156,.85)}80%,100%{box-shadow:0 0 0 16px rgba(236,215,156,0)}}
-.sound.on{background:rgba(43,36,22,.6);color:#fffcf5;min-height:42px;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.vbtn{position:absolute;bottom:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(43,36,22,.6);color:#fffcf5;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.vbtn svg{width:22px;height:22px}
-.vbtn .i-play,.vbtn.paused .i-pause{display:none}
-.vbtn.paused .i-play{display:block}
-.vbar{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,252,245,.25)}
-.vbar i{display:block;height:100%;width:0;background:var(--goldLight)}
-.vcap{margin:24px 0 0;font-size:15px;color:var(--soft);text-align:center}
+/* intro video */
+.about{background:var(--soft)}
+.about .grid{display:grid;gap:28px;align-items:center}
+.player{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%;object-fit:cover}
+.player button{position:absolute;inset:auto auto 14px 14px;display:flex;align-items:center;gap:8px;background:#fff;border:0;border-radius:999px;padding:8px 16px 8px 8px;font:700 14px Rubik;cursor:pointer}
+.player button i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center}
+.about ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
+.about li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}
+.about li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5' fill='none' stroke='%23151515' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
 
-/* who I am */
-.who{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,110px);align-items:center}
-.arch{position:relative;max-width:440px;width:100%;justify-self:center}
-.arch-frame{position:relative;border-radius:50%;padding:10px;background:var(--leaf);box-shadow:var(--shadow)}
-.arch-frame img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:50%}
-.js .arch-frame{clip-path:circle(0% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
-.js .arch.in .arch-frame{clip-path:circle(75% at 50% 50%)}
-.arch-line{position:absolute;inset:-18px;border-radius:50%;border:1px solid var(--gold);opacity:.6;pointer-events:none}
-.sig{position:absolute;bottom:6%;inset-inline-end:-18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:var(--shadow);font-size:14px;line-height:1.35}
-.sig b{display:block;font:900 19px var(--serif)}
-.who .quote{font:900 clamp(28px,3vw,42px)/1.2 var(--serif);margin:22px 0 22px}
-.who .txt{display:grid;gap:14px;font-size:18px;color:var(--soft)}
-.who .txt strong{color:var(--ink)}
-.chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.chips li{padding:8px 16px;border-radius:999px;background:var(--cream);border:1px solid var(--line);font-size:15px;font-weight:500}
-.igcard{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.igcard .av{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f2c14e,#e0457b 55%,#8a3ab9)}
-.igcard .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
-.igcard .who-t{flex:1;min-width:160px}
-.igcard .who-t b{display:block;font-weight:700}
-.igcard .who-t span{color:var(--soft);font-size:15px;direction:ltr;display:inline-block}
-.btn-ig{background:linear-gradient(90deg,#a3226a,#b5235f 40%,#8e2a8f 70%,#6a2f9a);color:#fff;min-height:48px;font-size:16px}
-.btn-ig svg{width:20px;height:20px}
-
-/* reels */
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:end;max-width:min(840px,calc((100svh - 220px) * 1.85));margin-inline:auto}
-.reel{position:relative}
-.reel-frame{position:relative;border-radius:30px;padding:8px;background:var(--leaf);box-shadow:var(--shadow);transition:transform .9s var(--ease),box-shadow .4s}
-.reel-frame video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:23px;display:block;background:#2b2416}
-.reel-play{position:absolute;inset:8px;border-radius:23px;border:0;background:linear-gradient(to top,rgba(43,36,22,.55),transparent 45%);cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:opacity .35s}
-.reel-play .pb{width:74px;height:74px;border-radius:50%;background:rgba(255,252,245,.92);display:grid;place-items:center;box-shadow:0 14px 30px rgba(43,36,22,.35);transition:transform .35s var(--ease)}
-.reel-play .pb svg{width:28px;height:28px;margin-inline-start:-4px}
-.reel-play:hover .pb{transform:scale(1.08)}
-.reel.playing .reel-play{opacity:0}
-.reel.playing .reel-play:hover,.reel.playing .reel-play:focus-visible{opacity:1}
-.reel.playing .pb svg.p{display:none}
-.reel:not(.playing) .pb svg.s{display:none}
-.reel-bar{position:absolute;inset-inline:16px;bottom:16px;height:3px;border-radius:3px;background:rgba(255,252,245,.3);overflow:hidden;pointer-events:none}
-.reel-bar i{display:block;height:100%;width:0;background:var(--goldLight)}
-.reel figcaption{margin-top:16px;text-align:center;font-size:15px;color:var(--soft)}
-.reel figcaption b{display:block;font:900 20px var(--serif);color:var(--ink)}
-.reel:nth-child(2) .reel-frame{transform:translateY(-36px)}
-.js .reels:not(.in) .reel:nth-child(1) .reel-frame{transform:translateX(-60%) rotate(-8deg) scale(.9)}
-.js .reels:not(.in) .reel:nth-child(3) .reel-frame{transform:translateX(60%) rotate(8deg) scale(.9)}
-.js .reels:not(.in) .reel:nth-child(2) .reel-frame{transform:translateY(0) scale(.95)}
-.reel:hover .reel-frame{box-shadow:0 46px 90px -40px rgba(120,86,16,.75)}
-.reels-cta{display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)}
-
-/* story */
-.beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;padding-top:34px}
-.beats::before{content:"";position:absolute;top:0;inset-inline:0;height:1.5px;background:var(--line)}
-.beats::after{content:"";position:absolute;top:0;inset-inline:0;height:1.5px;background:var(--leaf);transform-origin:right;transition:transform 1.8s var(--ease) .2s}
-.js .beats:not(.in)::after{transform:scaleX(0)}
-.beat{position:relative;padding-inline-end:26px}
-.beat::before{content:"";position:absolute;top:-41px;inset-inline-start:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
-.beat small{display:block;font-size:14px;font-weight:700;color:var(--goldDeep);margin-bottom:10px}
-.beat h3{font-size:clamp(23px,2vw,28px);margin-bottom:12px}
-.beat p{color:var(--soft);font-size:16px}
-.beat.turn::before{background:var(--gold);box-shadow:0 0 0 6px rgba(201,162,74,.25)}
-.beat.turn h3{color:var(--goldDeep)}
-.expert{margin-top:clamp(48px,6vw,80px);text-align:center}
-.expert p{font:900 clamp(28px,3.4vw,46px)/1.25 var(--serif);max-width:20em;margin-inline:auto}
-
-/* cost */
-.losses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
-.losses li{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,3vw,36px);box-shadow:var(--shadow);transition:transform .4s var(--ease)}
-.losses li:hover{transform:translateY(-4px)}
-.losses .ic{width:54px;height:54px;border-radius:16px;background:var(--leaf);display:grid;place-items:center;margin-bottom:20px}
-.losses .ic svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.losses b{display:block;color:var(--goldDeep);font:700 15px var(--sans);margin-bottom:8px}
-.losses h3{font-size:clamp(23px,2.1vw,29px);margin-bottom:12px}
-.losses p{color:var(--soft);font-size:16px}
-.cost-end{margin-top:clamp(44px,5vw,68px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;padding:clamp(26px,3vw,38px) clamp(24px,3vw,44px);border-radius:30px;background:var(--leaf);box-shadow:var(--shadow)}
-.cost-end p{font:900 clamp(24px,2.7vw,36px)/1.25 var(--serif);max-width:18em}
-.cost-end .ctas{margin:0}
-.cost-end .btn-gold{background:var(--ink);color:#fffcf5;box-shadow:none}
-.cost-end .btn-gold .arr{background:var(--goldLight);color:var(--ink)}
-.cost-end .btn-line{background:rgba(255,252,245,.55);border-color:var(--ink)}
+/* problem */
+.probs{display:grid;gap:14px;margin-top:30px}
+.pr{border:1px solid var(--line);border-radius:20px;padding:22px}
+.pr .ic{width:46px;height:46px;border-radius:14px;background:var(--k);display:grid;place-items:center}
+.pr .ic svg{width:24px;height:24px;color:var(--y)}
+.pr h3{font:700 19px Rubik;margin-top:14px}
+.pr p{color:var(--g);font-size:16px;margin-top:4px}
 
 /* services */
-.manifesto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:clamp(48px,6vw,80px);border-block:1px solid var(--line)}
-.mrow{padding:clamp(22px,2.6vw,34px) clamp(14px,2vw,28px);text-align:center;border-inline-start:1px solid var(--line)}
-.mrow:first-child{border-inline-start:0}
-.mrow small{display:block;font-size:15px;color:var(--soft);margin-bottom:10px}
-.mrow strong{font:900 clamp(28px,3.2vw,46px)/1.05 var(--serif)}
-.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:stretch}
-.path{border-radius:32px;padding:clamp(30px,3.6vw,50px);display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .45s var(--ease)}
-.path:hover{transform:translateY(-6px)}
-.path.has{background:var(--leaf);border-color:transparent}
-.path small{font-weight:700;font-size:15px;color:var(--goldDeep)}
-.path.has small{color:var(--ink)}
-.path h3{font-size:clamp(28px,2.8vw,40px)}
-.path ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.path li{display:flex;gap:12px;font-size:16px}
-.path li::before{content:"";flex:0 0 8px;height:8px;margin-top:10px;border-radius:50%;background:var(--gold)}
-.path.has li::before{background:var(--ink)}
-.path .btn{align-self:flex-start;margin-top:auto}
-.path.has .btn-gold{background:var(--ink);color:#fffcf5}
-.path.has .btn-gold .arr{background:var(--goldLight);color:var(--ink)}
+.svcs{background:var(--y)}
+.svcs .lead{color:#3b3200}
+.pair{display:grid;gap:14px;margin-top:30px}
+.svc{background:#fff;border-radius:24px;padding:26px 22px}
+.svc small{font:500 14px Rubik;color:#777}
+.svc h3{font:800 24px/1.2 Rubik;margin-top:4px}
+.svc p{color:var(--g);font-size:16px;margin-top:8px}
+.svc ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px;font-size:15.5px}
+.svc li{display:flex;gap:9px;align-items:center}
+.svc li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--y);flex:none}
+.svc .btn{width:100%;margin-top:22px}
 
-/* check */
-.check{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:start}
-.audit{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,38px);box-shadow:var(--shadow)}
-.t{font:700 20px/1.3 var(--sans);margin:0 0 18px;color:var(--ink)}
-.looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
-.looks li{display:flex;gap:12px;font-size:16px;line-height:1.5}
-.looks li::before{content:"";flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;background:var(--leaf) no-repeat center/12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%232b2416' stroke-width='2.2'/%3E%3C/svg%3E"),var(--leaf)}
-.outs{display:grid;gap:12px}
-.out{padding:20px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-.out strong{display:block;font:900 21px/1.2 var(--serif);margin-bottom:6px}
-.out p{font-size:15px;color:var(--soft)}
-.out.g{background:var(--leaf);border-color:transparent}
-.out.g p{color:var(--ink)}
-.note{font-size:15px;color:var(--soft);margin-top:18px}
+/* free check */
+.check .box{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);display:grid;gap:26px}
+.cols{display:grid;gap:22px}
+.cols h3{font:700 17px Rubik;margin-bottom:10px}
+.ticks{list-style:none;padding:0;display:grid;gap:8px;font-size:15.5px;color:#333}
+.ticks li{padding-inline-start:20px;position:relative}
+.ticks li:before{content:"";position:absolute;right:0;top:.6em;width:9px;height:9px;border-radius:50%;border:2px solid var(--k)}
+.out{display:grid;gap:10px}
+.out div{background:var(--soft);border-radius:16px;padding:14px 16px;font-size:15.5px;color:#444}
+.out b{display:block;color:var(--k);font-size:16px}
+.fine{font-size:13.5px;color:#777}
 
 /* process */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
-.steps::before,.steps::after{content:"";position:absolute;inset-inline:0;top:27px;height:1.5px;background:var(--line)}
-.steps::after{background:var(--leaf);transform-origin:right;transition:transform 1.8s var(--ease) .2s}
-.js .steps:not(.in)::after{transform:scaleX(0)}
-.step{position:relative;padding-inline-end:28px}
-.step b{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--leaf);color:var(--ink);font:900 22px/1 var(--serif);margin-bottom:24px;box-shadow:0 0 0 8px var(--cream)}
-.step h3{font-size:clamp(23px,2vw,28px);margin-bottom:10px}
-.step p{color:var(--soft);font-size:16px}
+.steps{display:grid;gap:0;margin-top:30px;counter-reset:s}
+.st{display:grid;grid-template-columns:52px 1fr;gap:16px;padding-block:18px;border-top:1px solid var(--line)}
+.st:last-child{border-bottom:1px solid var(--line)}
+.st i{width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 20px Rubik;font-style:normal}
+.st h3{font:700 19px Rubik;margin-top:4px}
+.st p{color:var(--g);font-size:16px}
+
+/* reels */
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:6px;scrollbar-width:none}
+.reel{flex:0 0 62%;max-width:280px;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:9/16;background:#222}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel span{position:absolute;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:700 16px Rubik;border-bottom:2px solid var(--y);padding-bottom:2px}
 
 /* faq */
-.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.head-s{position:sticky;top:110px}
-.head-s .sub{margin-top:20px}
-.faq{border-top:1.5px solid var(--gold)}
-details{border-bottom:1px solid var(--line)}
-summary{font:700 clamp(18px,1.6vw,21px)/1.4 var(--sans);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;transition:color .2s}
+.faq{background:var(--soft)}
+details{background:#fff;border-radius:18px;margin-top:10px}
+details:first-of-type{margin-top:28px}
+summary{list-style:none;cursor:pointer;padding:18px 20px;font:600 17px Rubik;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%238a6a22' stroke-width='2'/%3E%3C/svg%3E");transition:transform .35s var(--ease),background-color .3s,border-color .3s}
-details[open] summary::after{transform:rotate(45deg);background-color:var(--goldLight);border-color:var(--gold)}
-summary:hover{color:var(--goldDeep)}
-details p{color:var(--soft);padding:0 0 24px;font-size:17px;max-width:40em}
+summary:after{content:"+";font:400 24px/1 Rubik;color:#888}
+details[open] summary:after{content:"–"}
+details p{padding:0 20px 20px;color:var(--g);font-size:16px}
 
-/* contact */
-.final{background:linear-gradient(180deg,var(--cream),var(--champ));overflow:hidden}
-.final .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);align-items:start}
-.final-copy{position:sticky;top:110px}
-.final h2{font-size:clamp(40px,5vw,72px);line-height:1}
-.final-copy>p{margin-top:24px;font-size:clamp(18px,1.5vw,20px);color:var(--soft);max-width:30em}
-.final-card{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:12px;box-shadow:var(--shadow)}
-.whoc{display:flex;align-items:center;gap:14px;margin-bottom:4px}
-.whoc img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid var(--goldLight)}
-.whoc b{display:block;font:900 19px var(--serif)}
-.whoc span{font-size:14px;color:var(--soft)}
-.soc{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 18px;border-radius:18px;font:700 17px var(--sans);text-decoration:none;transition:transform .25s var(--ease)}
-.soc:hover{transform:translateY(-2px)}
-.soc>span{display:flex;align-items:center;gap:12px}
-.soc svg{width:26px;height:26px;flex:none}
-.soc .num{font-weight:500;font-size:15px}
-.soc.wa{background:#25d366;color:#06341a}
-.soc.wa svg{color:#fff}
-.soc.ig{background:linear-gradient(90deg,#a3226a,#b5235f 40%,#8e2a8f 70%,#6a2f9a);color:#fff}
-.cform{position:relative;background:var(--card);color:var(--ink);border-radius:32px;padding:clamp(24px,3.4vw,44px);box-shadow:0 50px 90px -50px rgba(120,86,16,.55);border:1px solid var(--line)}
-.cform::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--leaf);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.cform h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:22px}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.fs{border:0;margin:0 0 22px;padding:0;min-width:0}
-.fs legend{display:flex;align-items:center;gap:10px;font:700 17px var(--sans);padding:0;margin-bottom:14px}
-.fs .n{width:26px;height:26px;border-radius:50%;background:var(--leaf);color:var(--ink);display:grid;place-items:center;font:700 13px var(--sans)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.row3 .field{margin:0}
-.field{display:grid;gap:7px;margin-bottom:14px;align-content:start}
-.field label{font-weight:700;font-size:15px}
-.field label span{color:var(--soft);font-weight:400}
-.field input,.field textarea{font:16px var(--sans);padding:13px 16px;border:1.5px solid #ddd0b0;border-radius:14px;background:#fffdf8;color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
-.field input[dir=ltr]{text-align:right}
-.field textarea{min-height:100px;resize:vertical}
-.field ::placeholder{color:#7d7058;opacity:1}
-.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,74,.25);outline:none}
-.field [aria-invalid=true]{border-color:#b3261e}
-.err{color:#b3261e;font-size:14px;font-weight:500}
-.consent{margin:4px 0 20px}
-.cbox{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.6;color:var(--ink)}
-.cbox input{position:absolute;opacity:0;width:24px;height:24px;margin:0}
-.cb-mark{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;border:1.8px solid #b89a55;background:#fffdf8;display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s,color .2s}
-.cb-mark svg{width:16px;height:16px}
-.cbox input:checked+.cb-mark{background:var(--leaf);border-color:var(--goldDeep);color:var(--ink)}
-.cbox input:focus-visible+.cb-mark{outline:3px solid #1a56db;outline-offset:3px}
-.cbox input[aria-invalid=true]+.cb-mark{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
-.cbox a{color:var(--goldDeep);font-weight:700;text-underline-offset:3px}
-.consent .err{display:block;margin-top:6px;padding-inline-start:36px}
-
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{position:relative;display:block;cursor:pointer}
-.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
-.ch{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 18px 20px;border:1.5px solid #e4d6b4;border-radius:20px;background:#fffdf8;transition:border-color .25s,box-shadow .25s,transform .25s var(--ease),background .25s}
-.choice:hover .ch{border-color:var(--gold);transform:translateY(-2px)}
-.ch-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.ch-ic{width:48px;height:48px;border-radius:14px;background:var(--cream);display:grid;place-items:center;color:var(--ink);transition:background .25s}
-.ch-ic svg{width:28px;height:28px}
-.ch-dot{width:24px;height:24px;border-radius:50%;border:2px solid #cdbd98;transition:border-color .25s,background .25s;background:no-repeat center/12px}
-.ch strong{font:900 22px/1.2 var(--serif)}
-.ch-t{font-size:15px;color:var(--soft);line-height:1.5}
-.choice input:checked+.ch{border-color:var(--gold);background:#fff8e6;box-shadow:0 0 0 3px rgba(201,162,74,.35)}
-.choice input:checked+.ch .ch-ic{background:var(--leaf)}
-.choice input:checked+.ch .ch-dot{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23ecd79c' stroke-width='2.2'/%3E%3C/svg%3E")}
-.choice input:focus-visible+.ch{outline:3px solid #1a56db;outline-offset:3px}
-.choices[aria-invalid=true] .ch{border-color:#b3261e}
-.pick-hint{font-size:15px;color:var(--soft);margin:-6px 0 22px;padding:12px 16px;border-radius:14px;border:1.5px dashed var(--line);text-align:center}
-.track:not([hidden]){animation:panel .5s var(--ease)}
-@keyframes panel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.send{width:100%;min-height:62px;font-size:18px}
-.send[aria-busy=true]{opacity:.7;pointer-events:none}
-.how{font-size:14px;color:var(--soft);margin-top:14px;line-height:1.6}
-.cf-state{text-align:center;padding:clamp(20px,4vw,48px) 8px;display:grid;justify-items:center;gap:14px}
-.cf-state h3{font-size:clamp(28px,3vw,40px);margin:0}
-.cf-state h3:focus{outline:none}
-.cf-state p{color:var(--soft);font-size:17px;max-width:30em}
-.big-ok{width:78px;height:78px;border-radius:50%;background:var(--leaf);color:var(--ink);display:grid;place-items:center;animation:pop .6s var(--ease)}
-.big-ok svg{width:38px;height:38px}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.fail h3{color:#8f1d16}
-.fail-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-
-/* footer */
-footer{background:var(--champ);color:var(--soft);padding-block:44px calc(110px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));font-size:15px;border-top:1.5px solid var(--gold)}
-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 40px;align-items:center}
-footer .flinks{justify-content:center}
-footer .flinks a,footer .flinks .linkbtn{color:var(--soft)}
-footer .flinks a:hover,footer .flinks .linkbtn:hover{color:var(--ink)}
-.copy{grid-column:1/-1;padding-top:20px;border-top:1px solid rgba(138,106,34,.25);font-size:14px}
-.ficons{display:flex;gap:10px}
-.ficons a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .25s var(--ease)}
-.ficons a:hover{transform:translateY(-2px)}
-.ficons a svg{width:21px;height:21px}
-.ficons .wa{background:#25d366}
-.ficons .ig{background:linear-gradient(45deg,#c13584,#833ab4)}
-.fab{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(43,36,22,.45);z-index:20;transition:transform .25s var(--ease),opacity .3s}
-.fab:hover{transform:scale(1.06)}
-.fab svg{width:32px;height:32px}
-.js .fab{visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility 0s .3s}
-.js.show-fab .fab{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+/* final */
+.final{background:var(--k);color:#fff;text-align:center}
+.final h2{color:#fff;max-width:16em;margin-inline:auto}
+.final .lead{color:#bdbdbd;margin-inline:auto}
+.final .btn{margin-top:28px;background:var(--y);color:var(--k)}
+.final .btn .wa{color:var(--k)}
+.final .ph{display:block;margin-top:16px;color:#bbb;font-size:15px}
+footer{padding-block:26px;font-size:14px;color:#777;border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 
 
-/* ===== opening scene ===== */
-html.intro body::after{content:"";position:fixed;inset:0;z-index:300;background:#fffcf5;animation:opFail 0s 3.6s forwards}
-@keyframes opFail{to{visibility:hidden}}
-.op-run .hero h1 span{animation-play-state:paused}
-.opening{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:auto}
-.op-door{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(120% 90% at 100% 50%,#fffaf0,#f6ecd4 80%);transition:transform 1.05s cubic-bezier(.77,0,.18,1)}
-.op-door.r{right:0;background:radial-gradient(120% 90% at 0% 50%,#fffaf0,#f6ecd4 80%)}
-.op-door.l{left:0}
-.op-door::after{content:"";position:absolute;top:0;bottom:0;width:1.5px;background:linear-gradient(transparent,#c9a24a 30%,#e6cd8a 50%,#c9a24a 70%,transparent);opacity:0;transition:opacity .4s}
-.op-door.l::after{right:0}.op-door.r::after{left:0}
-.opening.line .op-door::after{opacity:1}
-.opening.open .op-door.l{transform:translateX(-101%)}
-.opening.open .op-door.r{transform:translateX(101%)}
-.op-c{position:relative;z-index:2;display:grid;justify-items:center;gap:18px;transition:opacity .45s,transform 1s cubic-bezier(.77,0,.18,1)}
-.opening.open .op-c{opacity:0;transform:scale(1.12)}
-.op-c svg{width:128px;height:128px;overflow:visible}
-.op-ring{fill:none;stroke:url(#opg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352;transform:rotate(-90deg);transform-origin:64px 64px;animation:opDraw 1s cubic-bezier(.6,0,.2,1) .1s forwards}
-.op-ring2{fill:none;stroke:#c9a24a;stroke-width:.8;opacity:0;animation:opFade .8s ease .7s forwards}
-.op-mono{font:900 64px 'Frank Ruhl Libre',Georgia,serif;fill:url(#opg2);opacity:0;animation:opPop .7s cubic-bezier(.2,.7,.2,1) .55s forwards;transform-origin:64px 64px}
-.op-name{font:900 clamp(30px,4vw,40px)/1 'Frank Ruhl Libre',Georgia,serif;color:#2b2416;margin:0;display:flex;gap:.25em}
-.op-name span{display:inline-block;opacity:0;transform:translateY(18px);animation:opUp .7s cubic-bezier(.2,.7,.2,1) forwards}
-.op-name span:nth-child(1){animation-delay:.85s}.op-name span:nth-child(2){animation-delay:.97s}
-.op-rule{display:flex;align-items:center;gap:12px;color:#8a6a22;font:500 15px Heebo,Arial,sans-serif;letter-spacing:.02em;opacity:0;animation:opFade .6s ease 1.15s forwards}
-.op-rule i{display:block;height:1.5px;width:0;background:linear-gradient(90deg,transparent,#c9a24a);animation:opLine .8s cubic-bezier(.6,0,.2,1) 1.15s forwards}
-.op-rule i:last-child{background:linear-gradient(-90deg,transparent,#c9a24a)}
-.op-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#d8b45e;box-shadow:0 0 10px 2px rgba(216,180,94,.7);opacity:0;z-index:3;pointer-events:none}
-.opening.open .op-spark{animation:opSpark .9s cubic-bezier(.2,.7,.2,1) forwards}
-.op-skip{position:absolute;z-index:4;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);border:1px solid #ebdfc4;background:rgba(255,252,245,.8);color:#6b5d43;font:500 14px Heebo,Arial,sans-serif;padding:8px 18px;border-radius:999px;cursor:pointer;transition:opacity .3s}
-.opening.open .op-skip{opacity:0;pointer-events:none}
-@keyframes opDraw{to{stroke-dashoffset:0}}
-@keyframes opFade{to{opacity:1}}
-@keyframes opPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
-@keyframes opUp{to{opacity:1;transform:none}}
-@keyframes opLine{to{width:min(90px,14vw)}}
-@keyframes opSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
-@media (prefers-reduced-motion:reduce){.opening{display:none}}
 
 
-/* ===== motion layer: titles, highlights, ribbon, kinetic type, tilt, glow ===== */
-/* section titles: each word rises out of a mask, then a gold glint passes */
-.js .split[data-r]{opacity:1;filter:none;transform:none}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.08em .12em;margin-block:-.08em -.12em}
-.split .w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:100% 100%;transition:transform 1s cubic-bezier(.2,.75,.15,1) calc(var(--i)*70ms + var(--d,0s))}
-.split.in .w>span{transform:none}
-.h2.split,.final h2.split{position:relative}
-.split .glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,240,200,.9) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:soft-light;opacity:0}
-.split.in .glint{animation:glint 1.6s ease calc(var(--n)*70ms + .5s) forwards}
-@keyframes glint{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
-/* gold marker that paints across key phrases */
-mark.hl{background:linear-gradient(transparent 58%,rgba(216,180,94,.42) 58%,rgba(236,215,156,.5) 92%,transparent 92%) no-repeat 100% 0/100% 100%;color:var(--ink);font-weight:500;padding-inline:2px}
-.js mark.hl{background-size:0 100%;transition:background-size 1.2s cubic-bezier(.6,0,.2,1) .55s}
-.js .in mark.hl{background-size:100% 100%}
-/* gold ribbon */
-.ribbon{position:relative;z-index:1;overflow:hidden;background:var(--leafDeep);color:#fffcf5;padding:16px 0;box-shadow:0 18px 40px -26px rgba(120,86,16,.8)}
-.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
-.ribbon::before{right:0;background:linear-gradient(-90deg,#8a6a22,transparent)}
-.ribbon::after{left:0;background:linear-gradient(90deg,#8a6a22,transparent)}
-.rib-track{display:flex;width:max-content;animation:ribbon 38s linear infinite}
-.rib-row{display:flex;align-items:center;flex:none}
-.rib-row span{font:700 clamp(17px,1.6vw,21px)/1 var(--serif);white-space:nowrap;padding-inline:22px;letter-spacing:.01em;text-shadow:0 1px 0 rgba(90,64,10,.35)}
-.rib-row i{font-style:normal;color:#fff3cf;font-size:14px}
-@keyframes ribbon{to{transform:translateX(50%)}}
-.ribbon:hover .rib-track{animation-play-state:paused}
-/* kinetic outlined type, moved by the scroll */
-.kinetic{position:relative;z-index:1;overflow:hidden;padding-block:clamp(10px,2vw,30px) clamp(36px,5vw,70px);background:var(--paper);display:grid;gap:4px}
-.kinetic p{margin:0;display:flex;align-items:center;gap:.4em;white-space:nowrap;font:900 clamp(54px,9vw,140px)/1.05 var(--serif);letter-spacing:-.02em;will-change:transform}
-.kinetic span{color:transparent;-webkit-text-stroke:1.4px var(--gold)}
-.kinetic .k1 span:nth-of-type(2),.kinetic .k2 span:nth-of-type(1){color:var(--goldDeep);-webkit-text-stroke:0;background:var(--leafDeep);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.kinetic i{font-style:normal;color:var(--gold);font-size:.35em}
-.kinetic p>*,.rib-row>*{flex:none}
-.kinetic .k1{transform:translateX(calc(var(--k,0)*1px - 260px))}
-.kinetic .k2{transform:translateX(calc(var(--k,0)*-1px + 120px))}
-/* cards: tilt toward the pointer, with a soft gold light under it */
-.tilt{transform-style:preserve-3d;will-change:transform}
-.tilt.tilting{transition:transform .15s ease-out!important}
-.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(236,215,156,.35),transparent 45%);z-index:0}
-.tilt:hover::before{opacity:1}
-.losses li,.path{position:relative}
-.losses li>*,.path>*{position:relative;z-index:1}
-/* soft gold light that follows the cursor */
-.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(236,205,130,.22),transparent 62%);mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
-.glow.on{opacity:1}
-/* floating gold rings in the cream sections */
-.orns{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.orns i{position:absolute;border-radius:50%;border:1px solid rgba(201,162,74,.35);will-change:transform}
-.orns i::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(201,162,74,.22)}
-.band>.wrap{position:relative;z-index:1}
-/* buttons: a slow gold breath on the main calls to action */
-.btn-gold{isolation:isolate}
-.hero .btn-gold,.final .btn-gold{animation:breathe 3.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{box-shadow:0 14px 30px -14px rgba(150,110,25,.7),0 0 0 0 rgba(216,180,94,0)}50%{box-shadow:0 14px 30px -14px rgba(150,110,25,.7),0 0 0 8px rgba(216,180,94,.18)}}
-@media (prefers-reduced-motion:reduce){
-.split .w>span{transform:none;transition:none}.split .glint{display:none}
-.js mark.hl{background-size:100% 100%;transition:none}
-.rib-track{animation:none}.rib-row+.rib-row{display:none}.rib-row{flex-wrap:wrap;justify-content:center;width:100vw}
-.kinetic p{transform:none!important}
-.glow,.orns{display:none}
-.hero .btn-gold,.final .btn-gold{animation:none}
+/* reference style: soft patterned hero, centered headings, gold-yellow buttons, lead bar */
+.heroband{background:#fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l24 24-24 24L4 28z' fill='none' stroke='%23f6edcc' stroke-width='1'/%3E%3Ccircle cx='28' cy='28' r='3' fill='none' stroke='%23f6edcc'/%3E%3C/svg%3E");border-bottom:1px solid #f1e6c2}
+.heroband .card{background:transparent;box-shadow:none}
+.btn.gold{background:var(--y);color:var(--k);box-shadow:0 10px 22px -12px rgba(160,120,0,.7)}
+.btn.dark{background:var(--y);color:var(--k);box-shadow:0 10px 22px -12px rgba(160,120,0,.7)}
+.btn.dark .wa{color:#128c4a}
+.leadwrap{position:relative;z-index:2;margin-top:-34px}
+.leadbar{background:#fff;border:1px solid #efe3b8;border-radius:22px;padding:22px 20px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);outline:6px solid rgba(255,204,0,.18)}
+.leadbar .lt{font:800 22px/1.2 Rubik;text-align:center}
+.fields{display:grid;gap:10px;margin-top:16px}
+.fields label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fields input{width:100%;height:54px;border:1px solid #dcdcd6;border-radius:12px;padding:0 14px;font:16px Rubik;background:#fbfbf9;text-align:right}
+.fields input:focus{outline:3px solid rgba(255,204,0,.6);border-color:#e0b400}
+.fields .btn{width:100%}
+.leadbar .fine{text-align:center;margin-top:10px}
+.sec h2,.sec>.in>.lead{text-align:center;margin-inline:auto}
+.sec>.in>h2:after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--y);margin:16px auto 0}
+.about h2,.check h2{text-align:start}
+.about h2:after{display:none}
+.svcs .svc .btn{background:var(--k);color:#fff}
+@media (min-width:900px){
+  .fields{grid-template-columns:1fr 1fr 1.3fr auto}
+  .fields .btn{width:auto}
+  .leadbar{padding:28px 32px}
 }
-html.a-still .split .w>span{transform:none!important}
-html.a-still mark.hl{background-size:100% 100%!important}
-html.a-still .rib-track{animation:none}
-html.a-still .kinetic p{transform:none!important}
-html.a-still .tilt{transform:none!important}
-html.a-still .glow,html.a-still .orns{display:none}
-
-main:focus{outline:none}
-/* phones: reveal without the blur filter, which is costly to paint on small CPUs */
-@media (max-width:700px){.js [data-r]{filter:none}}
-/* reveal: soft focus pull */
-.js [data-r]{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
-.js [data-r].in{opacity:1;transform:none;filter:none}
-.js .reels[data-r],.js .arch[data-r],.js .beats[data-r],.js .steps[data-r]{filter:none;transform:none;opacity:1}
-
-@media (prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.js [data-r]{opacity:1;transform:none;filter:none;transition:none}
-.js .hero h1 span{clip-path:none;animation:none}
-.gold-text,.orb,.sound:not(.on)::after{animation:none}
-.js .arch-frame{clip-path:none;transition:none}
-.js .reels:not(.in) .reel .reel-frame{transform:none}
-.reel:nth-child(2) .reel-frame{transform:translateY(-36px)}
-.js .beats:not(.in)::after,.js .steps:not(.in)::after{transform:none}
-.js .flourish path{stroke-dashoffset:0;transition:none}
-.btn,.path,.losses li,.reel-frame,.soc,.fab{transition:none}
-.dust{display:none}
+@media (min-width:900px){
+  nav.links{display:flex}
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding-block:30px 60px}
+  .card{box-shadow:none;border-radius:0;padding:0;margin:0}
+  .card .btn{width:auto}.alt,.trust{text-align:start;justify-content:flex-start}
+  .stage{height:520px;order:2}
+  .sun{width:420px;height:420px;top:50px}.ring{width:500px;height:500px;top:10px}.me{width:290px;bottom:-110px}
+  .b1{right:20px;top:90px}.b2{left:10px;top:360px}
+  .about .grid{grid-template-columns:1.1fr 1fr;gap:56px}
+  .probs{grid-template-columns:repeat(3,1fr)}
+  .pair{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}
+  .reel{flex-basis:30%}
 }
-html.a-still .gold-text,html.a-still .orb,html.a-still .sound::after{animation:none}
-html.a-still .dust{display:none}
-html.a-still .hero h1 span{clip-path:none!important;animation:none}
-html.a-still [data-r]{opacity:1!important;transform:none!important;filter:none!important}
-html.a-still .arch-frame{clip-path:none!important}
-html.a-still .reels .reel:nth-child(1) .reel-frame,html.a-still .reels .reel:nth-child(3) .reel-frame{transform:none!important}
-
-@media (max-width:1020px){.links{display:none}}
-@media (max-width:900px){
-.hero-in,.who,.check,.faqw,.final .wrap,.head{grid-template-columns:1fr}
-.head-s,.final-copy{position:static}
-.final-copy{display:contents}
-.final h2{order:1}.final-copy>p{order:2}.cform-wrap{order:3}.final-card{order:4}
-.vid{max-width:720px;width:100%;justify-self:center}
-.beats{grid-template-columns:1fr 1fr;row-gap:44px}
-.beats::before,.beats::after{display:none}
-.beat::before{top:4px;inset-inline-start:auto;inset-inline-end:0}
-.steps{grid-template-columns:1fr 1fr;row-gap:44px}
-.steps::before,.steps::after{display:none}
-.losses{grid-template-columns:1fr}
-.manifesto{grid-template-columns:1fr}
-.mrow{border-inline-start:0;border-top:1px solid var(--line)}
-.mrow:first-child{border-top:0}
-.arch{max-width:360px}
-.sig{inset-inline-end:-6px}
-footer .wrap{grid-template-columns:1fr auto}
-footer .flinks{grid-column:1/-1;grid-row:2;justify-content:flex-start}
-}
-@media (max-width:700px){
-.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:44px 16px 10px;margin-inline:calc(-1 * max(5vw,16px));scrollbar-width:none}
-.reels::-webkit-scrollbar{display:none}
-.reel{flex:0 0 72%;scroll-snap-align:center}
-.reel:nth-child(2) .reel-frame{transform:none}
-.js .reels:not(.in) .reel .reel-frame{transform:none}
-}
-@media (max-width:640px){
-body{font-size:16px}
-.band{padding-block:clamp(64px,15vw,88px)}
-.top-in{padding-block:10px}
-.brand small{display:none}
-.top-end .btn{display:none}
-.hero{padding-top:22px}
-.hero-in{display:flex;flex-direction:column;gap:26px}
-.hero-copy{display:contents}
-.pill{order:1;margin-bottom:-6px;align-self:flex-start}
-.hero h1{order:2;font-size:clamp(44px,13vw,60px)}
-.vid{order:3}
-.lead{order:4;margin-top:0}
-.ctas{order:5;margin-top:0}
-.ctas .btn{width:100%}
-.assure{order:6;margin-top:0}
-.frame{padding:7px;border-radius:24px}
-.player{border-radius:18px}
-.corner{display:none}
-.sound{top:10px;inset-inline-start:10px;min-height:44px;font-size:15px;padding:0 16px 0 12px}
-.beats,.steps,.looks,.paths,.row3,.choices{grid-template-columns:1fr}
-.cost-end .ctas .btn{width:100%}
-.cform{padding:22px 18px;border-radius:26px}
-footer .wrap{grid-template-columns:1fr}
-}
-.quick{margin-top:22px;padding:18px 20px;border:1.5px dashed var(--gold);border-radius:20px;background:rgba(255,255,255,.6)}
-.gift{margin:0 0 14px;font-size:16px;line-height:1.6}
-.gift b{color:#8a6a22}
-.btn-wa{background:#25d366;color:#fff;box-shadow:0 14px 30px -14px rgba(18,140,60,.7)}
-.btn-wa:hover{background:#1ebe5b}
-.btn-wa svg{width:24px;height:24px;flex:none}
-.cf-quick{margin:-6px 0 18px;padding:12px 16px;border-radius:14px;background:rgba(37,211,102,.12);font-size:16px}
-.cf-quick a{color:#0b7a3a;font-weight:700}
-.fab{width:auto;padding:0 20px 0 16px;border-radius:999px;gap:10px;display:flex;align-items:center;font:700 16px/1 var(--sans);text-decoration:none}
-.fab span{white-space:nowrap}
-.fab svg{width:28px;height:28px}
-.js .fab{visibility:visible;opacity:1;transform:none}
-@media (max-width:640px){.quick{order:6;margin-top:0}.quick .btn{width:100%}.assure{order:7}}
 </style>
 <link rel="canonical" href="https://itayhuli.github.io/">
 <meta name="robots" content="index,follow">
@@ -585,369 +197,124 @@ footer .wrap{grid-template-columns:1fr}
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon-32.png">
 <link rel="apple-touch-icon" href="brand/icon-180.png">
-<meta name="theme-color" content="#fffcf5">
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "איתי חולי – דפי נחיתה", "description": "איתי חולי בונה דפי נחיתה חדשים מאפס ומשדרג דפי נחיתה קיימים, כדי שהעסק שלכם ייראה מקצועי, יציג את עצמו במיטבו ויקבל יותר פניות.", "url": "https://itayhuli.github.io/", "image": "https://itayhuli.github.io/brand/og-image.jpg", "logo": "https://itayhuli.github.io/brand/icon-512.png", "telephone": "+972-52-201-0678", "areaServed": {"@type": "Country", "name": "Israel"}, "founder": {"@type": "Person", "name": "איתי חולי"}, "sameAs": ["https://www.instagram.com/itayhuli.official/"], "knowsLanguage": "he"}</script>
 </head>
 <body>
-<a class="skip" href="#main">דילוג לתוכן</a>
-<div dir="rtl" lang="he" class="site">
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="in top"><div class="brand">איתי חולי<span>דפי נחיתה לעסקים</span></div>
+<nav class="links"><a href="#top">ראשי</a><a href="#about">אודות</a><a href="#services">שירותים</a><a href="#check">בדיקה חינם</a><a href="#process">תהליך העבודה</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
+<div class="soc"><a class="logo" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg><use href="#iglogo"/></svg></a><a class="logo" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg><use href="#walogo"/></svg></a></div></header>
 
-<header class="top" id="topbar">
-  <div class="top-in">
-    <a class="brand" href="#main" aria-label="איתי חולי, דפי נחיתה. לראש הדף"><span class="mono" aria-hidden="true">א</span><b>איתי חולי</b><small>דפי נחיתה</small></a>
-    <nav class="links" aria-label="ניווט בדף"><a href="#about">מי אני</a><a href="#reels">הסרטונים שלי</a><a href="#services">השירותים</a><a href="#process">איך זה עובד</a><a href="#faq">שאלות</a></nav>
-    <div class="top-end">
-      <a class="ig-mini" href="https://www.instagram.com/itayhuli.official/" aria-label="האינסטגרם של איתי"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="btn btn-gold btn-sm" href="#contact">דף חדש או שדרוג?</a>
-    </div>
+<div class="heroband" id="top"><section class="in hero" id="main" tabindex="-1">
+  <div class="stage">
+    <div class="ring"></div><div class="sun"></div>
+    <img class="me" src="itay-cut.webp" alt="איתי חולי">
+    <div class="badge b1"><i><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i><div><b>עונה בעצמו</b>בלי סוכנות באמצע</div></div>
+    <div class="badge b2"><i><svg width="16" height="16" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="#151515" stroke-width="2.2"/></svg></i><div><b>בנוי לטלפון</b>משם מגיעים הלקוחות</div></div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
-</header>
-
-<main id="main" tabindex="-1">
-
-<section class="hero" aria-labelledby="hero-title">
-  <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div>
-  <canvas class="dust" aria-hidden="true"></canvas>
-  <div class="hero-in">
-    <div class="hero-copy">
-      <p class="pill"><i aria-hidden="true"></i>דפי נחיתה חדשים ושדרוג של דפים קיימים</p>
-      <h1 id="hero-title"><span>נכנסים,</span><span>מסתכלים,</span><span class="gold-text">ויוצאים בלי לפנות?</span></h1>
-      <p class="lead">כל יום שהדף לא ברור, אנשים שכבר התעניינו בכם הולכים למישהו אחר. אני <strong>איתי חולי</strong>, ואני <strong>בונה דפי נחיתה חדשים מאפס</strong> ו<strong>משדרג דפים קיימים</strong>, כדי שהם יישארו אצלכם.</p>
-      <div class="ctas"><a class="btn btn-gold" href="#contact" data-pick="new">אני רוצה דף נחיתה חדש <span class="arr" aria-hidden="true">←</span></a><a class="btn btn-line" href="#contact" data-pick="improve">אני רוצה לשדרג את דף הנחיתה שלי</a></div>
-      <div class="quick"><p class="gift"><b>🎁 בדיקה חינם:</b> שלחו לי בוואטסאפ קישור לדף שלכם, ואחזור אליכם עם 3 דברים שכדאי לשפר בו. בלי התחייבות.</p><a class="btn btn-wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%A9%D7%9C%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%D7%99.%20%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%9C%D7%93%D7%A3%3A%20"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>אני רוצה בדיקה חינם בוואטסאפ</a></div>
-      <ul class="assure"><li>טופס קצר, ואני חוזר אליכם בעצמי</li><li>בנוי קודם לטלפון</li><li>אם הדף שלכם טוב, אגיד לכם</li></ul>
-    </div>
-    <div class="vid">
-      <span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
-      <div class="frame">
-<figure class="player">
-        <video id="promo" src="media/promo.mp4" poster="media/promo-poster.jpg" playsinline preload="auto" width="1280" height="720" aria-label="סרטון היכרות קצר: איתי חולי מסביר איך הוא עוזר לעסקים עם דפי נחיתה. הסרטון כולל כתוביות בעברית."></video>
-        <button type="button" class="sound" id="v-sound" aria-pressed="false">
-          <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span id="v-sound-t">הפעילו קול</span>
-        </button>
-        <button type="button" class="vbtn" id="v-play" aria-label="השהיית הסרטון">
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
-        </button>
-        <div class="vbar" aria-hidden="true"><i id="v-prog"></i></div>
-      </figure>
-      </div>
-      <p class="vcap">צפו: מי אני ואיך אני יכול לעזור לעסק שלכם (27 שניות)</p>
-    </div>
+  <div class="card">
+    <h1>דף נחיתה שבנוי להביא הודעות, לא רק כניסות.</h1>
+    <p class="sub">אני איתי חולי. אני בונה דפי נחיתה חדשים ומשדרג דפים קיימים, כדי שמי שמגיע מהפרסום שלכם יבין מהר למה לבחור בכם, ויפנה.</p>
+    <a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#wa"/></svg>בדיקה חינם לדף שלכם</a>
+    <a class="alt" href="#services">אין לכם דף? <b>נבנה אחד מאפס</b></a>
+    <div class="trust"><span>בלי התחייבות</span><span>עבודה ישירה מולי</span><span>רק דפי נחיתה</span></div>
   </div>
-</section>
+</section></div>
 
-<div class="ribbon" aria-hidden="true"><div class="rib-track"><div class="rib-row"><span>דפי נחיתה חדשים מאפס</span><i>✦</i><span>שדרוג דפים קיימים</span><i>✦</i><span>עבודה ישירה מולי</span><i>✦</i><span>רק דפי נחיתה</span><i>✦</i><span>עיצוב שמרגיש כמו העסק שלכם</span><i>✦</i><span>דף שמזמין לפנות</span><i>✦</i></div><div class="rib-row"><span>דפי נחיתה חדשים מאפס</span><i>✦</i><span>שדרוג דפים קיימים</span><i>✦</i><span>עבודה ישירה מולי</span><i>✦</i><span>רק דפי נחיתה</span><i>✦</i><span>עיצוב שמרגיש כמו העסק שלכם</span><i>✦</i><span>דף שמזמין לפנות</span><i>✦</i></div></div></div>
-
-<section class="band cream" id="about" aria-labelledby="about-t">
-  <div class="wrap who">
-    <div class="arch" data-r>
-      <span class="arch-line" aria-hidden="true"></span>
-      <div class="arch-frame"><img src="itay.jpg" alt="איתי חולי" width="800" height="800" loading="lazy"></div>
-      <div class="sig"><b>איתי חולי</b>דפי נחיתה לעסקים</div>
-    </div>
-    <div>
-      <h2 class="h2" id="about-t" data-r>נעים מאוד, אני איתי</h2>
-      <svg class="flourish" data-r viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9c18-10 30 10 48 0s30-10 48 0c8 4 14 4 20 0"/></svg>
-      <p class="quote" data-r style="--d:.08s">אני בונה דפי נחיתה, ורק דפי נחיתה.</p>
-      <div class="txt" data-r style="--d:.16s">
-        <p><strong>אני יודע כמה עבודה, כסף ולב אתם שמים בעסק. מגיע לכם שמי שנכנס יראה את זה.</strong></p>
-        <p>אני בונה דפי נחיתה חדשים מאפס ומשדרג דפים קיימים. קודם אני מבין מה העסק שלכם באמת צריך, ורק אחר כך מציע משהו. ההצלחה שלכם חשובה לי יותר ממכירה חד־פעמית.</p>
-        <p>אתם עובדים מולי ישירות, מהשיחה הראשונה ועד שהדף באוויר. ובאינסטגרם אני משתף את הדרך שלי.</p>
-      </div>
-      <ul class="chips" data-r style="--d:.22s"><li>רק דפי נחיתה</li><li>עבודה ישירה מולי</li><li>אם הדף שלכם טוב, אגיד לכם</li></ul>
-      <div class="igcard" data-r style="--d:.28s">
-        <span class="av"><img src="itay.jpg" alt="" width="800" height="800" loading="lazy"></span>
-        <span class="who-t"><b>איתי חולי באינסטגרם</b><span>@itayhuli.official</span></span>
-        <a class="btn btn-ig" href="https://www.instagram.com/itayhuli.official/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>עקבו אחריי</a>
-      </div>
-    </div>
+<section class="in leadwrap"><form class="leadbar" id="lead">
+  <h2 class="lt">לבדיקה חינם של הדף שלכם</h2>
+  <div class="fields">
+    <label><span>שם מלא</span><input id="f-name" name="name" autocomplete="name" required placeholder="שם מלא"></label>
+    <label><span>טלפון</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="טלפון"></label>
+    <label><span>קישור לדף (לא חובה)</span><input id="f-url" name="url" inputmode="url" dir="ltr" placeholder="קישור לדף (לא חובה)"></label>
+    <button class="btn gold" type="submit">שליחה בוואטסאפ</button>
   </div>
-</section>
+  <p class="fine" id="lead-msg">הלחיצה פותחת וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p>
+</form></section>
 
-<section class="band" id="reels" aria-labelledby="reels-t">
-  <div class="wrap">
-    <div class="head center">
-      <h2 class="h2" id="reels-t" data-r>הסרטונים שלי</h2>
-      <svg class="flourish" data-r viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9c18-10 30 10 48 0s30-10 48 0c8 4 14 4 20 0"/></svg>
-      <p class="sub" data-r style="--d:.08s">קצת ממני, בלי פילטרים. ככה אני חושב, מדבר ועובד. לחצו על סרטון כדי לצפות עם קול.</p>
-    </div>
-    <div class="reels" data-r>
-      <figure class="reel" style="margin:0">
-        <div class="reel-frame">
-          <video src="media/reel-1.mp4" poster="media/reel-1.jpg" playsinline preload="none" width="540" height="960" aria-label="סרטון 1 מהאינסטגרם של איתי, עם כתוביות בעברית"></video>
-          <button type="button" class="reel-play" aria-label="הפעלת סרטון 1"><span class="pb"><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></span></button>
-          <span class="reel-bar" aria-hidden="true"><i></i></span>
-        </div>
-        <figcaption><b>500 שקל ברחוב</b>53 שניות</figcaption>
-      </figure>
-      <figure class="reel" style="margin:0">
-        <div class="reel-frame">
-          <video src="media/reel-2.mp4" poster="media/reel-2.jpg" playsinline preload="none" width="540" height="960" aria-label="סרטון 2 מהאינסטגרם של איתי, עם כתוביות בעברית"></video>
-          <button type="button" class="reel-play" aria-label="הפעלת סרטון 2"><span class="pb"><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></span></button>
-          <span class="reel-bar" aria-hidden="true"><i></i></span>
-        </div>
-        <figcaption><b>זמן = כסף</b>26 שניות</figcaption>
-      </figure>
-      <figure class="reel" style="margin:0">
-        <div class="reel-frame">
-          <video src="media/reel-3.mp4" poster="media/reel-3.jpg" playsinline preload="none" width="540" height="960" aria-label="סרטון 3 מהאינסטגרם של איתי, עם כתוביות בעברית"></video>
-          <button type="button" class="reel-play" aria-label="הפעלת סרטון 3"><span class="pb"><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></span></button>
-          <span class="reel-bar" aria-hidden="true"><i></i></span>
-        </div>
-        <figcaption><b>למה שיבחרו דווקא בכם</b>48 שניות</figcaption>
-      </figure>
-    </div>
-    <div class="reels-cta" data-r><a class="btn btn-ig" href="https://www.instagram.com/itayhuli.official/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>לעוד סרטונים באינסטגרם</a></div>
+<section class="sec about" id="about"><div class="in grid">
+  <div class="player"><video src="media/promo.mp4" poster="media/promo-poster.jpg" playsinline preload="none"></video><button type="button"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></i>צפו בסרטון (27 שניות)</button></div>
+  <div>
+    <h2>נעים מאוד, אני איתי.</h2>
+    <p class="lead">אני בונה דפי נחיתה, ורק דפי נחיתה. קודם אני מבין מה העסק שלכם באמת צריך, ורק אחר כך מציע משהו. אתם עובדים מולי ישירות, מהשיחה הראשונה ועד שהדף באוויר.</p>
+    <ul><li>מתמקד רק בדפי נחיתה, חדשים ומשודרגים</li><li>כל דף נבנה קודם לטלפון ונבדק גם במחשב</li><li>אם הדף שלכם כבר טוב, אגיד לכם</li></ul>
   </div>
-</section>
+</div></section>
 
-<section class="band cream" id="story" aria-labelledby="story-t">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="story-t" data-r>סיפור שהרבה בעלי עסקים מכירים</h2>
-      <p class="sub" data-r style="--d:.1s">אם תזהו בו את עצמכם, דעו שאתם לא לבד. <mark class="hl">ויש לזה פתרון</mark>.</p>
-    </div>
-    <div class="beats" data-r>
-      <div class="beat"><small>זה מתחיל ככה</small><h3>יש לכם עסק טוב</h3><p>אתם טובים במה שאתם עושים, והלקוחות שלכם יודעים את זה. עכשיו אתם רוצים שעוד אנשים יגלו אתכם.</p></div>
-      <div class="beat"><small>ואז</small><h3>מתחילים לפרסם</h3><p>מודעה בפייסבוק, באינסטגרם או בגוגל. משקיעים כסף וזמן, ומחכים לפניות.</p></div>
-      <div class="beat"><small>אבל</small><h3>הטלפון נשאר שקט</h3><p>יש קליקים, אבל כמעט אין פניות. ומתחילים לחשוב: אולי המחיר? אולי המודעה? אולי זה בכלל לא בשבילי?</p></div>
-      <div class="beat turn"><small>מה שבאמת קרה</small><h3>הגולש הגיע, ולא מצא תשובה</h3><p>הוא לחץ כי התעניין. אבל הדף לא הסביר לו מהר למה לבחור דווקא בכם, אז הוא יצא. ואולי עכשיו הוא כבר אצל מתחרה.</p></div>
-    </div>
-    <div class="expert" data-r><p>את הרגע הזה, בין הלחיצה לפנייה, <span class="gold-text">אני יודע לתקן.</span></p></div>
+<section class="sec"><div class="in">
+  <h2>למה מבקרים נכנסים, ולא פונים?</h2>
+  <p class="lead">יש קליקים, יש כניסות, והטלפון שקט. הרבה פעמים הבעיה היא לא המודעה, אלא מה שקורה בדף.</p>
+  <div class="probs">
+    <div class="pr"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>המסר לא ברור</h3><p>הגולש לא מבין בשניות הראשונות מה אתם מציעים ולמה זה בשבילו.</p></div>
+    <div class="pr"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>קשה ליצור קשר</h3><p>טופס ארוך, כפתור קטן או מספר שקשה למצוא. כל צעד מיותר מאבד פנייה.</p></div>
+    <div class="pr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>אין סיבה לסמוך</h3><p>בלי פנים, בלי הסבר מסודר ובלי מבנה הגיוני, קשה להחליט לפנות.</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="band" id="cost" aria-labelledby="cost-t">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="cost-t" data-r>כמה עולה לכם לחכות עוד קצת?</h2>
-      <p class="sub" data-r style="--d:.08s">דף שלא עובד לא נראה כמו בעיה. הוא פשוט <mark class="hl">מאבד לכם לקוחות בשקט</mark>, כל יום מחדש.</p>
-    </div>
-    <ul class="losses">
-      <li data-r><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><b>כסף</b><h3>שהולך על פרסום, ולא חוזר</h3><p>כל קליק עולה לכם. גולש שנכנס ויוצא בלי לפנות הוא כסף ששילמתם, ושום דבר לא חזר ממנו.</p></li>
-      <li data-r style="--d:.1s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2M16 11h5M18.5 8.5 21 11l-2.5 2.5"/></svg></span><b>לקוחות</b><h3>שכבר רצו אתכם, והלכו למישהו אחר</h3><p>הם חיפשו בדיוק את מה שאתם נותנים. הם פשוט לא הבינו מהר מספיק למה לבחור בכם.</p></li>
-      <li data-r style="--d:.2s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>אמון</b><h3>שבניתם בעבודה קשה, ונעלם בשניות</h3><p>אתם טובים במה שאתם עושים. אבל גולש שרואה דף לא ברור לא יודע את זה. הוא שופט לפי מה שהוא רואה.</p></li>
-    </ul>
-    <div class="cost-end" data-r>
-      <p>הדף לא צריך להיות מושלם. הוא צריך להפסיק לאבד לכם לקוחות.</p>
-      <div class="ctas"><a class="btn btn-gold" href="#contact" data-pick="new">אני רוצה דף נחיתה חדש <span class="arr" aria-hidden="true">←</span></a><a class="btn btn-line" href="#contact" data-pick="improve">אני רוצה לשדרג את דף הנחיתה שלי</a></div>
-    </div>
+<section class="sec svcs" id="services"><div class="in">
+  <h2>שני שירותים. מטרה אחת.</h2>
+  <p class="lead">לפעמים צריך דף חדש, ולפעמים מספיק לשפר את מה שכבר יש. קודם נבין מה נכון לכם.</p>
+  <div class="pair">
+    <div class="svc"><small>עדיין אין לכם דף נחיתה?</small><h3>דף נחיתה חדש, מאפס</h3><p>דף שמציג את העסק בצורה ברורה, מעביר את הערך שלכם ומקל על לקוחות לפנות.</p><ul><li>הצגה מסודרת של העסק</li><li>הסבר ברור של מה שאתם מציעים</li><li>דרך פשוטה ליצור קשר</li></ul><a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%97%D7%93%D7%A9%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener">אני רוצה דף נחיתה חדש</a></div>
+    <div class="svc"><small>כבר יש לכם דף נחיתה?</small><h3>שדרוג הדף הקיים</h3><p>הדף קיים אבל לא מביא מספיק פניות? מזהים מה מפריע, ומשפרים רק את מה שצריך.</p><ul><li>מבט מבחוץ על הדף</li><li>מה עובד ומה מפריע לגולשים</li><li>שיפור ממוקד, בלי לבנות הכול מחדש</li></ul><a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%95%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%95%D7%AA%D7%95" target="_blank" rel="noopener">אני רוצה לשדרג את הדף</a></div>
   </div>
-</section>
+</div></section>
 
-<div class="kinetic" aria-hidden="true"><p class="k1"><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span><i>✦</i><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span><i>✦</i><span>נראים מקצועיים</span><i>✦</i><span>מסבירים מהר</span><i>✦</i><span>מזמינים לפנות</span></p><p class="k2"><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span><i>✦</i><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span><i>✦</i><span>דף חדש</span><i>✦</i><span>או שדרוג</span><i>✦</i><span>קודם מבינים מה נכון</span></p></div>
-
-<section class="band cream" id="services" aria-labelledby="paths-t">
-  <div class="wrap">
-    <div class="head center">
-      <h2 class="h2" id="paths-t" data-r>שני שירותים. מטרה אחת.</h2>
-      <svg class="flourish" data-r viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9c18-10 30 10 48 0s30-10 48 0c8 4 14 4 20 0"/></svg>
-      <p class="sub" data-r style="--d:.08s">אני כאן כדי לעזור לעסק שלכם להיראות מקצועי יותר ולהציג את עצמו בצורה הטובה ביותר. לפעמים זה דף חדש, ולפעמים שדרוג של מה שכבר יש. <mark class="hl">קודם נבין מה נכון לכם</mark>.</p>
-    </div>
-    <div class="manifesto" data-r>
-      <div class="mrow"><small>אם דף חדש הוא הפתרון הנכון</small><strong>נבנה אותו.</strong></div>
-      <div class="mrow"><small>אם אפשר לשפר את מה שכבר יש לכם</small><strong>נבדוק את זה.</strong></div>
-      <div class="mrow"><small>ואם אתם כבר במקום טוב</small><strong class="gold-text">אגיד לכם את האמת.</strong></div>
-    </div>
-    <div class="paths">
-      <div class="path" data-r>
-        <small>עדיין אין לכם דף נחיתה?</small>
-        <h3>דף נחיתה חדש, מאפס</h3>
-        <p>נבנה יחד דף שמציג את העסק שלכם בצורה ברורה, מעביר את הערך שלכם ומקל על לקוחות לפנות אליכם.</p>
-        <ul><li>הצגה מסודרת של העסק</li><li>הסבר ברור של מה שאתם מציעים</li><li>נוכחות מקצועית באינטרנט</li><li>דרך פשוטה ליצור איתכם קשר</li></ul>
-        <a class="btn btn-gold" href="#contact" data-pick="new">אני רוצה דף נחיתה חדש <span class="arr" aria-hidden="true">←</span></a>
-      </div>
-      <div class="path has" data-r style="--d:.1s">
-        <small>כבר יש לכם דף נחיתה?</small>
-        <h3>שדרוג של הדף שכבר יש לכם</h3>
-        <p>הדף קיים, אבל לא מביא מספיק פניות? לפעמים לא צריך לבנות הכול מחדש. מספיק לזהות מה מפריע ולשפר אותו.</p>
-        <ul><li>מבט מבחוץ על הדף</li><li>מה עובד ומה מפריע לגולשים</li><li>שיפור של מה שצריך, ורק של מה שצריך</li></ul>
-        <a class="btn btn-gold" href="#contact" data-pick="improve">אני רוצה לשדרג את דף הנחיתה שלי <span class="arr" aria-hidden="true">←</span></a>
-      </div>
-    </div>
+<section class="sec check" id="check"><div class="in"><div class="box">
+  <div><h2>לא בטוחים? נתחיל בבדיקה חינם.</h2><p class="lead">שלחו לי קישור לדף. אעבור עליו ואחזור אליכם עם מה שראיתי: מה עובד ומה כדאי לשפר.</p></div>
+  <div class="cols">
+    <div><h3>על מה אני מסתכל</h3><ul class="ticks"><li>האם המסר ברור מהשנייה הראשונה</li><li>איך הדף נראה ועובד בטלפון</li><li>האם יש קריאה ברורה לפעולה</li><li>כמה קל ליצור איתכם קשר</li><li>מה עלול להפריע לגולש לפנות</li></ul></div>
+    <div><h3>מה יכול לצאת מהבדיקה</h3><div class="out"><div><b>הדף שלכם בסדר</b>אגיד לכם, ותמשיכו בראש שקט.</div><div><b>יש מה לשפר</b>תשמעו מה כדאי לשנות, ותחליטו איך להתקדם.</div><div><b>כדאי לבנות מחדש</b>אסביר למה, ונדבר על זה רק אם זה מתאים לכם.</div></div></div>
   </div>
-</section>
+  <div><a class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#wa"/></svg>שלחו לי את הדף לבדיקה</a><p class="fine" style="margin-top:12px">בדיקה ראשונית לפי מה שרואים בדף, בלי גישה לנתוני הקמפיינים. היא מזהה בעיות ואפשרויות לשיפור, ולא מבטיחה כמות פניות מסוימת.</p></div>
+</div></div></section>
 
-<section class="band" id="check" aria-labelledby="check-t">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="check-t" data-r>לא בטוחים שאתם צריכים דף חדש? בואו נבדוק קודם.</h2>
-      <p class="sub" data-r style="--d:.08s">שלחו לי את הקישור. אעבור על הדף, אבין מה עובד ומה מפריע, ואחזור אליכם עם מה שראיתי. <mark class="hl">אין סיבה להשקיע בדף חדש אם לא צריך</mark>.</p>
-    </div>
-    <div class="check">
-      <div class="audit" data-r>
-        <h3 class="t">על מה אני מסתכל</h3>
-        <ul class="looks">
-          <li>האם המסר ברור כבר מהשנייה הראשונה</li>
-          <li>האם הגולש מבין מה העסק מציע</li>
-          <li>האם העיצוב מקצועי ונוח לקריאה</li>
-          <li>איך הדף נראה ועובד בטלפון</li>
-          <li>האם יש קריאה ברורה לפעולה</li>
-          <li>כמה קל ליצור איתכם קשר</li>
-          <li>האם מבנה הדף הגיוני וזורם</li>
-          <li>מה עלול להפריע לגולש להשאיר פרטים</li>
-          <li>אילו שינויים יכולים לעזור לדף להביא יותר פניות</li>
-        </ul>
-      </div>
-      <div data-r style="--d:.1s">
-        <h3 class="t">מה יכול לצאת מהבדיקה</h3>
-        <div class="outs">
-          <div class="out g"><strong>הדף שלכם בסדר</strong><p>אגיד לכם את זה, ותמשיכו בראש שקט.</p></div>
-          <div class="out"><strong>יש מה לשפר</strong><p>תשמעו מה כדאי לשנות, ותחליטו איך להתקדם.</p></div>
-          <div class="out"><strong>כדאי לבנות מחדש</strong><p>אסביר למה, ונדבר על זה רק אם זה מתאים לכם.</p></div>
-        </div>
-        <p class="note">זו בדיקה ראשונית, לפי מה שרואים בדף עצמו, בלי גישה לנתוני הקמפיינים. היא לא מבטיחה שינוי מסוים בכמות הפניות, אלא מזהה בעיות ואפשרויות לשיפור.</p>
-        <a class="btn btn-gold" href="#contact" data-pick="improve" style="margin-top:24px">אני רוצה לשדרג את דף הנחיתה שלי <span class="arr" aria-hidden="true">←</span></a>
-      </div>
-    </div>
+<section class="sec" id="process"><div class="in">
+  <h2>איך עובדים איתי</h2>
+  <p class="lead">בכל שלב תדעו איפה אנחנו עומדים. שום דבר לא עולה לאוויר בלי האישור שלכם.</p>
+  <div class="steps">
+    <div class="st"><i>1</i><div><h3>שיחה או בדיקה</h3><p>מדברים על העסק, או שאני עובר על הדף הקיים, ומבינים יחד מה נכון.</p></div></div>
+    <div class="st"><i>2</i><div><h3>מסר ומבנה</h3><p>מתכננים את רצף הדף: מה הגולש קורא, באיזה סדר, ואיפה הוא פונה.</p></div></div>
+    <div class="st"><i>3</i><div><h3>עיצוב ובנייה</h3><p>הדף נבנה או משודרג, ואתם מקבלים אותו לצפייה ולהערות.</p></div></div>
+    <div class="st"><i>4</i><div><h3>עולים לאוויר</h3><p>אחרי האישור שלכם הדף עולה, מוכן לקבל פניות.</p></div></div>
   </div>
-</section>
+</div></section>
 
-<section class="band cream" id="process" aria-labelledby="proc-t">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" id="proc-t" data-r>מה מצפה לכם בתהליך</h2>
-      <p class="sub" data-r style="--d:.08s">בכל שלב תדעו איפה אנחנו עומדים. <mark class="hl">שום דבר לא עולה לאוויר בלי האישור שלכם</mark>.</p>
-    </div>
-    <ol class="steps" data-r>
-      <li class="step"><b aria-hidden="true">1</b><h3>שיחה או בדיקה</h3><p>מדברים על העסק, או שאני עובר על הדף הקיים, ומבינים יחד מה נכון. <strong>לפעמים התשובה היא שלא צריך דף חדש.</strong></p></li>
-      <li class="step"><b aria-hidden="true">2</b><h3>מסר ומבנה</h3><p>אני מתכנן את רצף הדף: מה הגולש קורא, באיזה סדר, ואיפה הוא פונה.</p></li>
-      <li class="step"><b aria-hidden="true">3</b><h3>עיצוב ובנייה</h3><p>הדף נבנה או משודרג, ואתם מקבלים אותו לצפייה ולהערות.</p></li>
-      <li class="step"><b aria-hidden="true">4</b><h3>עולים לאוויר</h3><p>אחרי האישור שלכם הדף עולה, מוכן לקבל פניות.</p></li>
-    </ol>
+<section class="sec" style="padding-top:0"><div class="in">
+  <h2>הסרטונים שלי</h2>
+  <p class="lead">באינסטגרם אני משתף טיפים על דפי נחיתה ואת הדרך שלי.</p>
+  <div class="reels">
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-1.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-2.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
+    <a class="reel" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><img src="media/reel-3.jpg" alt=""><span><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#151515"/></svg></span></a>
   </div>
-</section>
+  <a class="ig" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><svg class="ml"><use href="#iglogo"/></svg>לעוד סרטונים באינסטגרם @itayhuli.official ←</a>
+</div></section>
 
-<section class="band" id="faq" aria-labelledby="faq-t">
-  <div class="wrap faqw">
-    <div class="head-s">
-      <h2 class="h2" id="faq-t" data-r>שאלות שעולות לפני שמתחילים</h2>
-      <p class="sub" data-r style="--d:.08s">לא מצאתם תשובה? <a href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D">שאלו אותי בוואטסאפ</a>.</p>
-    </div>
-    <div class="faq">
-      <details open><summary>כבר יש לי אתר. אני צריך גם דף נחיתה?</summary><p>לא בהכרח. אם אתם מפרסמים שירות מסוים ושולחים אנשים לאתר הכללי, דף ייעודי ייתן להם דרך קצרה וברורה יותר. נבדוק את זה יחד.</p></details>
-      <details><summary>יש לי דף נחיתה. אתה תגיד לי לבנות חדש?</summary><p>רק אם זה באמת הפתרון הנכון. אם אפשר לשפר את הדף הקיים, נשדרג אותו. ואם הוא כבר טוב, אגיד לכם.</p></details>
-      <details><summary>מה קורה אחרי שאני שולח את הדף לבדיקה?</summary><p>אני עובר על הדף, בודק איך הוא נראה ועובד במחשב ובטלפון, וחוזר אליכם עם מה שראיתי: מה עובד ומה אפשר לשפר.</p></details>
-      <details><summary>אפשר לשדרג דף שמישהו אחר בנה?</summary><p>כן. אני בודק כל דף נחיתה, לא משנה מי בנה אותו. אחרי הבדיקה נחליט יחד אם עדיף לשפר את הדף הקיים או לבנות חדש.</p></details>
-      <details><summary>אתה בונה גם אתרים או חנויות?</summary><p>לא. אני מתמקד רק בדפי נחיתה, חדשים ומשודרגים. כך כל דף מקבל את מלוא תשומת הלב.</p></details>
-      <details><summary>אני לא יודע מה לכתוב. זו בעיה?</summary><p>ממש לא. זה חלק מהעבודה: נדבר על העסק ועל הלקוחות, ומשם נבנה את המסרים.</p></details>
-      <details><summary>הדף יעבוד טוב בטלפון?</summary><p>כן. כל דף נבנה קודם למובייל ונבדק גם במחשב.</p></details>
-            <details><summary>כמה זה עולה?</summary><p>כל דף שונה. אחרי שיחה קצרה על מה שאתם צריכים, תקבלו הצעה מותאמת.</p></details>
-    </div>
-  </div>
-</section>
+<section class="sec faq" id="faq"><div class="in">
+  <h2>שאלות נפוצות</h2>
+  <details open><summary>כבר יש לי אתר. אני צריך גם דף נחיתה?</summary><p>לא בהכרח. אם אתם מפרסמים שירות מסוים ושולחים אנשים לאתר הכללי, דף ייעודי ייתן להם דרך קצרה וברורה יותר. נבדוק את זה יחד.</p></details>
+  <details><summary>יש לי דף נחיתה. תגיד לי לבנות חדש?</summary><p>רק אם זה באמת הפתרון הנכון. אם אפשר לשפר את הדף הקיים, נשדרג אותו. ואם הוא כבר טוב, אגיד לכם.</p></details>
+  <details><summary>אפשר לשדרג דף שמישהו אחר בנה?</summary><p>כן. אני בודק כל דף נחיתה, לא משנה מי בנה אותו.</p></details>
+  <details><summary>אני לא יודע מה לכתוב. זו בעיה?</summary><p>ממש לא. זה חלק מהעבודה: נדבר על העסק ועל הלקוחות, ומשם נבנה את המסרים.</p></details>
+  <details><summary>כמה זה עולה?</summary><p>כל דף שונה. אחרי שיחה קצרה על מה שאתם צריכים, תקבלו הצעה מותאמת.</p></details>
+</div></section>
 
-<section class="band final" id="contact" aria-labelledby="final-t">
-  <div class="wrap">
-    <div class="final-copy">
-      <h2 id="final-t" data-r>בואו ניקח את העסק שלכם לשלב הבא.</h2>
-      <p data-r style="--d:.08s">כל יום שעובר, מישהו שחיפש בדיוק אתכם ממשיך הלאה. בין אם אתם צריכים דף נחיתה חדש מאפס ובין אם דף קיים שצריך שדרוג, בואו נדאג ש<mark class="hl">בפעם הבאה הוא יישאר אצלכם</mark>.</p>
-      <div class="final-card" data-r style="--d:.16s">
-        <div class="whoc"><img src="itay.jpg" alt="" width="800" height="800" loading="lazy"><div><b>מעדיפים לדבר ישירות?</b><span>איתי עונה לכם בעצמו</span></div></div>
-        <a class="soc wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ</span><span class="num" dir="ltr">052-201-0678</span></a>
-        <a class="soc ig" href="https://www.instagram.com/itayhuli.official/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>אינסטגרם</span><span class="num" dir="ltr">@itayhuli.official</span></a>
-      </div>
-    </div>
-    <div class="cform-wrap" data-r style="--d:.1s">
-      <form class="cform" id="lead-form" name="contact" method="POST" action="/" novalidate aria-labelledby="cf-title" aria-describedby="cf-notice">
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp" aria-hidden="true"><label>לא למילוי <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="cf-body">
-          <h3 id="cf-title">ספרו לי איפה אתם עומדים</h3>
-          <p class="cf-quick">אין זמן לטופס? <a href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D">שלחו לי הודעה קצרה בוואטסאפ</a> ואני חוזר אליכם.</p>
+<section class="sec final" id="contact"><div class="in">
+  <h2>בואו נדאג שמי שנכנס, גם יפנה.</h2>
+  <p class="lead">שלחו הודעה, ואחזור אליכם בעצמי.</p>
+  <a class="btn" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#wa"/></svg>שליחת הודעה בוואטסאפ</a>
+  <span class="ph" dir="ltr">052-201-0678</span>
+  <div class="frow"><a href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener"><svg><use href="#walogo"/></svg>וואטסאפ</a><a href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><svg><use href="#iglogo"/></svg>@itayhuli.official</a></div>
+</div></section>
 
-          <fieldset class="fs">
-            <legend><span class="n" aria-hidden="true">1</span>הפרטים שלכם</legend>
-            <div class="row3">
-              <div class="field"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err"><span class="err" id="f-name-err" hidden></span></div>
-              <div class="field"><label for="f-phone">מספר טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="f-phone-err"><span class="err" id="f-phone-err" hidden></span></div>
-              <div class="field"><label for="f-email">כתובת אימייל <span>(לא חובה)</span></label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" aria-describedby="f-email-err"><span class="err" id="f-email-err" hidden></span></div>
-            </div>
-          </fieldset>
-
-          <fieldset class="fs" aria-describedby="f-service-err">
-            <legend><span class="n" aria-hidden="true">2</span>מה השירות שמעניין אתכם?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="service" value="דף נחיתה חדש מאפס" data-track="new" required>
-                <span class="ch">
-                  <span class="ch-top"><span class="ch-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 11v10M11 16h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="ch-dot" aria-hidden="true"></span></span>
-                  <strong>דף נחיתה חדש</strong>
-                  <span class="ch-t">אני רוצה לבנות דף נחיתה חדש מאפס.</span>
-                </span>
-              </label>
-              <label class="choice"><input type="radio" name="service" value="שיפור ושדרוג דף קיים" data-track="improve">
-                <span class="ch">
-                  <span class="ch-top"><span class="ch-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4c5 3 7.5 8 7 14l-3.5 3.5h-7L9 18c-.5-6 2-11 7-14z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="13" r="2.6" fill="currentColor"/><path d="M12.5 21.5 10 27l4-2M19.5 21.5 22 27l-4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ch-dot" aria-hidden="true"></span></span>
-                  <strong>שדרוג דף קיים</strong>
-                  <span class="ch-t">יש לי דף נחיתה קיים ואני רוצה לשפר ולשדרג אותו.</span>
-                </span>
-              </label>
-            </div>
-            <span class="err" id="f-service-err" hidden></span>
-          </fieldset>
-
-          <p class="pick-hint" id="pick-hint">בחרו שירות, ונמשיך משם.</p>
-
-          <fieldset class="fs track" id="track-new" hidden>
-            <legend><span class="n" aria-hidden="true">3</span>על העסק שלכם</legend>
-            <div class="field"><label for="f-about">ספרו לי קצת על העסק שלכם ומה אתם רוצים להשיג באמצעות דף הנחיתה.</label><textarea id="f-about" name="about_business" disabled required aria-describedby="f-about-err" placeholder="למשל: אני מאמנת כושר אישית, ורוצה שאנשים מהמודעות יקבעו אימון ניסיון"></textarea><span class="err" id="f-about-err" hidden></span></div>
-          </fieldset>
-
-          <fieldset class="fs track" id="track-improve" hidden>
-            <legend><span class="n" aria-hidden="true">3</span>על הדף הקיים</legend>
-            <div class="field"><label for="f-url">קישור לדף הנחיתה הקיים</label><input id="f-url" name="page_url" inputmode="url" dir="ltr" placeholder="mysite.co.il" disabled required aria-describedby="f-url-err"><span class="err" id="f-url-err" hidden></span></div>
-            <div class="field"><label for="f-fix">מה לדעתכם דורש שיפור בדף הנחיתה? <span>(לא חובה)</span></label><textarea id="f-fix" name="needs_improvement" disabled placeholder="למשל: יש כניסות אבל כמעט אין פניות"></textarea></div>
-            <div class="field"><label for="f-goal">מה הייתם רוצים להשיג באמצעות השדרוג? <span>(לא חובה)</span></label><textarea id="f-goal" name="upgrade_goal" disabled placeholder="למשל: יותר פניות מהקמפיין בפייסבוק"></textarea></div>
-          </fieldset>
-
-          <div class="consent">
-            <label class="cbox" for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="f-consent-err"><span class="cb-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-t">קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת בטלפון, בוואטסאפ או באימייל.</span></label>
-            <span class="err" id="f-consent-err" hidden></span>
-          </div>
-          <button class="btn btn-gold send" type="submit"><span class="send-t">שלחו לי פרטים – בואו נתחיל</span><span class="arr" aria-hidden="true">←</span></button>
-          <p class="how" id="cf-notice">הלחיצה פותחת את וואטסאפ עם הודעה מוכנה אליי, וההודעה נשלחת רק כשתלחצו שם על שליחה. האתר עצמו לא שומר את הפרטים. הם משמשים רק לחזרה אליכם, לא לפרסומות. אין חובה למסור אותם, אבל בלי שם, טלפון ובחירת שירות לא אוכל לחזור אליכם. <a href="privacy.html#form">מדיניות הפרטיות</a></p>
-        </div>
-
-        <div class="cf-state" id="cf-sent" hidden>
-          <span class="big-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <h3 tabindex="-1" id="cf-sent-t">הפרטים הגיעו אליי. תודה!</h3>
-          <p id="cf-sent-p">אעבור על מה שכתבתם ואחזור אליכם בהקדם.</p>
-          <a class="btn btn-gold" id="cf-sent-wa" href="https://wa.me/972522010678" target="_blank" rel="noopener" hidden>לא נפתח? פתחו את וואטסאפ</a>
-          <button type="button" class="btn btn-line" id="cf-again">שליחת פנייה נוספת</button>
-        </div>
-        <div class="cf-state fail" id="cf-fail" hidden>
-          <h3 tabindex="-1" id="cf-fail-t">השליחה לא הצליחה</h3>
-          <p>הפרטים לא הגיעו אליי, כנראה בגלל תקלה זמנית. אפשר לנסות שוב, או לשלוח את אותם פרטים בוואטסאפ. ההודעה תישלח רק כשתלחצו שם על שליחה.</p>
-          <div class="fail-btns"><a class="btn btn-gold" id="cf-wa" href="https://wa.me/972522010678" target="_blank" rel="noopener">שליחה בוואטסאפ</a><button type="button" class="btn btn-line" id="cf-retry">לנסות שוב</button></div>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#main" aria-label="איתי חולי, לראש הדף"><span class="mono" aria-hidden="true">א</span><b>איתי חולי</b><small>דפי נחיתה</small></a>
-    <nav class="flinks" aria-label="מסמכים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav>
-    <span class="ficons"><a class="wa" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="ig" href="https://www.instagram.com/itayhuli.official/" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a></span>
-    <p class="copy">© 2026 איתי חולי · דפי נחיתה לעסקים · <span dir="ltr">052-201-0678</span></p>
-  </div>
-</footer>
-<aside aria-label="יצירת קשר מהיר"><a class="fab" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>כתבו לי בוואטסאפ</span></a></aside>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
-<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
-</defs></svg>
-</div>
-<script src="main.js?v=1796842252"></script>
-<script src="lux.js?v=1796842252"></script>
-<script src="motion.js?v=1796842252"></script>
-<script src="site.js?v=1796842252"></script>
+<footer><div class="in"><span>© 2026 איתי חולי · דפי נחיתה לעסקים</span><nav class="flinks" aria-label="מסמכים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav></div></footer>
+<div class="fabs"><a class="fab" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg><use href="#iglogo"/></svg></a><a class="fab" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ"><svg><use href="#walogo"/></svg></a></div>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+<symbol id="walogo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><g transform="translate(11 11) scale(1.0833)"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></g></symbol>
+<symbol id="iglogo" viewBox="0 0 48 48"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></symbol></svg>
+<script src="landing.js?v=1797461000"></script>
+<script src="site.js?v=1797461000"></script>
 </body>
 </html>
