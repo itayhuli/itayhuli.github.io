@@ -1,0 +1,32 @@
+@font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url(fr/frank-ruhl-libre-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:900;font-display:swap;src:url(fr/frank-ruhl-libre-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url(fr/frank-ruhl-libre-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:900;font-display:swap;src:url(fr/frank-ruhl-libre-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+
+.soc{display:flex;gap:10px;align-items:center}
+.logo svg{width:40px;height:40px;display:block;border-radius:12px}
+.logo:last-child svg{border-radius:50%}
+.fabs{position:fixed;left:16px;bottom:16px;display:grid;gap:12px;z-index:9}
+.fab{display:block;width:60px;height:60px;background:none;border-radius:50%;box-shadow:0 8px 20px -6px rgba(0,0,0,.35);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab:first-child{border-radius:14px}
+.fab svg{width:60px;height:60px;display:block}
+.frow{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin-top:22px}
+.frow a{display:flex;align-items:center;gap:9px;font:500 15.5px Rubik,sans-serif}
+.frow svg{width:32px;height:32px}
+.frow a:last-child svg{border-radius:9px}
+.ig .ml{width:24px;height:24px;vertical-align:middle;margin-inline-end:8px;border-radius:7px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 2 · dark luxury */
+/* 3 · elegant serif */
+
+/* 4 · soft and warm */
+
+/* 5 · bold yellow panel */
+@media (min-width:900px){
+    }
+
+/* shared menus keep their own colours */
+.a11y-panel,.cookie,.cdlg,.flinks{--soft:#55585f;--line:#e6e4dd}
+.fabs{bottom:calc(16px + var(--cbh,0px) + env(safe-area-inset-bottom,0px))}
