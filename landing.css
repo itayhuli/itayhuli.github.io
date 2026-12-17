@@ -63,3 +63,19 @@
 .story-card blockquote{margin:24px 0 6px;padding:16px 20px;background:#fffbe6;border-inline-start:5px solid #ffcc00;border-radius:12px;font:700 20px/1.5 Rubik,sans-serif;color:#151515}
 .story-sign{font:800 18px Rubik,sans-serif;color:#151515!important;text-align:end}
 @media(min-width:900px){.story .story-card{padding:48px 56px}}
+/* video offer: free landing page for the first business, with a real 6-day deadline */
+.promo{padding-block:8px 22px}
+.promo-card{background:#fff;border:1px solid #efe3b8;border-top:6px solid #ffcc00;border-radius:24px;padding:26px 20px;box-shadow:0 24px 50px -34px rgba(0,0,0,.3);display:grid;gap:8px}
+.promo-k{margin:0;font:700 15px Rubik,sans-serif;color:#151515;background:#ffcc00;justify-self:start;padding:4px 12px;border-radius:999px}
+.promo h2{margin:6px 0 0;font:800 clamp(24px,5.4vw,34px)/1.25 Rubik,sans-serif;color:#151515}
+.promo-sub{margin:0;font-size:17px;color:#333}
+.timer{margin-top:14px}
+.t-label{margin:0 0 8px;font:600 15px Rubik,sans-serif;color:#151515}
+.t-box{display:flex;gap:8px;direction:rtl}
+.t-box span{flex:1;max-width:84px;background:#151515;color:#fff;border-radius:14px;padding:10px 4px 8px;text-align:center;font:500 13px Rubik,sans-serif}
+.t-box b{display:block;font:800 26px/1.1 Rubik,sans-serif;color:#ffcc00;font-variant-numeric:tabular-nums}
+.t-end{margin:8px 0 0;font-size:14px;color:#55585f}
+html:not(.js) .t-box,html:not(.js) .t-label{display:none}
+.promo .wform{margin-top:14px}
+.promo .wform .fine{text-align:right;font-size:13.5px;color:#55585f}
+@media(min-width:900px){.promo-card{grid-template-columns:1fr 1fr;gap:10px 40px;padding:36px 40px;align-items:start}.promo .wform{margin-top:0;padding-top:0;border-top:0}}
