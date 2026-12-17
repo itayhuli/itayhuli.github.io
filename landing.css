@@ -79,3 +79,12 @@ html:not(.js) .t-box,html:not(.js) .t-label{display:none}
 .promo .wform{margin-top:14px}
 .promo .wform .fine{text-align:right;font-size:13.5px;color:#55585f}
 @media(min-width:900px){.promo-card{grid-template-columns:1fr 1fr;gap:10px 40px;padding:36px 40px;align-items:start}.promo .wform{margin-top:0;padding-top:0;border-top:0}}
+.promo .or{display:flex;align-items:center;gap:10px;margin:4px 0 0;color:#55585f;font:500 14px Rubik,sans-serif}
+.promo .or::before,.promo .or::after{content:"";flex:1;height:1px;background:#e6e4dd}
+.btn.wago{width:100%;background:#25D366;color:#0b1f12;font-weight:700;box-shadow:0 10px 24px -12px rgba(37,211,102,.7)}
+.btn.wago:hover{background:#1fc05b}
+.btn.wago svg{fill:currentColor}
+.promo .fine a{color:inherit;text-decoration:underline}
+.promo .quick{display:grid;gap:10px;margin-top:14px}
+.promo .quick+.wform{margin-top:0;padding-top:4px;border-top:0}
+@media(min-width:900px){.promo .quick{grid-column:2;margin-top:0}.promo .quick+.wform{grid-column:2}.promo-head{grid-row:1/span 2}}
