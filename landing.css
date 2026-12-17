@@ -54,3 +54,12 @@
 .lcons{margin:2px 0}
 @media(min-width:900px){.fields .lcons{grid-column:1/-1;order:5}}
 .ferr.ok{color:#333;font-weight:400}
+
+/* my story */
+.story .story-card{max-width:760px;margin-inline:auto;background:#fff;border:1px solid #efe3b8;border-radius:24px;padding:34px 24px;box-shadow:0 24px 50px -34px rgba(0,0,0,.3);border-top:6px solid #ffcc00}
+.story-k{font:700 14px Rubik,sans-serif;color:#6b6b6b;text-align:center;letter-spacing:.02em}
+.story .story-card h2{margin-top:6px}
+.story-card p{font-size:17.5px;line-height:1.8;color:#2b2b2b;margin-top:16px}
+.story-card blockquote{margin:24px 0 6px;padding:16px 20px;background:#fffbe6;border-inline-start:5px solid #ffcc00;border-radius:12px;font:700 20px/1.5 Rubik,sans-serif;color:#151515}
+.story-sign{font:800 18px Rubik,sans-serif;color:#151515!important;text-align:end}
+@media(min-width:900px){.story .story-card{padding:48px 56px}}
