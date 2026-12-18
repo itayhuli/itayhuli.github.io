@@ -88,3 +88,13 @@ html:not(.js) .t-box,html:not(.js) .t-label{display:none}
 .promo .quick{display:grid;gap:10px;margin-top:14px}
 .promo .quick+.wform{margin-top:0;padding-top:4px;border-top:0}
 @media(min-width:900px){.promo .quick{grid-column:2;margin-top:0}.promo .quick+.wform{grid-column:2}.promo-head{grid-row:1/span 2}}
+/* "what is a landing page" explainer */
+.what .what-card{max-width:860px;margin-inline:auto;background:#fff;border:1px solid #efe3b8;border-top:6px solid #ffcc00;border-radius:24px;padding:30px 22px;box-shadow:0 24px 50px -34px rgba(0,0,0,.3)}
+.what-k{margin:0;text-align:center;font:600 14px Rubik,sans-serif;color:#55585f}
+.what .what-card h2{margin-top:4px}
+.what-p{font-size:17.5px;line-height:1.75;color:#333;margin:14px 0 0}
+.what .what-card h3{font:800 21px Rubik,sans-serif;margin:26px 0 4px;color:#151515}
+.what-list{margin-top:8px}
+.what-list li{line-height:1.6}
+@media(min-width:900px){.what .what-card{padding:40px 48px}.what-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}}
+.what-list{font-size:16.5px}
