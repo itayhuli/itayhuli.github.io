@@ -100,3 +100,10 @@ html:not(.js) .t-box,html:not(.js) .t-label{display:none}
 .what-list{font-size:16.5px}
 .what .bridge{margin-top:18px;padding:16px 20px;background:#fffbe6;border-inline-start:5px solid #ffcc00;border-radius:12px;font-size:17px;line-height:1.7;color:#333}
 .what .bridge b{color:#151515}
+/* my videos: three vertical clips that play on the page */
+.vgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:8px;scrollbar-width:thin}
+.vclip{flex:0 0 68%;max-width:300px;margin:0;scroll-snap-align:start}
+.player.vert{aspect-ratio:9/16}
+.vclip figcaption{margin-top:10px;font:700 16px Rubik,sans-serif;color:#151515}
+.vnote{margin:14px 0 0;text-align:center;font-size:13.5px;color:#55585f}
+@media(min-width:900px){.vgrid{justify-content:center;overflow:visible}.vclip{flex:0 0 calc((100% - 28px)/3);max-width:300px}}

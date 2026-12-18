@@ -1,5 +1,9 @@
 /* landing page: promo video button, the request forms (open WhatsApp) and the offer countdown */
-{const v=document.querySelector('.player video'),b=document.querySelector('.player button');b.addEventListener('click',()=>{v.controls=true;v.play();b.remove()})}
+{/* click-to-play videos; only one plays at a time */
+const all=[...document.querySelectorAll('.player video')];
+document.querySelectorAll('.player').forEach(pl=>{const v=pl.querySelector('video'),b=pl.querySelector('button');
+v.addEventListener('play',()=>all.forEach(o=>{if(o!==v)o.pause()}));
+b.addEventListener('click',()=>{v.controls=true;v.play();b.remove();v.focus()})})}
 {/* open WhatsApp with a ready message; nothing is stored on the site */
 const openWA=(t,msg)=>{const a=document.createElement('a');a.href='https://wa.me/972522010678?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';
 msg.textContent='';msg.classList.add('ok');msg.append('פותחים את וואטסאפ. לא נפתח? ',Object.assign(a.cloneNode(),{textContent:'לחצו כאן'}));a.click()};
