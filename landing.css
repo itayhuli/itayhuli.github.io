@@ -98,3 +98,5 @@ html:not(.js) .t-box,html:not(.js) .t-label{display:none}
 .what-list li{line-height:1.6}
 @media(min-width:900px){.what .what-card{padding:40px 48px}.what-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}}
 .what-list{font-size:16.5px}
+.what .bridge{margin-top:18px;padding:16px 20px;background:#fffbe6;border-inline-start:5px solid #ffcc00;border-radius:12px;font-size:17px;line-height:1.7;color:#333}
+.what .bridge b{color:#151515}
