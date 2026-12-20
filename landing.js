@@ -41,3 +41,6 @@ const els=document.querySelectorAll('.sec>.in, .promo-card, .story-card');
 if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))}}
+{/* "what you get" glass cards rise in when reached */
+const g=document.querySelector('.incl');
+if(g){if('IntersectionObserver' in window){g.classList.add('armed');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){g.classList.add('go');io.disconnect()}}),{threshold:.2});io.observe(g)}else g.classList.add('go')}}
