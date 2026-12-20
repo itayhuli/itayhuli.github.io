@@ -32,3 +32,7 @@ btn.addEventListener('click',()=>set(btn.getAttribute('aria-expanded')!=='true')
 nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('.topbar'))set(false)})}}
+{/* highlight the section currently on screen in the menu */
+const links=[...document.querySelectorAll('#mnav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
+if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
