@@ -36,3 +36,8 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.targ
 const links=[...document.querySelectorAll('#mnav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
 if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
+{/* gentle fade-in of sections while scrolling */
+const els=document.querySelectorAll('.sec>.in, .promo-card, .story-card');
+if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e))}}

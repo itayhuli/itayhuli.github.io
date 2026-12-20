@@ -1,0 +1,72 @@
+/* Calmer, more editorial look: serif headings, flat paper sections,
+   less boxes and shadows, yellow used only as an accent. Loaded last. */
+@font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:900;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+
+:root{--paper:#faf7f1;--ink:#1b1a17;--muted:#5f5b53;--hair:#e9e3d6;--y:#f5c400}
+body{color:var(--ink);background:#fff}
+
+/* headings: a serif, lighter and calmer */
+h1,h2,.promo h2,.svc h3,.story .story-card h2{font-family:'Frank Ruhl Libre',Rubik,serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(40px,8vw,62px);line-height:1.12}
+h2,.sec h2{font-size:clamp(32px,7.4vw,48px);line-height:1.15}
+.promo h2{font-size:clamp(28px,6.4vw,38px)}
+.story .story-card h2{text-align:start}
+.svc h3{font-size:26px}
+.sec>.in>h2:after{display:none}
+.lead,.card .sub{color:var(--muted)}
+
+/* small labels above titles */
+.what-k,.story-k,.svc small{display:inline-flex;align-items:center;gap:10px;font:500 14px Rubik,sans-serif;color:#8a6a00;letter-spacing:.01em}
+.what-k::before,.story-k::before{content:"";width:22px;height:1.5px;background:currentColor}
+.story-k{justify-content:flex-start}
+
+/* hero: plain warm paper instead of the pattern */
+.heroband{background:var(--paper);border-bottom:0}
+
+/* cards: flat, no thick yellow top line, no heavy shadows */
+.promo-card,.what-card,.story .story-card,.check .box{border:1px solid var(--hair)!important;border-top-width:1px!important;box-shadow:none!important;border-radius:20px}
+.promo-card{background:#fff}
+.promo-k{background:transparent;padding:0;color:#8a6a00;font-weight:500}
+.promo-k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin-inline-end:8px;vertical-align:middle}
+.t-box span{background:var(--ink);border-radius:12px}
+.t-box b{color:#ffd84d;font-family:Rubik,sans-serif}
+
+/* what is a landing page: reads like an article */
+.what .what-card{background:transparent;border:0!important;padding-inline:0}
+.what h2,.what .what-k{text-align:start}
+.bridge{background:var(--paper)!important;border:0!important;border-inline-start:3px solid var(--y)!important;border-radius:0 14px 14px 0!important}
+
+/* story: blockquote as a pull quote */
+.story-card blockquote{background:transparent;border-inline-start:3px solid var(--y);border-radius:0;padding:4px 18px;font:700 22px/1.5 'Frank Ruhl Libre',Rubik,serif}
+.story-sign{font-family:'Frank Ruhl Libre',Rubik,serif;font-weight:700;font-size:20px}
+
+/* services: warm paper band instead of the loud yellow block */
+.svcs{background:var(--paper)}
+.svcs .lead{color:var(--muted)}
+.svc{border:1px solid var(--hair);border-radius:20px}
+.svc li:before{width:14px;height:2px;border-radius:0}
+.svcs .svc .btn{background:var(--ink);color:#fff}
+
+/* lists: simple short dashes instead of circles */
+.ticks li:before{width:12px;height:2px;border:0;border-radius:0;background:var(--y);top:.8em}
+.out div{background:var(--paper)}
+
+/* process and faq */
+.st i{background:transparent;border:1.5px solid var(--ink);font:700 20px 'Frank Ruhl Libre',Rubik,serif}
+.faq{background:var(--paper)}
+details{border:1px solid var(--hair)}
+.about{background:#fff}
+
+/* buttons: flatter, less glow */
+.btn{border-radius:14px}
+.btn.dark,.btn.gold{box-shadow:none}
+.btn.dark:hover,.btn.gold:hover{filter:brightness(.97)}
+.btn.wago{box-shadow:none!important}
+
+/* sections gently appear as you scroll */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in-view{opacity:1;transform:none}
+}
