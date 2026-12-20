@@ -25,3 +25,10 @@ if(box){const end=Date.parse(box.dataset.end),q=k=>box.querySelector('[data-t="'
 const tick=()=>{let r=Math.floor((end-Date.now())/1000);if(r<=0){box.remove();clearInterval(id);return}
 q('d').textContent=Math.floor(r/86400);q('h').textContent=pad(Math.floor(r%86400/3600));q('m').textContent=pad(Math.floor(r%3600/60));q('s').textContent=pad(r%60)};
 const id=setInterval(tick,1000);tick()}}
+{/* mobile menu: open/close, close after choosing a section or with Escape */
+const btn=document.querySelector('.menu-btn'),nav=document.getElementById('mnav');
+if(btn&&nav){const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'סגירת התפריט':'פתיחת התפריט')};
+btn.addEventListener('click',()=>set(btn.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('.topbar'))set(false)})}}
