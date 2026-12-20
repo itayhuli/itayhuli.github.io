@@ -108,3 +108,46 @@ details:first-of-type{margin-top:20px}
 .story .story-k::before{display:none}
 .story .story-card h2{text-align:center}
 @media(min-width:900px){.story .story-card{padding:52px 64px 44px!important}.story-ph{width:220px;height:220px}}
+
+/* ===== one flowing page: no boxes, colours blend from section to section ===== */
+/* sections fade into each other instead of hard edges */
+.heroband{background:linear-gradient(var(--base),var(--paper) 30%,var(--paper) 70%,var(--base))}
+.svcs{background:linear-gradient(var(--base),var(--paper) 18%,var(--paper) 82%,var(--base))}
+.faq{background:linear-gradient(var(--base),var(--paper) 25%,var(--paper))}
+.final{background:linear-gradient(var(--paper),#1b1a17 90px)!important}
+.final.sec{padding-top:110px}
+
+/* remove the boxes */
+.promo-card,.what .what-card,.story .story-card,.svc,.check .box,.out div,details{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.promo-card,.story .story-card,.check .box,.svc{padding-inline:0!important}
+.out{gap:0}
+.out div{padding:12px 0!important;border-bottom:1px solid var(--hair)!important}
+.out div:last-child{border-bottom:0!important}
+details{border-bottom:1px solid var(--hair)!important;margin-top:0!important}
+details:first-of-type{border-top:1px solid var(--hair)!important;margin-top:20px!important}
+summary{padding:18px 0}
+details p{padding:0 0 18px}
+.pair{gap:0}
+.svc+.svc{border-top:1px solid var(--hair)!important;margin-top:14px;padding-top:34px!important}
+@media(min-width:900px){.svc+.svc{border-top:0!important;border-inline-start:1px solid var(--hair)!important;margin-top:0;padding-top:26px!important;padding-inline-start:40px!important}.svc:first-child{padding-inline-end:40px!important}}
+.bridge{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;text-align:center;font-size:17px}
+.bridge b{display:block;font:700 22px/1.35 'Frank Ruhl Libre',Rubik,serif;margin-bottom:6px}
+.wform{border-top:1px solid var(--hair)}
+
+/* centered, tidy headings with a small ornament, like a printed page */
+.sec h2,.promo h2,.story .story-card h2{text-align:center!important;margin-inline:auto!important}
+.sec>.in>.lead,.promo-sub,.what-p{text-align:center;margin-inline:auto}
+.what-k,.story-k,.promo-k{display:flex!important;justify-content:center;text-align:center}
+.what-k::before,.story-k::before{display:none}
+.sec>.in>h2::after,.what-card h2::after,.story .story-card h2::after,.promo h2::after{content:"";display:block;width:120px;height:9px;margin:14px auto 0;background:radial-gradient(circle,var(--y) 3.5px,transparent 4.5px) center/9px 9px no-repeat,linear-gradient(var(--hair),var(--hair)) center/100% 1px no-repeat}
+.what h3,.cols h3,.svc h3,.svc small{text-align:center;display:block}
+.promo-card{text-align:center}
+.promo .timer .t-box{justify-content:center}
+.t-label,.t-end{text-align:center}
+.hero .card{text-align:center}
+.hero .card .sub{margin-inline:auto}
+.trust{justify-content:center}
+@media(min-width:900px){.hero .card{text-align:start}.hero .card .sub{margin-inline:0}.trust{justify-content:flex-start}.promo-card{text-align:start}.promo h2,.promo .promo-k{text-align:start!important;justify-content:flex-start}.promo h2::after{margin-inline:0}.promo .timer .t-box{justify-content:flex-start}.t-label,.t-end{text-align:start}}
+.promo-k{justify-self:center!important}
+@media(min-width:900px){.promo-k{justify-self:start!important}}
+.cols h3{text-align:start}
