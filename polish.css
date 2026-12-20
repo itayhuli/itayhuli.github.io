@@ -70,3 +70,15 @@ details{border:1px solid var(--hair)}
   .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .js .rv.in-view{opacity:1;transform:none}
 }
+
+/* light yellow everywhere: soft cream base, slightly deeper yellow bands, white cards */
+:root{--base:#fffcf0}
+body{background:var(--base)}
+.topbar{background:rgba(255,252,240,.95);border-bottom-color:var(--hair)}
+.topbar nav.links{background:var(--base)}
+@media(min-width:900px){.topbar nav.links{background:transparent}}
+.about,.what,.process,.story,.check,footer{background:var(--base)}
+footer{border-top-color:var(--hair)}
+.menu-btn{background:#fff3c9}
+.menu-btn:hover{background:#ffeeb3}
+.fl input,.fields input:not([type=checkbox]){background:#fffdf6}
