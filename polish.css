@@ -4,7 +4,7 @@
 @font-face{font-family:'Frank Ruhl Libre';font-weight:900;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Frank Ruhl Libre';font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 
-:root{--paper:#faf7f1;--ink:#1b1a17;--muted:#5f5b53;--hair:#e9e3d6;--y:#f5c400}
+:root{--paper:#fff7dc;--ink:#1b1a17;--muted:#5f5b53;--hair:#f0e3b6;--y:#f5c400}
 body{color:var(--ink);background:#fff}
 
 /* headings: a serif, lighter and calmer */
