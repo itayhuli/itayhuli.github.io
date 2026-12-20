@@ -103,7 +103,7 @@ bar.setAttribute('aria-label', 'הודעת עוגיות');
 bar.innerHTML = needsConsent
   ? '<p><strong>עוגיות.</strong> אנחנו משתמשים בעוגיות חיוניות כדי שהאתר יעבוד. בעוגיות נוספות, למדידה או לפרסום, נשתמש רק אם תאשרו. אפשר לשנות את הבחירה בכל עת. <a href="cookies.html">מדיניות העוגיות</a></p>' +
     '<div class="cbtns"><button type="button" data-c="all">אישור הכול</button><button type="button" data-c="none">דחייה</button><button type="button" data-c="prefs">הגדרות</button></div>'
-  : '<p><strong>עוגיות ופרטיות.</strong> האתר לא משתמש בעוגיות ולא בכלי מעקב, מדידה או פרסום. נשמרות במכשיר שלכם רק הגדרות הנגישות שבחרתם וסגירת ההודעה הזו. <a href="cookies.html">מדיניות העוגיות</a></p>' +
+  : '<p><strong>עוגיות ופרטיות.</strong> האתר לא משתמש בעוגיות ולא בכלי מעקב או פרסום. הכניסות נספרות ב־GoatCounter, בלי עוגיות ובלי לזהות אתכם. נשמרות במכשיר שלכם רק הגדרות הנגישות שבחרתם וסגירת ההודעה הזו. <a href="cookies.html">מדיניות העוגיות</a></p>' +
     '<div class="cbtns"><button type="button" data-c="ok">הבנתי</button></div>';
 bar.hidden = !!consent;
 
@@ -112,7 +112,7 @@ dlg.className = 'cdlg';
 dlg.setAttribute('aria-labelledby', 'cdlg-t');
 const catRow = c => used(c)
   ? '<label class="crow"><input type="checkbox" data-cat="' + c + '"><span><strong>' + CATS[c][0] + '</strong>' + CATS[c][1] + '<small>' + TOOLS.filter(t => t.category === c).map(t => t.name).join(', ') + '</small></span></label>'
-  : '<div class="crow off"><span><strong>' + CATS[c][0] + '</strong>לא בשימוש באתר כרגע.</span></div>';
+  : '<div class="crow off"><span><strong>' + CATS[c][0] + '</strong>' + (c === 'analytics' ? 'ספירת כניסות בלי עוגיות (GoatCounter). לא שומרת דבר במכשיר שלכם ולא מזהה אתכם.' : 'לא בשימוש באתר כרגע.') + '</span></div>';
 dlg.innerHTML =
   '<h2 id="cdlg-t">הגדרות עוגיות</h2>' +
   '<div class="crow on"><span><strong>חיוניות</strong>שמירת הגדרות הנגישות והבחירה שלכם בהודעה הזו. נשמרות רק במכשיר שלכם ותמיד פעילות.</span></div>' +
