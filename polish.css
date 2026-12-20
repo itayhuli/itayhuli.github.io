@@ -151,3 +151,15 @@ details p{padding:0 0 18px}
 .promo-k{justify-self:center!important}
 @media(min-width:900px){.promo-k{justify-self:start!important}}
 .cols h3{text-align:start}
+
+/* closing section: a soft fade into deeper yellow instead of black */
+.final{background:linear-gradient(var(--paper),#ffe58a 45%,#f7cf3d)!important;color:var(--ink)!important}
+.final.sec{padding-top:90px}
+.final h2{color:var(--ink)!important}
+.final h2::after{background:radial-gradient(circle,#fff 3.5px,transparent 4.5px) center/9px 9px no-repeat,linear-gradient(rgba(27,26,23,.25),rgba(27,26,23,.25)) center/100% 1px no-repeat!important}
+.final .lead{color:#3d3420!important}
+.final .btn{background:var(--ink)!important;color:#fff!important}
+.final .btn .wa{color:#25d366!important}
+.final .ph,.final a{color:var(--ink)!important}
+footer{background:#f7cf3d!important;border-top:1px solid rgba(27,26,23,.12)!important;color:#3d3420}
+footer a{color:var(--ink)}
