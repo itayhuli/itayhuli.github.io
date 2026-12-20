@@ -106,3 +106,20 @@ html:not(.js) .t-box,html:not(.js) .t-label{display:none}
 .vclip figcaption{margin-top:10px;font:700 16px Rubik,sans-serif;color:#151515}
 .vnote{margin:14px 0 0;text-align:center;font-size:13.5px;color:#55585f}
 @media(min-width:900px){.vgrid{justify-content:center;overflow:visible}.vclip{flex:0 0 calc((100% - 28px)/3);max-width:300px}}
+/* sticky header with a menu that jumps to each section */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid #efece3}
+.topbar .top{padding-block:12px;position:relative}
+section[id],div[id="top"]{scroll-margin-top:84px}
+.menu-btn{display:grid;align-content:center;gap:5px;width:48px;height:48px;padding:0 12px;border:1.5px solid #151515;border-radius:14px;background:#fff;cursor:pointer;order:9}
+.menu-btn span{display:block;height:2.5px;border-radius:2px;background:#151515;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:3px solid #ffcc00;outline-offset:2px}
+@media(max-width:899px){
+  nav.links.open{display:grid;position:absolute;top:100%;inset-inline:0;margin-inline:max(12px,2vw);gap:0;padding:8px;background:#fff;border:1px solid #efe3b8;border-top:5px solid #ffcc00;border-radius:0 0 18px 18px;box-shadow:0 24px 40px -20px rgba(0,0,0,.35)}
+  nav.links.open a{display:block;padding:14px 16px;font:600 17px Rubik,sans-serif;color:#151515}
+  nav.links.open a:hover,nav.links.open a:focus-visible{background:#fffbe6}
+  nav.links.open a+a{border-top:1px solid #f2efe6}
+}
+@media(min-width:900px){.menu-btn{display:none}nav.links{gap:22px}nav.links a:hover{color:#151515;text-decoration:underline;text-decoration-color:#ffcc00;text-decoration-thickness:3px;text-underline-offset:6px}}
