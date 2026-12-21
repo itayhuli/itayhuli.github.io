@@ -269,8 +269,8 @@ footer a{color:var(--ink)}
 .st2-body{text-align:start;margin-top:26px}
 .st2-body p{font-size:clamp(17px,1.9vw,18.5px);line-height:1.85;color:#35322b;margin:0 0 18px}
 .st2-first{font:700 clamp(20px,2.6vw,23px)/1.6 'Frank Ruhl Libre',Rubik,serif!important;color:var(--ink)!important;text-align:center}
-.st2-q{position:relative;margin:34px 0;padding:34px 10px 26px;text-align:center;border:0;border-block:1px solid #ecd98f}
-.st2-q:before{content:"”";position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--base);font:700 64px/1.15 'Frank Ruhl Libre',serif;color:var(--y)}
+.st2-q{position:relative;margin:34px 0;padding:26px 10px;text-align:center;border:0;border-block:1px solid #ecd98f}
+.st2-q:before{display:none;content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--base);font:700 64px/1.15 'Frank Ruhl Libre',serif;color:var(--y)}
 .st2-q p{font:700 clamp(23px,3.4vw,30px)/1.45 'Frank Ruhl Libre',Rubik,serif!important;color:var(--ink)!important;margin:0!important}
 .st2-sign{text-align:center!important;font:700 24px 'Frank Ruhl Libre',serif!important;color:var(--ink)!important;margin-top:28px!important}
 .st2-sign svg{display:block;width:150px;height:14px;margin:2px auto 0;fill:none;stroke:var(--y);stroke-width:3;stroke-linecap:round}
