@@ -1,4 +1,4 @@
-/* landing page: promo video button, the request forms (open WhatsApp) and the offer countdown */
+/* landing page: promo video button and the request forms (open WhatsApp) */
 {/* click-to-play videos; only one plays at a time */
 const all=[...document.querySelectorAll('.player video')];
 document.querySelectorAll('.player').forEach(pl=>{const v=pl.querySelector('video'),b=pl.querySelector('button');
@@ -19,12 +19,6 @@ if(needOk(el('consent'),err))return;
 openWA(w.dataset.intro+'\nשם: '+val('name')+'\nהעסק: '+val('biz')+(val('url')?'\nקישור: '+val('url'):'')+OK,err)});
 w.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))bad(e.target,false)})});
 }
-{/* countdown to a fixed end date; when it passes, the whole offer is removed from the page */
-const box=document.getElementById('free');
-if(box){const end=Date.parse(box.dataset.end),q=k=>box.querySelector('[data-t="'+k+'"]'),pad=n=>String(n).padStart(2,'0');
-const tick=()=>{let r=Math.floor((end-Date.now())/1000);if(r<=0){box.remove();clearInterval(id);return}
-q('d').textContent=Math.floor(r/86400);q('h').textContent=pad(Math.floor(r%86400/3600));q('m').textContent=pad(Math.floor(r%3600/60));q('s').textContent=pad(r%60)};
-const id=setInterval(tick,1000);tick()}}
 {/* mobile menu: open/close, close after choosing a section or with Escape */
 const btn=document.querySelector('.menu-btn'),nav=document.getElementById('mnav');
 if(btn&&nav){const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'סגירת התפריט':'פתיחת התפריט')};
