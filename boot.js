@@ -5,7 +5,7 @@
   var d = document.documentElement;
   d.classList.add('js');
   /* clickjacking guard: on the real site, refuse to run inside another site's frame */
-  try { if (/(^|\.)itayhuli\.(co\.il|github\.io)$/.test(location.hostname) && window.top !== window.self) window.top.location = window.self.location.href; } catch (e) { d.style.display = 'none'; }
+  try { if (location.hostname === 'itayhuli.github.io' && window.top !== window.self) window.top.location = window.self.location.href; } catch (e) { d.style.display = 'none'; }
   try {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var a11y = JSON.parse(localStorage.getItem('a11y') || '{}') || {};
