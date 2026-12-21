@@ -207,3 +207,6 @@ footer a{color:var(--ink)}
   .rv.in-view .steps .st:nth-child(2):before{transition-delay:1s}
   .rv.in-view .steps .st:nth-child(3):before{transition-delay:1.6s}
 }
+.steps .st{gap:20px;padding-block:20px}
+.steps .st h3{font-family:'Frank Ruhl Libre',serif;font-size:clamp(21px,2.4vw,24px);margin:6px 0 6px}
+.steps .st p{font-size:clamp(17px,1.9vw,18.5px);line-height:1.75;color:#4a463e;max-width:560px}
