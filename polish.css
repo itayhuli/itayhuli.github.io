@@ -452,10 +452,3 @@ footer,footer a,footer button,footer span{font-size:15px}
 .qa-b b{display:block;font:700 14.5px Heebo,sans-serif;color:#8a6a00;margin-bottom:2px}
 .qa-b p{margin:0;font-size:17px;line-height:1.7;color:#3f3b34}
 @media(prefers-reduced-motion:no-preference){.fx-on .qa-it.fx{transition-delay:calc(var(--i,0)*.1s)}}
-/* story photo: Itay cut out, standing in a soft yellow arch, head rising above it */
-.st2-cut{position:relative;width:230px;height:350px;margin:0 auto 30px}
-.st2-arch{position:absolute;inset:auto 0 0 0;height:280px;border-radius:115px 115px 28px 28px;background:radial-gradient(160px 140px at 50% 30%,#fff7d6,transparent 75%),linear-gradient(170deg,#ffe9a0,#ffd75a 55%,#f7c531);box-shadow:0 30px 50px -30px rgba(150,110,0,.55),inset 0 0 0 6px rgba(255,255,255,.55)}
-.st2-arch:after{content:"";position:absolute;inset:-14px;border-radius:129px 129px 40px 40px;border:1.5px solid rgba(214,174,40,.45)}
-.st2-cut img{position:absolute;left:50%;bottom:0;height:345px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 14px 16px rgba(90,60,0,.25));border-radius:0 0 28px 28px}
-@media(min-width:900px){.st2-cut{width:250px;height:380px}.st2-arch{height:300px;border-radius:125px 125px 30px 30px}.st2-arch:after{border-radius:139px 139px 42px 42px}.st2-cut img{height:375px}}
-@media(prefers-reduced-motion:no-preference){.fx-on .st2-cut.fx img{transform:translate(-50%,24px);opacity:0;transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .9s}.fx-on .st2-cut.fx.on img{transform:translateX(-50%);opacity:1}}
