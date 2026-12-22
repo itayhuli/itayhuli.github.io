@@ -409,3 +409,34 @@ body{background:
 .why .wcirc{background:rgba(255,255,255,.75)}
 /* testimonials: separate screenshots straight on the page */
 .tst .shot{background:#0d0f12}
+/* readability: nothing important below ~15px */
+.kick{font-size:15.5px}
+.brand span{font-size:14px}
+.trust span{font-size:15.5px}
+.flow span,.wl .flow p{font-size:16.5px}
+.svc small{font-size:15.5px}
+.wform label>span,.wform .fl>span{font-size:16px}
+.wform em{font-size:15px}
+.wform .consent,.wform .consent span,.wform label.ck span{font-size:15.5px}
+.gc p{font-size:16.5px}
+.fine,.tst .tst-note{font-size:15px}
+.chat-hint{font-size:14.5px}
+.cfrom{font-size:13px}
+.chat .cq{font-size:17px}
+.chat .cb p{font-size:17px;line-height:1.7}
+.final .ph{font-size:17px}
+footer,footer a,footer button,footer span{font-size:15px}
+/* free check: clearer and calmer */
+.check .box{text-align:center}
+.check .box h2{text-align:center!important;margin-inline:auto!important}
+.check .box .lead{margin-inline:auto;text-align:center;font-size:clamp(18px,2.1vw,20px)}
+.check .cols{gap:30px;text-align:start;max-width:960px;margin-inline:auto;width:100%}
+.check .cols h3{font:700 clamp(21px,2.4vw,24px)/1.3 'Frank Ruhl Libre',Rubik,serif;margin-bottom:14px;text-align:start}
+.check .ticks{gap:12px;font-size:17.5px;color:#2c2a25}
+.check .ticks li{padding-inline-start:34px;line-height:1.6}
+.check .ticks li:before{width:22px;height:22px;border-radius:50%;top:.15em;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b88a00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 1.5px #f0d36a}
+.check .out div{font-size:17px!important;color:#3f3b34!important;padding:14px 0!important;line-height:1.6}
+.check .out b{font:700 19px/1.35 'Frank Ruhl Libre',Rubik,serif;color:var(--ink);margin-bottom:2px}
+.check .box>div:last-child{display:flex;flex-direction:column;align-items:center;gap:12px}
+.check .box>div:last-child .fine{max-width:620px;text-align:center}
+.wform .cbox,.wform .cbox span{font-size:15.5px;line-height:1.6}
