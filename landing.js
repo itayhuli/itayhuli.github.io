@@ -38,12 +38,6 @@ const fx=document.querySelectorAll('.fx');
 if(fx.length&&'IntersectionObserver' in window){document.documentElement.classList.add('fx-on');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 fx.forEach(e=>io.observe(e))}}
-{/* FAQ chat: tap a question, see "typing", then the answer */
-const chat=document.querySelector('.chat');
-if(chat){chat.classList.add('js');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-chat.querySelectorAll('.cq').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement,open=!li.classList.contains('open');
-li.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));clearTimeout(li._t);
-if(open&&!rm){li.classList.add('typingnow');li._t=setTimeout(()=>li.classList.remove('typingnow'),650)}else li.classList.remove('typingnow')}))}}
 {/* thin progress bar at the top shows how far down the page you are */
 const bar=document.createElement('div');bar.className='readbar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 let t=0;const up=()=>{t=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};
