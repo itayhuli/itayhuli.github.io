@@ -561,3 +561,10 @@ html body{background:radial-gradient(800px 500px at 75% 0,rgba(255,235,180,.35),
 @keyframes bubIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 @keyframes twinkle{0%,100%{opacity:.5;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+.proof{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;margin:22px auto 0;padding:10px 20px 10px 16px;border-radius:999px;background:rgba(255,252,243,.85);border:1px solid #e3cc96;box-shadow:0 14px 30px -20px rgba(120,85,25,.55);font:500 17px/1.5 Heebo,sans-serif;color:#2a1f0e}
+.proof svg{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#e9cf94,#c9a15a);padding:5px;fill:none;stroke:#2a1f0e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.proof b{color:#1b1a17}
+@media(max-width:599px){.proof{border-radius:20px;text-align:start;font-size:16px}}
+/* final choice: champagne at the top, fading to cream */
+html body{background:radial-gradient(800px 500px at 78% 0,rgba(255,248,228,.55),transparent 70%),linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
+.topbar,.topbar nav.links{background:rgba(252,246,232,.88)!important}
