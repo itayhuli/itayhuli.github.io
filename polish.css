@@ -519,18 +519,6 @@ html body{background:
 .hquote span:not(.qm){font:600 16px/1.5 Heebo,sans-serif}
 .hquote b{font:700 14.5px Heebo,sans-serif;color:#7a5200;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:899px){.hero .card{text-align:center}.hbadge,.hquote{margin-inline:auto}.hquote{justify-content:center}}
-/* page light: deep honey at the top, fading slowly to soft cream at the bottom */
-html body{background:
- radial-gradient(900px 620px at 80% 0,rgba(255,236,170,.45),transparent 70%),
- radial-gradient(700px 520px at 12% 6%,rgba(255,200,90,.35),transparent 70%),
- radial-gradient(900px 800px at 92% 40%,rgba(255,226,140,.30),transparent 70%),
- radial-gradient(800px 700px at 8% 62%,rgba(255,232,170,.25),transparent 70%),
- linear-gradient(180deg,#e7a81c 0,#efb93a 600px,#f7cf66 1100px,#fde39a 1800px,#ffefc4 2800px,#fff6dc 4200px,#fffaec 6500px,#fffcf3 100%)!important}
-.topbar,.topbar nav.links{background:rgba(255,246,220,.82)!important}
-.hero .card .sub,.trust span{color:#2c2416!important}
-.hero .alt,.hero .alt b{color:#1b1a17!important}
-.hero .trust span:before{background:#7a5200!important}
-.hbadge{background:rgba(255,250,235,.85)}
 html body .hero .btn{background:linear-gradient(180deg,#2a2418,#14110b)!important;color:#fff7e0!important;box-shadow:0 14px 30px -14px rgba(60,40,0,.8),inset 0 1px 0 rgba(255,255,255,.12)!important}
 html body .hero .btn *{color:#fff7e0!important}
 html body .hero .btn .wa,html body .hero .btn svg{color:#25d366!important;fill:currentColor}
