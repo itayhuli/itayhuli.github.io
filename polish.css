@@ -456,7 +456,7 @@ footer,footer a,footer button,footer span{font-size:15px}
 .c2-out img{flex:0 0 36px;width:36px;height:36px;border-radius:50%;object-fit:cover}
 .c2-ab{background:#fff;border-radius:18px 18px 6px 18px;padding:10px 14px 6px;box-shadow:0 4px 12px -8px rgba(60,45,0,.35)}
 .c2-ab p{margin:0;font-size:17px;line-height:1.7;color:#3f3b34}
-.c2-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:12.5px;color:#7a7160;margin-top:2px;direction:ltr}
+.c2-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:13px;color:#5f5848;margin-top:2px;direction:ltr}
 .c2-tk{width:17px;height:11px;fill:none;stroke:#3497f9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.fx-on .c2-row.fx{transition-delay:.05s}}
