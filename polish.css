@@ -348,3 +348,13 @@ footer a{color:var(--ink)}
 .tst-list li{display:flex;flex-direction:column}
 .tst-list li.short blockquote{flex:1;display:flex;align-items:center}
 .tst-list li.short p{font:700 clamp(22px,2.6vw,27px)/1.45 'Frank Ruhl Libre',Rubik,serif}
+/* about without media */
+@media(min-width:900px){.ab-grid.solo{display:block}.ab-grid.solo .ab-txt,.ab-grid.solo .ab-txt .kick{text-align:center;justify-content:center}.ab .ab-grid.solo .ab-txt h2{text-align:center!important;margin-inline:auto!important}.ab .ab-grid.solo .ab-txt h2:after{margin-inline:auto!important}.ab-grid.solo .ab-lead{margin-inline:auto}}
+/* testimonials as real screenshots */
+.tst-shots{display:grid;gap:18px;max-width:880px;margin:28px auto 0}
+.shot-col{display:grid;gap:18px;align-content:start}
+.shot{margin:0;background:#0d0f12;padding:8px;border-radius:24px;box-shadow:0 24px 44px -26px rgba(40,30,0,.55),0 0 0 1px rgba(0,0,0,.06)}
+.shot img{display:block;width:100%;height:auto;border-radius:17px}
+@media(min-width:760px){.tst-shots{grid-template-columns:1fr 1fr;gap:26px;align-items:start}.shot-col{gap:26px;padding-top:46px}.shot.s1{transform:rotate(-1.2deg)}.shot.s2{transform:rotate(1deg)}.shot.s3{transform:rotate(-.6deg)}
+ .fx-on .shot.s1.fx.on{transform:rotate(-1.2deg)}.fx-on .shot.s2.fx.on{transform:rotate(1deg)}.fx-on .shot.s3.fx.on{transform:rotate(-.6deg)}}
+@media(prefers-reduced-motion:no-preference){.fx-on .shot.fx{transition-delay:calc(var(--i,0)*.12s)}}
