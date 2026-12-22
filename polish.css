@@ -499,3 +499,38 @@ html body{background:
 /* cards: thin warm border and a touch more depth */
 .gc,.wform,.svc{box-shadow:0 26px 50px -36px rgba(150,100,0,.55)!important}
 .readbar{background:#f2b705}
+/* hero extras: soft rings behind the photo, feature chips, badge, a real client quote */
+.hero .stage{position:relative;isolation:isolate}
+.hring{position:absolute;left:50%;top:44%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
+.hring.r1{width:min(78vw,300px);aspect-ratio:1;background:radial-gradient(circle,rgba(255,210,60,.55),rgba(255,210,60,.12) 55%,transparent 70%)}
+.hring.r2{width:min(92vw,360px);aspect-ratio:1;border:1.5px solid rgba(200,140,0,.28);box-shadow:inset 0 0 0 18px rgba(255,236,170,.25)}
+.hchip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid #f0d98a;border-radius:999px;padding:7px 13px 7px 11px;font:600 14.5px Heebo,sans-serif;color:#2a2008;box-shadow:0 12px 26px -14px rgba(140,95,0,.55);white-space:nowrap}
+.hchip svg{width:17px;height:17px;fill:none;stroke:#b07d00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hchip.k1{top:14%;right:-2%}.hchip.k2{top:50%;left:-4%}.hchip.k3{bottom:14%;right:0}
+@media(max-width:899px){.hchip{font-size:13.5px;padding:6px 11px 6px 9px}.hchip.k1{right:2%}.hchip.k2{left:1%}.hchip.k3{right:4%}}
+@media(min-width:900px){.hring.r1{width:min(36vw,440px)}.hring.r2{width:min(42vw,520px)}.hchip.k1{right:4%}.hchip.k2{left:2%}.hchip.k3{right:8%}}
+@media(prefers-reduced-motion:no-preference){.hchip{animation:chipIn .7s cubic-bezier(.2,.75,.2,1) both,chipFloat 6s ease-in-out infinite}.hchip.k1{animation-delay:.5s,1.2s}.hchip.k2{animation-delay:.7s,2.2s}.hchip.k3{animation-delay:.9s,3.2s}}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hbadge{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;background:rgba(255,255,255,.75);border:1px solid #f0d98a;border-radius:999px;padding:6px 14px;font:600 15px Heebo,sans-serif;color:#5a3d00}
+.hbadge .dot{width:8px;height:8px;border-radius:50%;background:#2fbf63;box-shadow:0 0 0 4px rgba(47,191,99,.18)}
+.hquote{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:18px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.65);border:1px solid #f0d98a;text-decoration:none;color:#2a2008;max-width:460px}
+.hquote .qm{font:700 34px/0.6 'Frank Ruhl Libre',serif;color:#d39b00;margin-top:8px}
+.hquote span:not(.qm){font:600 16px/1.5 Heebo,sans-serif}
+.hquote b{font:700 14.5px Heebo,sans-serif;color:#7a5200;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:899px){.hero .card{text-align:center}.hbadge,.hquote{margin-inline:auto}.hquote{justify-content:center}}
+/* page light: deep honey at the top, fading slowly to soft cream at the bottom */
+html body{background:
+ radial-gradient(900px 620px at 80% 0,rgba(255,236,170,.45),transparent 70%),
+ radial-gradient(700px 520px at 12% 6%,rgba(255,200,90,.35),transparent 70%),
+ radial-gradient(900px 800px at 92% 40%,rgba(255,226,140,.30),transparent 70%),
+ radial-gradient(800px 700px at 8% 62%,rgba(255,232,170,.25),transparent 70%),
+ linear-gradient(180deg,#e7a81c 0,#efb93a 600px,#f7cf66 1100px,#fde39a 1800px,#ffefc4 2800px,#fff6dc 4200px,#fffaec 6500px,#fffcf3 100%)!important}
+.topbar,.topbar nav.links{background:rgba(255,246,220,.82)!important}
+.hero .card .sub,.trust span{color:#2c2416!important}
+.hero .alt,.hero .alt b{color:#1b1a17!important}
+.hero .trust span:before{background:#7a5200!important}
+.hbadge{background:rgba(255,250,235,.85)}
+html body .hero .btn{background:linear-gradient(180deg,#2a2418,#14110b)!important;color:#fff7e0!important;box-shadow:0 14px 30px -14px rgba(60,40,0,.8),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html body .hero .btn *{color:#fff7e0!important}
+html body .hero .btn .wa,html body .hero .btn svg{color:#25d366!important;fill:currentColor}
