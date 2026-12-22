@@ -358,3 +358,27 @@ footer a{color:var(--ink)}
 @media(min-width:760px){.tst-shots{grid-template-columns:1fr 1fr;gap:26px;align-items:start}.shot-col{gap:26px;padding-top:46px}.shot.s1{transform:rotate(-1.2deg)}.shot.s2{transform:rotate(1deg)}.shot.s3{transform:rotate(-.6deg)}
  .fx-on .shot.s1.fx.on{transform:rotate(-1.2deg)}.fx-on .shot.s2.fx.on{transform:rotate(1deg)}.fx-on .shot.s3.fx.on{transform:rotate(-.6deg)}}
 @media(prefers-reduced-motion:no-preference){.fx-on .shot.fx{transition-delay:calc(var(--i,0)*.12s)}}
+/* clarity pass: darker, larger body text; simpler card grid on phones */
+:root{--muted:#3f3b34;--g:#3f3b34}
+.lead,.card .sub,.wl-sub,.svc p,.st p{color:#3f3b34!important}
+.hero .card .sub{font-size:clamp(18px,2.1vw,20px);line-height:1.7}
+.sec>.in>.lead,.wl-sub{font-size:clamp(17.5px,2vw,19px);line-height:1.75}
+.svc p{font-size:17px;line-height:1.75}
+.why li div>span{color:#3f3b34;font-size:16.5px}
+.why b{font-size:19px}
+.wl-note{color:#3f3b34;font-size:16.5px}
+.fine,.tst .tst-note{color:#55524a}
+.trust span{color:#2c2a25;font-weight:500}
+.gc p{color:#3f3b34;font-size:15.5px;line-height:1.65}
+.gc h4{font-size:19px}
+@media(max-width:759px){.gcards{grid-template-columns:1fr;gap:12px}.gc{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}.gc .gi{grid-row:span 2;margin:2px 0 0}.gc h4{margin-top:0}}
+/* reading progress bar */
+.readbar{position:fixed;inset:0 0 auto 0;height:3px;background:var(--y);transform-origin:right;transform:scaleX(0);z-index:60;pointer-events:none}
+/* hero: gentle entrance, line by line */
+@media(prefers-reduced-motion:no-preference){
+  .js .hero .card>*{animation:heroIn .8s cubic-bezier(.2,.75,.2,1) both}
+  .js .hero .card>:nth-child(1){animation-delay:.05s}.js .hero .card>:nth-child(2){animation-delay:.2s}.js .hero .card>:nth-child(3){animation-delay:.35s}.js .hero .card>:nth-child(4){animation-delay:.45s}.js .hero .card>:nth-child(5){animation-delay:.55s}
+  .js .hero .stage{animation:heroImg 1s ease both}
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes heroImg{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
