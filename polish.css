@@ -499,8 +499,3 @@ html body{background:
 /* cards: thin warm border and a touch more depth */
 .gc,.wform,.svc{box-shadow:0 26px 50px -36px rgba(150,100,0,.55)!important}
 .readbar{background:#f2b705}
-/* hero photo: portrait inside an arch, thin yellow outline and soft glow */
-.hero .stage .me.arch{position:relative;z-index:1;left:auto;right:auto;bottom:auto;top:auto;transform:none;margin:0 auto;display:block;-webkit-mask-image:none;mask-image:none;width:min(66vw,260px);height:auto;aspect-ratio:600/770;object-fit:cover;border-radius:999px 999px 30px 30px;border:6px solid #fff;box-shadow:0 0 0 1.5px #f2c94c,0 30px 60px -30px rgba(150,100,0,.55),0 0 70px -10px rgba(255,200,40,.45)}
-.hero .stage:before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:min(80vw,320px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-46%);background:radial-gradient(circle,rgba(255,214,70,.55),rgba(255,214,70,0) 68%)}
-.hero .stage:after{content:"";position:absolute;z-index:0;left:50%;top:50%;width:min(78vw,300px);height:calc(min(66vw,260px)*1.283 + 40px);transform:translate(-50%,-50%);border-radius:999px 999px 40px 40px;border:1.5px solid rgba(200,140,0,.35);pointer-events:none}
-@media(min-width:900px){.hero .stage .me.arch{width:min(28vw,350px)}.hero .stage:before{width:min(40vw,480px)}.hero .stage:after{width:calc(min(28vw,350px) + 44px);height:calc(min(28vw,350px)*1.283 + 44px)}}
