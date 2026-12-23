@@ -568,3 +568,9 @@ html body{background:radial-gradient(800px 500px at 75% 0,rgba(255,235,180,.35),
 /* final choice: champagne at the top, fading to cream */
 html body{background:radial-gradient(800px 500px at 78% 0,rgba(255,248,228,.55),transparent 70%),linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
 .topbar,.topbar nav.links{background:rgba(252,246,232,.88)!important}
+/* about: studio photo beside the text, edges fading into the page */
+.ab-photo{display:grid;gap:26px;align-items:center;max-width:1040px;margin-inline:auto}
+.ab-ph{margin:0 auto;width:min(78vw,340px);border-radius:28px;overflow:hidden;box-shadow:0 34px 60px -36px rgba(120,85,25,.55);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.ab-ph img{display:block;width:100%;height:auto}
+@media(min-width:900px){.ab-photo{grid-template-columns:.85fr 1.15fr;gap:60px}.ab-ph{width:100%;max-width:400px}.ab-photo .ab-txt,.ab-photo .ab-txt .kick{text-align:start;justify-content:flex-start}.ab .ab-photo .ab-txt h2{text-align:start!important;margin-inline:0!important}.ab .ab-photo .ab-lead{margin-inline:0}}
+@media(prefers-reduced-motion:no-preference){.fx-on .ab-ph.fx{transform:translateY(18px) scale(.98)}.fx-on .ab-ph.fx.on{transform:none}}
