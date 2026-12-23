@@ -568,3 +568,9 @@ html body{background:radial-gradient(800px 500px at 75% 0,rgba(255,235,180,.35),
 /* final choice: champagne at the top, fading to cream */
 html body{background:radial-gradient(800px 500px at 78% 0,rgba(255,248,228,.55),transparent 70%),linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
 .topbar,.topbar nav.links{background:rgba(252,246,232,.88)!important}
+/* real, not "AI": no sparkles, no glowing rings, no light blobs */
+.final:before,.final:after{display:none!important}
+.st2-ph{box-shadow:0 0 0 6px #fff,0 0 0 7px #e3cc96,0 18px 36px -22px rgba(90,65,20,.4)!important}
+html body{background:linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
+.btn,.btn.dark,.final .btn{box-shadow:0 8px 18px -12px rgba(90,65,20,.6)!important}
+.st i{box-shadow:none!important}
