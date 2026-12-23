@@ -574,3 +574,6 @@ html body{background:radial-gradient(800px 500px at 78% 0,rgba(255,248,228,.55),
 html body{background:linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
 .btn,.btn.dark,.final .btn{box-shadow:0 8px 18px -12px rgba(90,65,20,.6)!important}
 .st i{box-shadow:none!important}
+/* hero photo: full head, real cut-out, soft fade at the bottom only */
+.hero .stage .me{width:min(84vw,340px)!important;--m:linear-gradient(180deg,#000 70%,transparent 98%)!important;-webkit-mask-image:var(--m)!important;mask-image:var(--m)!important}
+@media(min-width:900px){.hero .stage .me{width:min(36vw,460px)!important}}
