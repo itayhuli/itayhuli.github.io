@@ -568,3 +568,7 @@ html body{background:radial-gradient(800px 500px at 75% 0,rgba(255,235,180,.35),
 /* final choice: champagne at the top, fading to cream */
 html body{background:radial-gradient(800px 500px at 78% 0,rgba(255,248,228,.55),transparent 70%),linear-gradient(180deg,#ecd9ae 0,#f3e4c0 700px,#f8eed6 1500px,#fcf6e8 2600px,#fffbf2 100%)!important}
 .topbar,.topbar nav.links{background:rgba(252,246,232,.88)!important}
+
+/* contact form at the bottom of the page */
+.final .endform{max-width:480px;margin:26px auto 0;padding:24px 20px;text-align:start;background:rgba(255,253,246,.88);border:1px solid var(--hair);border-radius:22px}
+.final .endform .btn{margin-top:4px}
