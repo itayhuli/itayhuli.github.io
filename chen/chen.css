@@ -1,10 +1,10 @@
 *{box-sizing:border-box;margin:0}
-:root{--wine:#5b0f2e;--cream:#fbf3e4;--rose:#a81e47;--gold:#ffc061}
+:root{--brown:#4a2c1d;--cream:#faf4ea;--caramel:#8a5430;--white:#fff}
 html{overflow-x:clip}
-body{background:var(--cream);color:var(--wine);font:400 18px/1.6 Heebo,sans-serif;overflow-x:clip}
+body{background:var(--cream);color:var(--brown);font:400 18px/1.6 Heebo,sans-serif;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
-.skip{position:absolute;top:8px;right:8px;z-index:9;padding:10px 16px;background:var(--wine);color:var(--cream);transform:translateY(-200%)}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:4px}
+.skip{position:absolute;top:8px;right:8px;z-index:9;padding:10px 16px;background:var(--brown);color:var(--cream);transform:translateY(-200%)}
 .skip:focus{transform:none}
 
 .top{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
@@ -16,15 +16,17 @@ h1{font:900 clamp(42px,11.6vw,54px)/1.04 'Frank Ruhl Libre',serif;text-wrap:bala
 h1 span{display:block}
 .lead,.what,.proof{text-wrap:pretty}
 .lead{margin-top:18px;max-width:31em}
-.what{margin-top:10px;max-width:31em;font-weight:500;color:var(--rose)}
-.btn{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:12px;background:var(--wine);color:var(--cream);font-weight:700;font-size:19px;text-decoration:none;transition:background .2s}
-.btn:hover{background:var(--rose)}
+.what{margin-top:10px;font-weight:500;color:var(--caramel)}
+.btn{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:12px;background:var(--brown);color:var(--cream);font-weight:700;font-size:19px;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--caramel)}
 .proof{margin-top:18px;font-size:16px;max-width:34em}
 
-.cards{position:relative;width:100%;max-width:520px;margin-inline:auto;aspect-ratio:1/.6;direction:ltr}
-.card{position:absolute;left:33%;top:4%;width:34%;filter:drop-shadow(0 8px 14px #5b0f2e40)}
-.card text{font:700 29px 'Frank Ruhl Libre',serif;text-anchor:middle;fill:var(--cream)}
-.card .d{fill:var(--wine)}
+.art{width:100%;max-width:480px;margin-inline:auto}
+.photo{display:block;width:100%;height:auto;border-radius:20px}
+.cards{position:relative;width:84%;margin:-15% auto 0;aspect-ratio:1/.57;direction:ltr}
+.card{position:absolute;left:33%;top:4%;width:34%;filter:drop-shadow(0 8px 14px #4a2c1d38)}
+.card text{font:700 33px 'Frank Ruhl Libre',serif;text-anchor:middle;fill:var(--cream)}
+.card .d{fill:var(--brown)}
 .c1{transform:translate(-90%,6%) rotate(-5deg)}
 .c3{transform:translate(90%,6%) rotate(5deg)}
 @media (prefers-reduced-motion:no-preference){
@@ -33,8 +35,9 @@ h1 span{display:block}
 }
 @media (max-width:480px){.btn{width:100%}}
 @media (min-width:900px){
-  .hero{grid-template-columns:1fr 1.08fr;align-items:center;gap:40px;min-height:calc(100svh - 80px);padding-block:20px 60px}
+  .hero{grid-template-columns:1fr 1.08fr;align-items:center;gap:40px;min-height:calc(100svh - 80px);padding-block:10px 40px}
   h1{font-size:clamp(46px,5.3vw,74px)}
   .lead{font-size:20px}
-  .cards{max-width:none}
+  .art{max-width:max(320px,min(500px,calc((100svh - 150px)/1.55)))}
+  .cards{width:72%;margin-top:-13%}
 }
