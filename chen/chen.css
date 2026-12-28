@@ -27,22 +27,21 @@ ul{list-style:none}
 .hero,.story,.dream,.offer{position:relative}
 .hero,.story,.offer{isolation:isolate}
 
-/* cover: the headline is set around her, she stands inside it */
-.hero{--h:0;--w:min(118vw,54svh);--ring:min(86vw,42svh);--ringtop:112px;text-align:center;padding:58px 20px 34px}
-h1{font:400 min(15.6vw,8.6svh)/1 var(--serif)}
-h1 i{font-style:normal}
+/* opening: her photo, then the whole headline together under it */
+.hero{--h:0;--w:min(104vw,50svh);--ring:min(78vw,39svh);--ringtop:84px;text-align:center;padding:90px 24px 34px}
+h1{font:400 min(11.4vw,6svh)/1.16 var(--serif)}
 h1 span{display:block;white-space:nowrap}
-.l1{position:relative;z-index:0;translate:0 calc(var(--h)*-40px)}
-.her{position:relative;z-index:1;width:var(--w);margin-right:calc(50% - var(--w)/2);translate:-3% calc(var(--h)*50px)}
-.her img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 60%,#0000 96%);mask:linear-gradient(#000 60%,#0000 96%)}
-.l2{position:absolute;z-index:2;left:0;right:0;top:calc(58px + min(15.6vw,8.6svh) + var(--w)*1.044 - min(15.6vw,8.6svh)*1.12)}
-.act{position:relative;z-index:2;margin-top:8px}
+.her{position:relative;z-index:1;width:var(--w);margin-right:calc(50% - var(--w)/2);translate:-3% calc(var(--h)*40px)}
+.her img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 56%,#0000 94%);mask:linear-gradient(#000 56%,#0000 94%)}
+.act{position:relative;z-index:2;margin-top:-22px}
+.act .lead{margin-top:14px}
+.hero .btn{width:max-content;margin-inline:auto;padding-inline:34px}
 .lead{max-width:24em;margin-inline:auto;text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-top:20px;padding:0 42px;border-radius:14px;background:linear-gradient(100deg,#e3cba6,#f0e0c5 48%,#dec39a);color:#4a3020;font-weight:600;font-size:20px;box-shadow:0 10px 26px #a86f2433,inset 0 1px #fff8;transition:box-shadow .3s,translate .3s}
 .btn:hover{translate:0 -2px;box-shadow:0 16px 34px #a86f2466,inset 0 1px #fff8}
 .btn svg{width:22px;height:22px}
 .proof{margin-top:22px;font-size:16px}
-.proof span{display:block;font:400 clamp(21px,6.4vw,26px)/1.35 var(--serif)}
+.proof span{display:block;font:400 clamp(16px,5.2vw,26px)/1.35 var(--serif)}
 /* the disc and rings sit 60px inside .halo so its mask can fade them out behind the dress */
 .halo{--in:60px;position:absolute;left:50%;top:var(--ringtop);width:calc(var(--ring) + 120px);aspect-ratio:1;translate:-50% -60px;scale:calc(1 + var(--h)*.55);opacity:calc(1 - var(--h)*.8);z-index:-1;-webkit-mask:linear-gradient(#000 58%,#0000 84%);mask:linear-gradient(#000 58%,#0000 84%)}
 .halo::before{content:"";position:absolute;inset:var(--in);border-radius:50%;background:radial-gradient(closest-side,#fcf7ed 0,#f5e9d5 55%,#ead8bb 100%);box-shadow:0 0 50px 10px #efe0c799}
@@ -96,7 +95,7 @@ h1 span{display:block;white-space:nowrap}
 .pin .words{margin:0;padding:7svh 24px 0;display:grid}
 .pin .words>*{grid-area:1/1;margin:0}
 .pin .open .soft{font-size:min(23px,3svh);opacity:var(--k,1)}
-.pin .key{font-size:min(13vw,6.2svh)}
+.pin .key{font-size:min(9.6vw,4.8svh)}
 
 /* the opening ring returns and closes around her last words */
 .finale{--e:1;position:relative;display:grid;place-content:center;width:min(100%,640px);aspect-ratio:1;margin:56px auto 0}
@@ -104,7 +103,7 @@ h1 span{display:block;white-space:nowrap}
 .finale circle{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--e))}
 .finale circle+circle{stroke-width:1;opacity:.75}
 .finale::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(closest-side,#fdfaf3,#faf4e800);opacity:var(--e)}
-.self{position:relative;font:400 min(13.2vw,74px)/1.1 var(--serif);opacity:calc((var(--e) - .3)*2)}
+.self{position:relative;font:400 min(10vw,58px)/1.1 var(--serif);opacity:calc((var(--e) - .3)*2)}
 .sign{position:relative;margin-top:16px;font-size:16px;opacity:calc((var(--e) - .6)*2.6)}
 .sign span{display:block;font:400 25px/1.35 var(--serif)}
 @media (max-width:599px){.sign{max-width:15em;margin-inline:auto;text-wrap:balance}}
@@ -121,19 +120,11 @@ h1 span{display:block;white-space:nowrap}
 @media (min-width:900px){
   .top{padding:26px max(40px,5vw)}
   .name{font-size:30px}
-  .hero{--w:min(56vw,92svh);--ring:min(44vw,72svh);--ringtop:11svh;height:max(100svh,600px);padding:0}
-  .her{position:absolute;left:50%;bottom:0;margin:0;translate:-52% calc(var(--h)*60px)}
-  .her img{-webkit-mask:linear-gradient(#000 70%,#0000 99%);mask:linear-gradient(#000 70%,#0000 99%)}
-  h1{font-size:min(9.7vw,17.5svh)}
-  h1 span{position:absolute;z-index:0;top:22svh;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;padding-inline:max(40px,5vw);translate:none}
-  h1 .l2{top:calc(22svh + min(9.7vw,17.5svh)*1.06)}
-  h1 i{justify-self:start;translate:calc(var(--h)*7vw)}
-  h1 i+i{justify-self:end;translate:calc(var(--h)*-7vw)}
-  .act{position:absolute;right:max(40px,5vw);bottom:9svh;width:19vw;margin:0;text-align:right}
-  .lead{margin:0;font-size:clamp(17px,1.4vw,21px)}
-  .btn{width:max-content;padding-inline:36px}
-  .proof{position:absolute;z-index:2;left:max(40px,5vw);bottom:9svh;width:20vw;margin:0;text-align:left;text-wrap:balance}
-  .proof span{font-size:clamp(23px,2.1vw,32px);line-height:1.2;margin-bottom:6px}
+  .hero{--w:min(50vw,60svh);--ring:min(40vw,47svh);--ringtop:64px;padding:70px max(40px,5vw) 30px}
+  h1{font-size:clamp(46px,min(4.6vw,7.6svh),84px)}
+  .act{margin-top:-34px}
+  .lead{font-size:clamp(18px,1.4vw,21px);max-width:34em}
+  .proof span{font-size:26px}
   .offer{padding:90px max(40px,5vw) 60px}
   .what{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;border-block:1px solid #dfc9a8}
   .what li,.what li:first-child{border:0;padding:34px 10px;font-size:clamp(23px,2.1vw,31px)}
@@ -141,21 +132,21 @@ h1 span{display:block;white-space:nowrap}
   .topics{justify-content:center;gap:70px;font-size:21px;margin-top:34px}
   .s1{bottom:-8.5vw;height:15vw}
   .story{padding:90px max(40px,5vw) 140px}
-  .story h2{font-size:clamp(70px,6.6vw,110px)}
+  .story h2{font-size:clamp(54px,4.8vw,78px)}
   .stick{position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:6vw;align-items:center}
   .wave{width:calc(100% + max(40px,5vw));margin:-150px calc(-1*max(40px,5vw)) 0 0;--m:linear-gradient(#0000 0,#00000012 5%,#00000038 11%,#00000080 17%,#000000c9 22%,#000 28% 78%,#00000099 89%,#0000 100%)}
   .wave img{clip-path:url(#wave-side)}
   .wave .side{display:block}.wave .low{display:none}
   .words{margin:0}
   .soft{font-size:clamp(23px,1.8vw,28px)}
-  .key{margin-top:40px;font-size:clamp(56px,6.1vw,98px)}
+  .key{margin-top:40px;font-size:clamp(42px,4.2vw,68px)}
   .pin .open{height:280svh;margin-top:-40px}
   .pin .stick{grid-template:none/1.12fr 1fr;margin-inline:calc(-1*max(40px,5vw))}
   .pin .wave{width:100%;height:100svh;margin:0;--m:linear-gradient(#0000 0,#0000001f 5%,#0000008c 11%,#000 19% 84%,#00000080 93%,#0000 100%)}
   .pin .wave img{object-position:50% 38%}
   .pin .words{display:block;padding:0 0 0 max(40px,5vw)}
   .pin .open .soft{font-size:clamp(20px,1.8vw,28px);opacity:1}
-  .pin .key{margin-top:5svh;font-size:min(6.1vw,11.5svh)}
+  .pin .key{margin-top:5svh;font-size:min(4.2vw,8svh)}
   .give{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px;max-width:1120px;margin:90px auto 0;padding:64px 72px 68px;border-radius:34px;outline-offset:-13px}
   .turn{grid-column:1/-1;font-size:clamp(38px,3.6vw,56px);text-align:center}
   .bar{margin:0;font-size:20px;padding-right:24px}
@@ -168,15 +159,26 @@ h1 span{display:block;white-space:nowrap}
   .s3{left:-20vw;width:140vw;top:70px;height:380px}
 }
 
+/* WhatsApp and Instagram, at the side all along the page */
+.reach{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.reach a{display:grid;place-items:center;width:46px;height:46px;border:1px solid #d3b68e;border-radius:50%;background:#fdf8eff0;color:#573b29;box-shadow:0 6px 18px #7a552e24;transition:background .3s,translate .3s}
+.reach a:hover{background:#f0e0c5;translate:0 -2px}
+.reach a:focus-visible{outline:2px solid #573b29;outline-offset:3px}
+.reach svg{width:23px;height:23px}
+@media (min-width:900px){.reach{left:26px;bottom:auto;top:50%;translate:0 -50%;gap:14px}.reach a{width:52px;height:52px}.reach svg{width:25px;height:25px}}
+
+/* short screens: the button stays in view */
+@media (max-height:720px){
+  .hero{--w:min(100vw,43svh);--ring:min(76vw,34svh);--ringtop:66px;padding-top:72px}
+  .hero .btn{min-height:54px;margin-top:16px}
+}
 /* motion */
 @media (prefers-reduced-motion:no-preference){
   .halo i{animation:turn 50s linear infinite}
   .halo i+i{animation-duration:70s;animation-direction:reverse}
   .halo{animation:bloom 2.4s cubic-bezier(.2,.7,.2,1) both}
   .her{animation:appear 1.8s .5s ease-out both}
-  .l1 i,.l2 i{display:inline-block;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both .9s}
-  .l1 i+i{animation-delay:1.1s}.l2 i{animation-delay:1.4s}.l2 i+i{animation-delay:1.6s}
-  .act,.proof{animation:rise 1.2s 1.9s cubic-bezier(.2,.7,.2,1) both}
+  .act,.proof{animation:rise 1.4s .9s cubic-bezier(.2,.7,.2,1) both}
   .js :is(.what li,.topics li,.story>h2,.give>p,.dream>.soft,.also li){opacity:0;transform:translateY(24px);transition:opacity 1.1s ease-out,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .js li:nth-child(2){transition-delay:.12s!important}.js li:nth-child(3){transition-delay:.24s!important}.js li:nth-child(4){transition-delay:.36s!important}
   .js .light .in{opacity:1;transform:none}
