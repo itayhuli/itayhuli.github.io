@@ -108,7 +108,7 @@ h1 strong{display:block;font-weight:500;font-size:1.6em;line-height:1;margin-top
 .vision i{font-style:normal;color:#a8763f}
 .vision b{margin-top:26px;font-weight:500;font-size:clamp(38px,11.6vw,54px);line-height:1}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  .vision span,.vision b{animation:light linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
+  .vision span,.vision b{animation:light linear both;animation-timeline:view();animation-range:cover 1% cover 12%}
   @keyframes light{from{opacity:.2}}
 }}
 @media (min-width:600px) and (max-width:899px){.story .text{max-width:520px;margin-inline:auto}}
