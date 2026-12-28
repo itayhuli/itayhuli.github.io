@@ -28,12 +28,12 @@ ul{list-style:none}
 .hero,.story,.offer{isolation:isolate}
 
 /* opening: her photo, then the whole headline together under it */
-.hero{--h:0;--w:min(104vw,50svh);--ring:min(78vw,39svh);--ringtop:84px;text-align:center;padding:90px 24px 34px}
+.hero{--h:0;--w:min(122vw,57svh);--ring:min(88vw,43svh);--ringtop:74px;text-align:center;padding:78px 24px 34px}
 h1{font:400 min(11.4vw,6svh)/1.16 var(--serif)}
 h1 span{display:block;white-space:nowrap}
 .her{position:relative;z-index:1;width:var(--w);margin-right:calc(50% - var(--w)/2);translate:-3% calc(var(--h)*40px)}
 .her img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 56%,#0000 94%);mask:linear-gradient(#000 56%,#0000 94%)}
-.act{position:relative;z-index:2;margin-top:-22px}
+.act{position:relative;z-index:2;margin-top:-38px}
 .act .lead{margin-top:14px}
 .hero .btn{width:max-content;margin-inline:auto;padding-inline:34px}
 .lead{max-width:24em;margin-inline:auto;text-wrap:balance}
@@ -110,9 +110,9 @@ h1 span{display:block;white-space:nowrap}
 @media (min-width:900px){
   .top{padding:26px max(40px,5vw)}
   .name{font-size:30px}
-  .hero{--w:min(50vw,60svh);--ring:min(40vw,47svh);--ringtop:64px;padding:70px max(40px,5vw) 30px}
+  .hero{--w:min(56vw,66svh);--ring:min(45vw,51.5svh);--ringtop:40px;padding:36px max(40px,5vw) 30px}
   h1{font-size:clamp(46px,min(4.6vw,7.6svh),84px)}
-  .act{margin-top:-34px}
+  .act{margin-top:-66px}
   .lead{font-size:clamp(18px,1.4vw,21px);max-width:34em}
   .proof span{font-size:26px}
   .offer{padding:90px max(40px,5vw) 60px}
@@ -152,8 +152,14 @@ h1 span{display:block;white-space:nowrap}
 
 /* short screens: the button stays in view */
 @media (max-height:720px){
-  .hero{--w:min(100vw,43svh);--ring:min(76vw,34svh);--ringtop:66px;padding-top:72px}
+  .hero{--w:min(112vw,50svh);--ring:min(82vw,38svh);--ringtop:62px;padding-top:64px}
   .hero .btn{min-height:54px;margin-top:16px}
+}
+@media (max-width:899px) and (max-height:720px){
+  .reach{gap:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .reach a{width:36px;height:36px;position:relative}
+  .reach a::after{content:"";position:absolute;inset:-5px}
+  .reach svg{width:19px;height:19px}
 }
 /* motion */
 @media (prefers-reduced-motion:no-preference){
