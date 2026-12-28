@@ -66,3 +66,26 @@ h1 strong{display:block;font-weight:500;font-size:1.6em;line-height:1;margin-top
   .proof{font-size:17px}.proof b{font-size:24px}
   .topics{justify-content:flex-start;gap:32px}
 }
+
+/* where are you now */
+.where{background:#fff;padding:64px 24px 56px}
+.where h2{font:500 44px/1.05 var(--serif)}
+.where .head p{margin-top:8px;font:300 23px/1.3 var(--serif);color:var(--caramel)}
+.where ul{margin-top:32px;border-top:1px solid var(--line)}
+.where li{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:end;padding:22px 0;border-bottom:1px solid var(--line)}
+.where h3{grid-column:1/-1;font:500 25px/1.2 var(--serif);text-wrap:balance}
+.where li p{align-self:start;margin-top:6px;font-size:17px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.where a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--brown);border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;transition:background .2s,color .2s}
+.where a:hover{background:var(--brown);color:#fff}
+@media (min-width:600px) and (max-width:899px){.where>*{max-width:600px;margin-inline:auto}}
+@media (min-width:900px){
+  .where{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:6vw;padding:110px max(40px,5vw)}
+  .where .head{position:sticky;top:80px;align-self:start}
+  .where h2{font-size:clamp(50px,5.2vw,76px)}
+  .where .head p{font-size:28px;margin-top:14px}
+  .where ul{margin:0}
+  .where li{column-gap:40px;align-items:center;padding:26px 0}
+  .where h3{grid-column:1;font-size:29px}
+  .where li p{grid-column:1;font-size:18px}
+  .where a{grid-column:2;grid-row:1/3;padding:0 28px}
+}
