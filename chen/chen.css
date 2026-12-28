@@ -64,7 +64,7 @@ h1 span{display:block;white-space:nowrap}
 /* --p (0 to 1) follows the scroll: the photo comes up out of the cream */
 .strip{--p:1;--high:150vw;position:absolute;z-index:-1;top:84px;bottom:0;left:0;right:0;opacity:var(--p)}
 .cloth{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
-.satin{position:absolute;left:0;top:calc(var(--high)*.8);width:100%;height:calc(100% - var(--high)*.8);object-fit:cover;opacity:.82}
+.satin{position:absolute;left:0;top:calc(var(--high)*.8);width:100%;height:calc(100% - var(--high)*.8);object-fit:cover;opacity:.75}
 .photo{position:absolute;top:0;left:0;width:100%;height:var(--high)}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(calc(.3 + .7*var(--p)));clip-path:url(#wave-low);-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000 0,#00000012 5%,#00000038 11%,#00000080 17%,#000000c9 22%,#000 28%)}
 .strip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#cdac7f;stroke-width:1.1}
