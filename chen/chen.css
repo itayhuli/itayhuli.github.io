@@ -24,7 +24,7 @@ ul{list-style:none}
 /* one surface for hero and story: a family of creams melting into each other, no hard light or dark. all text is one brown; gold is only for frames and lines */
 .light{--brown:#573b29;--soft:var(--brown);--caramel:var(--brown);position:relative;overflow:clip;color:var(--brown);background:radial-gradient(70% 14% at 85% 9%,#fcf8f0,#fcf8f000),radial-gradient(80% 16% at 15% 40%,#f9f1e4,#f9f1e400),radial-gradient(80% 14% at 80% 63%,#f1e5d2,#f1e5d200),linear-gradient(#f9f3e8 0,#f6eee0 20%,#f2e7d5 44%,#f4eadb 62%,#f8f1e5 82%,#faf5ec)}
 .silk{position:absolute;z-index:-1;left:0;width:100%;pointer-events:none;overflow:visible;fill:none;stroke:url(#g);stroke-width:1.1;filter:drop-shadow(0 0 5px #fbf6ec)}
-.hero,.story,.dream,.offer{position:relative}
+.hero,.story,.offer{position:relative}
 .hero,.story,.offer{isolation:isolate}
 
 /* opening: her photo, then the whole headline together under it */
@@ -57,46 +57,29 @@ h1 span{display:block;white-space:nowrap}
 .topics svg{width:28px;height:28px;flex:none;color:#bf9a69}
 .s1{bottom:-80px;height:130px}
 
-/* my story */
-.story{padding:44px 24px 90px}
-.story h2{position:relative;z-index:1;font:400 clamp(50px,15vw,66px)/1.12 var(--serif);text-align:center}
+/* my story: one strip, one axis, two sizes of type */
+.story{--gap:92px;padding:44px 24px 70px;text-align:center}
+.story h2{position:relative;font:400 clamp(50px,15vw,66px)/1.12 var(--serif)}
 .story h2::after{content:"";display:block;width:220px;height:9px;margin:16px auto 0;background:radial-gradient(circle,#bf9a69 0 3.5px,#0000 4.2px),linear-gradient(90deg,#0000,#bf9a69 35%,#0000 46% 54%,#bf9a69 65%,#0000) center/100% 1px no-repeat}
-/* no hard start: the top melts into the page under the title; --p (0 to 1) follows the scroll */
-.wave{--p:1;position:relative;margin:-64px -24px 0;opacity:var(--p);--m:linear-gradient(#0000 0,#00000012 5%,#00000038 11%,#00000080 17%,#000000c9 22%,#000 28%)}
-.wave img{display:block;width:100%;height:auto;filter:saturate(calc(.3 + .7*var(--p)));clip-path:url(#wave-low)}
-.wave img,.wave .side{-webkit-mask:var(--m);mask:var(--m)}
-/* the line layers are drawn wider than the photo so no strand is cut */
-.wave .side{left:-10%!important;width:110%!important}
-.wave .low{height:108%!important}
-.wave svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#cdac7f;stroke-width:1.1}
-.wave path{vector-effect:non-scaling-stroke}
-.wave .side{display:none}
-.soft{font:400 23px/1.42 var(--serif);text-wrap:pretty}
-.words{position:relative;margin-top:46px}
-.key{margin-top:30px;font:400 clamp(32px,9.8vw,54px)/1.16 var(--serif)}
-.key span{display:block}
-.key span:nth-child(3){margin-top:.2em}
-/* why she teaches: her sentence on cream satin that fades into the page on every side */
-.satin{position:absolute;z-index:-1;inset:0 -24px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 26%,#000 70%,#0000);mask:linear-gradient(#0000,#000 26%,#000 70%,#0000)}
-.satin img{display:block;width:100%;height:100%;object-fit:cover}
-.give{position:relative;margin-top:36px;padding:120px 0 130px;text-align:center}
-.turn{font:400 clamp(33px,9.8vw,46px)/1.24 var(--serif);text-wrap:balance}
-.why{display:grid;gap:52px;margin-top:44px}
-.why p{position:relative;max-width:21em;margin-inline:auto;font-size:19px;line-height:1.65;text-wrap:balance}
-.why p+p::before{content:"";position:absolute;top:-27px;left:50%;width:70px;height:1px;translate:-50%;background:#b8935f}
-
-/* her vision: one thread runs down through the four lines, in order, to the last words */
-.dream{margin-top:10px}
-.vision{font:400 clamp(27px,7.8vw,38px)/1.28 var(--serif);text-wrap:balance}
-.also{position:relative;display:grid;gap:30px;margin-top:38px;padding:6px 34px 6px 0}
-.also::before{content:"";position:absolute;top:0;bottom:-40px;right:5px;width:1px;background:linear-gradient(#cdac7f00,#cdac7f 8% 78%,#cdac7f00);transform-origin:top}
-.also li{position:relative;font:400 clamp(24px,6.8vw,34px)/1.25 var(--serif);text-wrap:balance}
-.also li::before{content:"";position:absolute;right:-34px;top:.62em;width:11px;height:11px;translate:0 -50%;border-radius:50%;background:#c39d6b;box-shadow:0 0 0 5px #f7efe1,0 0 0 6px #d3b68e}
-.finale{position:relative;margin-top:30px;padding:120px 0 130px;text-align:center}
-.finale .satin img{transform:scaleX(-1)}
-.self{font:400 clamp(46px,13.4vw,64px)/1.1 var(--serif)}
-.sign{margin-top:26px;font-size:17px}
-.sign span{display:block;font:400 26px/1.35 var(--serif)}
+/* --p (0 to 1) follows the scroll: the photo comes up out of the cream */
+.strip{--p:1;--high:150vw;position:absolute;z-index:-1;top:84px;bottom:0;left:0;right:0;opacity:var(--p)}
+.cloth{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.satin{position:absolute;left:0;top:calc(var(--high)*.8);width:100%;height:calc(100% - var(--high)*.8);object-fit:cover;opacity:.82}
+.photo{position:absolute;top:0;left:0;width:100%;height:var(--high)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(calc(.3 + .7*var(--p)));clip-path:url(#wave-low);-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(#0000 0,#00000012 5%,#00000038 11%,#00000080 17%,#000000c9 22%,#000 28%)}
+.strip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#cdac7f;stroke-width:1.1}
+.strip path{vector-effect:non-scaling-stroke}
+.photo svg{height:108%}
+.strip .edge{display:none}
+.tale{display:grid;gap:var(--gap);padding-top:calc(150vw - 26px)}
+.say{font:400 clamp(31px,8.9vw,40px)/1.26 var(--serif);text-wrap:balance}
+.tell{max-width:19.5em;margin-inline:auto;font-size:19px;line-height:1.65;text-wrap:balance}
+.tell+.say,.say+.tell,.can+.say{margin-top:30px}
+.tell+.tell{margin-top:20px}
+.can{max-width:300px;margin:26px auto 0}
+.can li{padding:15px 0;border-top:1px solid #cfae80;font:400 23px/1.3 var(--serif);text-wrap:balance}
+.can li:last-child{border-bottom:1px solid #cfae80}
+.sign span{display:block;font:400 25px/1.4 var(--serif)}
 @media (max-width:599px){.sign{max-width:15em;margin-inline:auto;text-wrap:balance}}
 
 @media (max-width:359px){
@@ -105,8 +88,10 @@ h1 span{display:block;white-space:nowrap}
 @media (min-width:600px) and (max-width:899px){
   .btn{width:max-content;margin-inline:auto}
   .offer{max-width:600px;margin-inline:auto}
-  .vision,.also{max-width:430px;margin-inline:auto}
-  .words{max-width:560px;margin-inline:auto}
+  .strip{--high:110vw}
+  .photo img{object-position:50% 30%}
+  .tale{padding-top:110vw}
+  .say{max-width:13em;margin-inline:auto}
 }
 @media (min-width:900px){
   .top{padding:26px max(40px,5vw)}
@@ -122,31 +107,23 @@ h1 span{display:block;white-space:nowrap}
   .what li+li{border-right:1px solid #dfc9a8}
   .topics{justify-content:center;gap:70px;font-size:21px;margin-top:34px}
   .s1{bottom:-8.5vw;height:15vw}
-  .story{padding:90px max(40px,5vw) 140px}
+  .story{--gap:clamp(130px,19vh,200px);--edge:max(40px,5vw);padding:110px var(--edge) 130px;text-align:right}
+  .story h2,.tale{width:43vw;margin-right:calc(100% - 43vw - 2vw)}
   .story h2{font-size:clamp(54px,4.8vw,78px)}
-  .stick{position:relative;display:grid;grid-template-columns:1.12fr 1fr;gap:6vw;align-items:center}
-  .wave{width:calc(100% + max(40px,5vw));margin:-150px calc(-1*max(40px,5vw)) 0 0;--m:linear-gradient(#0000 0,#00000012 5%,#00000038 11%,#00000080 17%,#000000c9 22%,#000 28% 78%,#00000099 89%,#0000 100%)}
-  .wave img{clip-path:url(#wave-side)}
-  .wave .side{display:block}.wave .low{display:none}
-  .words{margin:0}
-  .soft{font-size:clamp(23px,1.8vw,28px)}
-  .key{margin-top:40px;font-size:clamp(42px,4.2vw,68px)}
-  .satin{inset:0 calc(-1*max(40px,5vw))}
-  .give{margin-top:30px;padding:190px 0 200px}
-  .turn{max-width:15.5em;margin-inline:auto;font-size:clamp(50px,5vw,84px);line-height:1.16}
-  .why{grid-template-columns:1fr 1fr;gap:0;max-width:1080px;margin:70px auto 0}
-  .why p{max-width:none;margin:0;padding:6px 52px;font-size:21px}
-  .why p+p::before{top:0;bottom:0;left:auto;right:0;width:1px;height:auto;translate:none}
-  .dream{max-width:none;margin:40px auto 0;text-align:center}
-  .vision{font-size:clamp(38px,3.6vw,58px)}
-  .also{grid-template-columns:repeat(4,1fr);gap:0;width:min(1180px,100% - 70px);margin:70px auto 0;padding:0}
-  .also::before{top:0;bottom:auto;left:0;right:0;width:auto;height:1px;background:linear-gradient(270deg,#cdac7f00,#cdac7f 10% 90%,#cdac7f00);transform-origin:right}
-  .also li{padding:42px 18px 0;font-size:clamp(25px,2.1vw,33px)}
-  .also li::before{top:0;right:50%;translate:50% -50%}
-  .finale{margin-top:50px;padding:190px 0 200px}
-  .self{font-size:clamp(76px,7.4vw,124px)}
-  .sign{font-size:19px;margin-top:34px}
-  .sign span{font-size:32px}
+  .story h2::after{margin:20px 0 0;width:150px;height:1px;background:linear-gradient(270deg,#bf9a69,#bf9a6900)}
+  .strip{--high:73vw;top:0;left:auto;width:49vw}
+  .satin{opacity:1}
+  .cloth{clip-path:url(#wave-long)}
+  .photo img{clip-path:none;--m:linear-gradient(#0000 0,#0000001f 5%,#00000070 11%,#000 20% 82%,#0000009c 90%,#0000 100%)}
+  .photo svg{display:none}
+  .strip .edge{display:block;-webkit-mask:linear-gradient(#0000,#000 9% 86%,#0000);mask:linear-gradient(#0000,#000 9% 86%,#0000)}
+  .tale{padding-top:60px}
+  .say{font-size:clamp(38px,3.6vw,60px);line-height:1.2}
+  .tell{max-width:27em;margin-inline:0;font-size:21px}
+  .tell+.say,.say+.tell,.can+.say{margin-top:36px}
+  .can{max-width:470px;margin:34px 0 0}
+  .can li{padding:18px 0;font-size:27px}
+  .sign span{font-size:29px}
 }
 
 /* WhatsApp and Instagram, at the side all along the page */
@@ -175,22 +152,15 @@ h1 span{display:block;white-space:nowrap}
   .halo{animation:bloom 2.4s cubic-bezier(.2,.7,.2,1) both}
   .her{animation:appear 1.8s .5s ease-out both}
   .act,.proof{animation:rise 1.4s .9s cubic-bezier(.2,.7,.2,1) both}
-  .js :is(.what li,.topics li,.story>h2,.open .soft,.key span,.why p,.sign){opacity:0;transform:translateY(24px);transition:opacity 1.1s ease-out,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .js :is(.what li,.topics li,.story>h2,.tell,.can li){opacity:0;transform:translateY(24px);transition:opacity 1.1s ease-out,transform 1.1s cubic-bezier(.2,.7,.2,1)}
   .js li:nth-child(2){transition-delay:.12s!important}.js li:nth-child(3){transition-delay:.24s!important}.js li:nth-child(4){transition-delay:.36s!important}
   .js .light .in{opacity:1;transform:none}
-  .js .open .key span+span{transition-delay:.25s}.js .open .key span:nth-child(3){transition-delay:.5s}.js .open .key span:nth-child(4){transition-delay:.75s}
-  .js :is(.turn,.vision,.self) span{opacity:0;filter:blur(9px);transition:opacity 1.1s ease-out,filter 1.1s ease-out;transition-delay:calc(var(--i)*.11s)}
-  .js :is(.turn,.vision,.self).in span{opacity:1;filter:none}
-  .js .give .why p{transition-delay:1.1s}.js .give .why p+p{transition-delay:1.4s}
-  .js .also::before{transform:scaleY(0);transition:transform 2s cubic-bezier(.45,0,.2,1)}
-  .js .also.in::before{transform:none}
-  .js .also li{opacity:0;transition:opacity 1s ease-out}
-  .js .also.in li{opacity:1;transition-delay:.2s!important}
-  .js .also.in li:nth-child(2){transition-delay:.6s!important}.js .also.in li:nth-child(3){transition-delay:1s!important}.js .also.in li:nth-child(4){transition-delay:1.4s!important}
-  .satin img{animation:drift 22s ease-in-out infinite alternate}
+  .js .say span{opacity:0;filter:blur(9px);transition:opacity 1.1s ease-out,filter 1.1s ease-out;transition-delay:calc(var(--i)*.1s)}
+  .js .say.in span{opacity:1;filter:none}
+  .js .tale .say+.tell{transition-delay:.7s}.js .tale .tell+.tell{transition-delay:.9s}
+  .satin{animation:drift 24s ease-in-out infinite alternate}
 }
-@keyframes drift{from{scale:1.06}to{scale:1.2;translate:3% -3%}}
-@media (min-width:900px){.js .also:not(.in)::before{transform:scaleX(0)}}
+@keyframes drift{from{scale:1.05 1}to{scale:1.22 1.05}}
 @keyframes appear{from{opacity:0}}
 @keyframes bloom{from{opacity:0;transform:scale(.82)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
