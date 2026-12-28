@@ -58,9 +58,9 @@
   <h2 id="story-h">הסיפור שלי</h2>
   <div class="open">
     <div class="wave">
-      <img src="chen-story.webp" width="1066" height="1480" alt="חן בהיריון, בשמלה לבנה מול חלון מואר">
-      <svg class="side" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0.086 0C-0.008 .22 -0.120 .34 0.088 .52S0.354 .8 -0.008 1"/><path d="M0.098 0C-0.004 .22 -0.100 .34 0.094 .52S0.342 .8 0.006 1"/><path d="M0.110 0C0.000 .22 -0.080 .34 0.100 .52S0.330 .8 0.020 1"/><path d="M0.122 0C0.004 .22 -0.060 .34 0.106 .52S0.318 .8 0.034 1"/><path d="M0.134 0C0.008 .22 -0.040 .34 0.112 .52S0.306 .8 0.048 1"/><path d="M0.146 0C0.012 .22 -0.020 .34 0.118 .52S0.294 .8 0.062 1"/><path d="M0.158 0C0.016 .22 0.000 .34 0.124 .52S0.282 .8 0.076 1"/><path d="M0.170 0C0.020 .22 0.020 .34 0.130 .52S0.270 .8 0.090 1"/></svg>
-      <svg class="low" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.930C.25 0.860 .4 0.880 .55 0.940S.85 1.000 1 0.900"/><path d="M0 0.938C.25 0.874 .4 0.876 .55 0.946S.85 0.994 1 0.912"/><path d="M0 0.946C.25 0.888 .4 0.872 .55 0.952S.85 0.988 1 0.924"/><path d="M0 0.954C.25 0.902 .4 0.868 .55 0.958S.85 0.982 1 0.936"/><path d="M0 0.962C.25 0.916 .4 0.864 .55 0.964S.85 0.976 1 0.948"/><path d="M0 0.970C.25 0.930 .4 0.860 .55 0.970S.85 0.970 1 0.960"/><path d="M0 0.978C.25 0.944 .4 0.856 .55 0.976S.85 0.964 1 0.972"/><path d="M0 0.986C.25 0.958 .4 0.852 .55 0.982S.85 0.958 1 0.984"/></svg>
+      <img src="chen-story.webp" width="1066" height="1600" alt="חן בהיריון, בשמלה לבנה מול חלון מואר">
+      <svg class="side" viewBox="-.1 0 1.1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0.086 0C-0.008 .22 -0.120 .34 0.088 .52S0.354 .8 -0.008 1"/><path d="M0.098 0C-0.004 .22 -0.100 .34 0.094 .52S0.342 .8 0.006 1"/><path d="M0.110 0C0.000 .22 -0.080 .34 0.100 .52S0.330 .8 0.020 1"/><path d="M0.122 0C0.004 .22 -0.060 .34 0.106 .52S0.318 .8 0.034 1"/><path d="M0.134 0C0.008 .22 -0.040 .34 0.112 .52S0.306 .8 0.048 1"/><path d="M0.146 0C0.012 .22 -0.020 .34 0.118 .52S0.294 .8 0.062 1"/><path d="M0.158 0C0.016 .22 0.000 .34 0.124 .52S0.282 .8 0.076 1"/><path d="M0.170 0C0.020 .22 0.020 .34 0.130 .52S0.270 .8 0.090 1"/></svg>
+      <svg class="low" viewBox="0 0 1 1.08" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0.930C.25 0.860 .4 0.880 .55 0.940S.85 1.000 1 0.900"/><path d="M0 0.938C.25 0.874 .4 0.876 .55 0.946S.85 0.994 1 0.912"/><path d="M0 0.946C.25 0.888 .4 0.872 .55 0.952S.85 0.988 1 0.924"/><path d="M0 0.954C.25 0.902 .4 0.868 .55 0.958S.85 0.982 1 0.936"/><path d="M0 0.962C.25 0.916 .4 0.864 .55 0.964S.85 0.976 1 0.948"/><path d="M0 0.970C.25 0.930 .4 0.860 .55 0.970S.85 0.970 1 0.960"/><path d="M0 0.978C.25 0.944 .4 0.856 .55 0.976S.85 0.964 1 0.972"/><path d="M0 0.986C.25 0.958 .4 0.852 .55 0.982S.85 0.958 1 0.984"/></svg>
     </div>
     <div class="words">
       <p class="soft">במשך השנים חקרתי, למדתי והתנסיתי בכלים שונים שעזרו לי להבין את עצמי, את מערכות היחסים שלי ואת הדרך שלי בחיים.</p>
@@ -170,7 +170,15 @@
 <script>
 // gentle reveal: each block fades in once, when it enters the screen
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.story>h2,.wave,.soft,.key span,.give>p,.also li,.self,.sign').forEach(e=>seen.observe(e));
+document.querySelectorAll('.story>h2,.soft,.key span,.give>p,.also li,.self,.sign').forEach(e=>seen.observe(e));
+// the story photo comes up out of the cream at the pace of the scroll
+const wave=document.querySelector('.wave');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let queued=0;
+  const paint=()=>{queued=0;const r=wave.getBoundingClientRect(),v=innerHeight,p=(v*.92-r.top)/(v*.8);wave.style.setProperty('--p',Math.min(1,Math.max(0,p)).toFixed(3))};
+  const ask=()=>{queued||=requestAnimationFrame(paint)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
+}
 </script>
 </body>
 </html>
