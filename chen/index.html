@@ -45,14 +45,26 @@
 </div>
 
 <section class="story" aria-labelledby="story-h">
-  <div class="photo"><img src="chen-story.webp" width="990" height="748" alt="חן בהיריון, בשמלה לבנה מול חלון מואר"></div>
-  <div class="letter">
-    <h2 id="story-h">הסיפור שלי</h2>
-    <p>במשך השנים חקרתי, למדתי והתנסיתי בכלים שונים שעזרו לי להבין את עצמי, את מערכות היחסים שלי ואת הדרך שלי בחיים.</p>
-    <p class="key"><span>זימנתי את בעלי תוך חודשיים</span> <span>ובניתי עסק מהייעוד שלי!</span></p>
-    <p>עם הזמן הבנתי שאני לא רוצה לשמור את הידע הזה לעצמי. רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
-    <p>היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
-    <p>החזון שלי הוא להראות לאישה שהיא יכולה גם להתפתח רוחנית, גם להיות אמא, גם לבנות זוגיות טובה וגם ליצור לעצמה עצמאות כלכלית מתוך מי שהיא.</p>
+  <div class="scene open">
+    <div class="photo"><img src="chen-story.webp" width="990" height="748" alt="חן בהיריון, בשמלה לבנה מול חלון מואר"></div>
+    <div class="words">
+      <h2 id="story-h">הסיפור שלי</h2>
+      <p class="soft">במשך השנים חקרתי, למדתי והתנסיתי בכלים שונים שעזרו לי להבין את עצמי, את מערכות היחסים שלי ואת הדרך שלי בחיים.</p>
+      <p class="key"><span>זימנתי את בעלי</span> <span>תוך חודשיים</span> <span class="light">ובניתי עסק</span> <span class="light">מהייעוד שלי!</span></p>
+    </div>
+  </div>
+  <div class="scene give">
+    <div class="photo hands"><img src="chen-hands.webp" width="1000" height="580" alt="הידיים של חן צמודות זו לזו" loading="lazy"></div>
+    <div class="words">
+      <p class="turn">עם הזמן הבנתי שאני לא רוצה לשמור את הידע הזה לעצמי.</p>
+      <p>רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
+      <p>היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
+    </div>
+  </div>
+  <div class="scene words dream">
+    <p class="soft">החזון שלי הוא להראות לאישה שהיא יכולה</p>
+    <p class="also"><span>גם להתפתח רוחנית,</span> <span>גם להיות אמא,</span> <span>גם לבנות זוגיות טובה</span> <span>וגם ליצור לעצמה עצמאות כלכלית</span></p>
+    <p class="self">מתוך מי שהיא.</p>
     <p class="sign"><span>חן מריומה הס</span> יועצת רוחנית ומייסדת אינטולוגיה. אמא עצמאית.</p>
   </div>
 </section>
@@ -139,7 +151,7 @@
 <script>
 // gentle reveal: each block fades in once, when it enters the screen
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.photo,.letter>*').forEach(e=>seen.observe(e));
+document.querySelectorAll('.photo,.words>:not(.key,.also),.key span,.also span').forEach(e=>seen.observe(e));
 </script>
 </body>
 </html>
