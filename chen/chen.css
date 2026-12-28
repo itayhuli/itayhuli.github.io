@@ -121,3 +121,36 @@ h1 strong{display:block;font-weight:500;font-size:1.6em;line-height:1;margin-top
   .vision span{font-size:clamp(28px,2.6vw,38px)}
   .vision b{font-size:clamp(50px,4.8vw,72px)}
 }
+
+/* ways to work with me: three white cards */
+.ways{background:#fbf6ec;padding:64px 24px}
+.ways h2{font:500 44px/1.05 var(--serif);text-wrap:balance}
+.deck{display:grid;gap:18px;margin-top:30px}
+.deck li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 26px 32px;background:#fff;border-radius:16px;outline:1px solid var(--line);outline-offset:-10px;box-shadow:0 10px 30px #8a54301a}
+.deck svg{width:120px;height:120px;fill:none;stroke:#b5814d;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.deck .f{fill:#b5814d;stroke:none}.deck .w{fill:#fff}
+.deck h3{margin-top:12px;font:500 29px/1.12 var(--serif);text-wrap:balance}
+.deck p{margin-top:10px;line-height:1.5;text-wrap:balance}
+.deck .who{margin-bottom:22px;font-size:17px;color:var(--soft)}
+.deck .who b{display:block;font-weight:600;color:var(--caramel)}
+.deck a{display:flex;align-items:center;justify-content:center;min-height:50px;min-width:170px;margin-top:auto;border-radius:99px;background:var(--brown);color:#fff;font-weight:600;transition:background .2s}
+.deck a:hover{background:var(--caramel)}
+.talk{margin-top:52px}
+.talk h3{font:500 32px/1.1 var(--serif)}
+.talk ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.talk a{display:flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #c9a97c;border-radius:99px;background:#fff;font:500 19px/1 var(--serif);transition:background .2s,color .2s}
+.talk a:hover{background:var(--brown);color:#fff}
+.talk p{margin-top:18px;font-size:16px;color:var(--soft)}
+@media (min-width:600px) and (max-width:899px){.ways>*{max-width:600px;margin-inline:auto}}
+@media (min-width:900px){
+  .ways{padding:110px max(40px,5vw)}
+  .ways h2{font-size:clamp(50px,5.2vw,76px)}
+  .deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:48px}
+  .deck li{padding:44px 34px 40px}
+  .deck svg{width:160px;height:160px}
+  .deck h3{font-size:34px;margin-top:20px;min-height:2.24em;display:flex;align-items:center}
+  .talk{display:grid;grid-template-columns:auto 1fr;column-gap:4vw;align-items:center;margin-top:64px}
+  .talk h3{font-size:38px}
+  .talk ul{margin:0}
+  .talk p{grid-column:2;margin-top:14px}
+}
