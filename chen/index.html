@@ -175,7 +175,7 @@
 // the story speaks one way throughout: each sentence comes into focus word by word, the rest follows
 document.querySelectorAll('.say').forEach(p=>{let i=0;p.innerHTML=p.innerHTML.trim().split(/(<br>|\s+)/).map(w=>!w.trim()||w=='<br>'?w:`<span style="--i:${i++}">${w}</span>`).join('')});
 // each block plays once, on its own, when it enters the screen; the page itself always scrolls normally
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -56px 0px'});
 document.querySelectorAll('.what li,.topics li,.story>h2,.say,.tell,.can li').forEach(e=>seen.observe(e));
 // hero ring opens and the story photo comes up out of the cream as she is scrolled to
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
