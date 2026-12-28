@@ -66,24 +66,25 @@
     </div>
   </div></div>
   <div class="give">
-    <svg class="silk s2" aria-hidden="true"><use href="#silk"/></svg>
+    <div class="satin" aria-hidden="true"><img src="chen-silk.webp" width="1800" height="1300" alt="" loading="lazy"></div>
     <p class="turn">עם הזמן הבנתי שאני לא רוצה לשמור את הידע הזה לעצמי.</p>
-    <p class="bar">רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
-    <p class="bar">היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
+    <div class="why">
+      <p>רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
+      <p>היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
+    </div>
   </div>
   <div class="dream">
-    <svg class="silk s3" aria-hidden="true"><use href="#silk"/></svg>
-    <p class="soft">החזון שלי הוא להראות לאישה שהיא יכולה</p>
+    <p class="vision">החזון שלי הוא להראות לאישה שהיא יכולה</p>
     <ul class="also">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 36c-7-4-9-12 0-24 9 12 7 20 0 24zM24 36c-9 1-15-4-17-14 6 0 11 3 13 7M24 36c9 1 15-4 17-14-6 0-11 3-13 7M10 39c9 3 19 3 28 0"/></svg>גם להתפתח רוחנית,</li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39C12 31 7 25 7 18.500a8.500 8.500 0 0 1 17-2 8.500 8.500 0 0 1 17 2C41 25 36 31 24 39z"/><path d="M24 31c-5-3.500-7-6-7-8.700a3.500 3.500 0 0 1 7-.8 3.500 3.500 0 0 1 7 .8c0 2.700-2 5.200-7 8.700z"/></svg>גם להיות אמא,</li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="26" r="11"/><circle cx="30" cy="26" r="11"/></svg>גם לבנות זוגיות טובה</li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11h20l8 10-18 19L6 21zM6 21h36M14 11l4 10 6 19 6-19 4-10M18 21l6-10 6 10"/></svg>וגם ליצור לעצמה עצמאות כלכלית</li>
+      <li>גם להתפתח רוחנית,</li>
+      <li>גם להיות אמא,</li>
+      <li>גם לבנות זוגיות טובה</li>
+      <li>וגם ליצור לעצמה עצמאות כלכלית</li>
     </ul>
     <div class="finale">
-      <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" pathLength="1"/><circle cx="204" cy="196" r="183" pathLength="1"/><circle cx="195" cy="203" r="196" pathLength="1"/></svg>
-    <p class="self">מתוך מי שהיא.</p>
-    <p class="sign"><span>חן מריומה הס</span> יועצת רוחנית ומייסדת אינטולוגיה. אמא עצמאית.</p>
+      <div class="satin" aria-hidden="true"><img src="chen-silk.webp" width="1800" height="1300" alt="" loading="lazy"></div>
+      <p class="self">מתוך מי שהיא.</p>
+      <p class="sign"><span>חן מריומה הס</span> יועצת רוחנית ומייסדת אינטולוגיה. אמא עצמאית.</p>
     </div>
   </div>
 </section>
@@ -174,11 +175,14 @@
   <a href="https://www.instagram.com/hen.maryumahess/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
 </nav>
 <script>
+// the big lines of the story come into focus word by word
+document.querySelectorAll('.turn,.vision,.self').forEach(p=>{p.innerHTML=p.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')});
 // each block plays once, on its own, when it enters the screen; the page itself always scrolls normally
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('.what li,.topics li,.story>h2,.open .soft,.key span,.give>p,.dream>.soft,.also li').forEach(e=>seen.observe(e));
-const ring=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ring.disconnect()}}),{threshold:.35});
-ring.observe(document.querySelector('.finale'));
+document.querySelectorAll('.what li,.topics li,.story>h2,.open .soft,.key span,.turn,.why p,.vision,.also,.sign').forEach(e=>seen.observe(e));
+// her last words wait until the list above them has been read
+const last=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');last.disconnect()}}),{rootMargin:'0px 0px -22% 0px'});
+last.observe(document.querySelector('.self'));
 // hero ring opens and the story photo comes up out of the cream as she is scrolled to
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const hero=document.querySelector('.hero'),wave=document.querySelector('.wave');
