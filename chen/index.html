@@ -20,13 +20,21 @@
 </header>
 
 <main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1440"><stop offset="0" stop-color="#c8923f" stop-opacity="0"/><stop offset=".2" stop-color="#c08a3a" stop-opacity=".75"/><stop offset=".5" stop-color="#e9c98c"/><stop offset=".78" stop-color="#b77f30" stop-opacity=".7"/><stop offset="1" stop-color="#c8923f" stop-opacity="0"/></linearGradient>
+<linearGradient id="i" x2="1" y2="1"><stop stop-color="#d9a955"/><stop offset="1" stop-color="#94601f"/></linearGradient>
+<symbol id="silk" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M-20 300C260 60 460 420 760 250S1180 20 1460 170"/><path d="M-20 294C263 79 463 400 760 254S1179 42 1460 163"/><path d="M-20 287C266 99 466 380 760 257S1177 64 1460 156"/><path d="M-20 281C269 118 469 360 760 261S1176 86 1460 149"/><path d="M-20 274C271 137 471 340 760 264S1174 109 1460 141"/><path d="M-20 268C274 156 474 320 760 268S1173 131 1460 134"/><path d="M-20 261C277 176 477 300 760 271S1171 153 1460 127"/><path d="M-20 255C280 195 480 280 760 275S1170 175 1460 120"/><path d="M-20 249C283 214 483 260 760 279S1169 197 1460 113"/><path d="M-20 242C286 234 486 240 760 282S1167 219 1460 106"/><path d="M-20 236C289 253 489 220 760 286S1166 241 1460 99"/><path d="M-20 229C291 272 491 200 760 289S1164 264 1460 91"/><path d="M-20 223C294 291 494 180 760 293S1163 286 1460 84"/><path d="M-20 216C297 311 497 160 760 296S1161 308 1460 77"/><path d="M-20 210C300 330 500 140 760 300S1160 330 1460 70"/></symbol></defs></svg>
+<div class="light">
 <div class="hero">
+  <svg class="silk s1" aria-hidden="true"><use href="#silk"/></svg>
+
   <div class="figure">
+    <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
     <img src="chen-cut-1560.webp" srcset="chen-cut-900.webp 900w, chen-cut-1560.webp 1560w" sizes="(min-width:900px) 830px, 100vw" width="1560" height="1629" alt="חן מריומה הס" fetchpriority="high">
   </div>
 
   <div class="say">
-    <h1>אולי זה הזמן <strong>להקשיב לעצמך</strong></h1>
+    <h1>אולי זה הזמן <strong class="gold">להקשיב לעצמך</strong></h1>
     <p class="lead">אני מלווה ומלמדת נשים דרך קלפים, ריפוי אנרגטי, קירוב לבבות וערבי הפרשת חלה.</p>
     <a class="btn" href="https://wa.me/972548833813" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>אני רוצה להתחיל</a>
     <p class="proof"><b>מעל 1,000 נשים כבר עברו אצלי.</b> באזור המרכז, ומתאים גם לנשים דתיות.</p>
@@ -45,29 +53,34 @@
 </div>
 
 <section class="story" aria-labelledby="story-h">
-  <div class="scene open">
-    <div class="photo"><img src="chen-story.webp" width="990" height="748" alt="חן בהיריון, בשמלה לבנה מול חלון מואר"></div>
+  <h2 class="gold" id="story-h">הסיפור שלי</h2>
+  <div class="open">
+    <div class="arch"><img src="chen-story.webp" width="600" height="748" alt="חן בהיריון, בשמלה לבנה מול חלון מואר"></div>
     <div class="words">
-      <h2 id="story-h">הסיפור שלי</h2>
       <p class="soft">במשך השנים חקרתי, למדתי והתנסיתי בכלים שונים שעזרו לי להבין את עצמי, את מערכות היחסים שלי ואת הדרך שלי בחיים.</p>
-      <p class="key"><span>זימנתי את בעלי</span> <span>תוך חודשיים</span> <span class="light">ובניתי עסק</span> <span class="light">מהייעוד שלי!</span></p>
+      <p class="key"><span class="gold">זימנתי את בעלי</span> <span class="gold">תוך חודשיים</span> <span>ובניתי עסק</span> <span>מהייעוד שלי!</span></p>
     </div>
   </div>
-  <div class="scene give">
-    <div class="photo hands"><img src="chen-hands.webp" width="1000" height="580" alt="הידיים של חן צמודות זו לזו" loading="lazy"></div>
-    <div class="words">
-      <p class="turn">עם הזמן הבנתי שאני לא רוצה לשמור את הידע הזה לעצמי.</p>
-      <p>רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
-      <p>היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
-    </div>
+  <div class="give">
+    <svg class="silk s2" aria-hidden="true"><use href="#silk"/></svg>
+    <p class="turn">עם הזמן הבנתי שאני לא רוצה לשמור את הידע הזה לעצמי.</p>
+    <p class="bar">רציתי להעביר אותו הלאה, לעזור לנשים להתחבר לעצמן, לגלות את המתנות שלהן וליצור לעצמן מציאות אחרת.</p>
+    <p class="bar">היה לי חשוב להנגיש את עולם הרוח בצורה פשוטה, בגובה העיניים, בלי פחד ובלי מיסטיקה שמנותקת מהחיים עצמם.</p>
   </div>
-  <div class="scene words dream">
+  <div class="dream">
+    <svg class="silk s3" aria-hidden="true"><use href="#silk"/></svg>
     <p class="soft">החזון שלי הוא להראות לאישה שהיא יכולה</p>
-    <p class="also"><span>גם להתפתח רוחנית,</span> <span>גם להיות אמא,</span> <span>גם לבנות זוגיות טובה</span> <span>וגם ליצור לעצמה עצמאות כלכלית</span></p>
-    <p class="self">מתוך מי שהיא.</p>
+    <ul class="also">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 36c-7-4-9-12 0-24 9 12 7 20 0 24zM24 36c-9 1-15-4-17-14 6 0 11 3 13 7M24 36c9 1 15-4 17-14-6 0-11 3-13 7M10 39c9 3 19 3 28 0"/></svg>גם להתפתח רוחנית,</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39C12 31 7 25 7 18.500a8.500 8.500 0 0 1 17-2 8.500 8.500 0 0 1 17 2C41 25 36 31 24 39z"/><path d="M24 31c-5-3.500-7-6-7-8.700a3.500 3.500 0 0 1 7-.8 3.500 3.500 0 0 1 7 .8c0 2.700-2 5.200-7 8.700z"/></svg>גם להיות אמא,</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="26" r="11"/><circle cx="30" cy="26" r="11"/></svg>גם לבנות זוגיות טובה</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11h20l8 10-18 19L6 21zM6 21h36M14 11l4 10 6 19 6-19 4-10M18 21l6-10 6 10"/></svg>וגם ליצור לעצמה עצמאות כלכלית</li>
+    </ul>
+    <p class="self gold">מתוך מי שהיא.</p>
     <p class="sign"><span>חן מריומה הס</span> יועצת רוחנית ומייסדת אינטולוגיה. אמא עצמאית.</p>
   </div>
 </section>
+</div>
 
 <section class="where" aria-labelledby="where-h">
   <div class="head">
@@ -151,7 +164,7 @@
 <script>
 // gentle reveal: each block fades in once, when it enters the screen
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.photo,.words>:not(.key,.also),.key span,.also span').forEach(e=>seen.observe(e));
+document.querySelectorAll('.story>h2,.arch,.soft,.key span,.give>p,.also li,.self,.sign').forEach(e=>seen.observe(e));
 </script>
 </body>
 </html>
