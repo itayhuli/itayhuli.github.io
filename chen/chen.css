@@ -90,40 +90,43 @@ h1 strong{display:block;font-weight:500;font-size:1.6em;line-height:1;margin-top
   .where a{grid-column:2;grid-row:1/3;padding:0 28px}
 }
 
-/* my story: the photo as a full moon, a crescent behind it */
-.story{background:#eddfc8;padding:56px 24px 60px;overflow:clip}
+/* my story: continues the hero's cream and slowly brightens to white; the photo is a full moon with a champagne crescent */
+.story{position:relative;background:linear-gradient(var(--cream) 0,#f9f3e9 30%,#fdfaf5 70%,#fff 100%);padding:88px 24px 76px;overflow:clip}
 .moon{position:relative;width:min(100%,400px);margin:0 auto}
-.moon::before{content:"";position:absolute;inset:0;border-radius:50%;background:#c1925f;transform:translate(-5%,4%)}
-.moon img{position:relative;display:block;width:100%;height:auto;border-radius:50%}
-.story .text{margin-top:36px}
-.story .label{font:300 23px/1.3 var(--serif);color:#7a4826}
-.story h2{font:500 64px/1 var(--serif);margin:2px 0 8px}
-.story .manifest{margin:20px 0 14px;padding:18px 0;border-block:1px solid #c1925f;font:500 clamp(24px,7.2vw,34px)/1.18 var(--serif)}
-.manifest span{display:block;font-weight:300}
+.moon::before{content:"";position:absolute;inset:-21%;border-radius:50%;background:radial-gradient(closest-side,#ecd3a8 40%,#f0dfc266 72%,#f6eee100 100%)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(200deg,#f3e3c6 20%,#d9b883 55%,#b98d55 85%);transform:translate(-3.5%,3%)}
+.moon img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:50%}
+.story .text{position:relative;margin-top:48px}
+.story .label{font:300 21px/1.3 var(--serif);color:var(--caramel)}
+.story h2{font:300 74px/1 var(--serif);margin:4px 0 12px}
 .story p{text-wrap:pretty}
-.vision{margin-top:28px}
-.vision span,.vision b{display:block;font:500 clamp(22px,6.7vw,32px)/1.2 var(--serif);margin-top:10px}
-.vision i{font-style:normal;font-weight:300;color:#7a4826}
-.vision b{margin-top:20px;font-size:clamp(38px,11.6vw,54px);line-height:1}
+.story .role{color:var(--soft)}
+.story .manifest{margin:34px 0 26px;font:500 clamp(25px,7.5vw,36px)/1.2 var(--serif)}
+.manifest span{display:block;font-weight:300}
+.vision{margin-top:36px;padding-top:32px;border-top:1px solid #e3cfae}
+.vision span,.vision b{display:block;font:300 clamp(22px,6.8vw,33px)/1.2 var(--serif);margin-top:13px}
+.vision i{font-style:normal;color:#a8763f}
+.vision b{margin-top:26px;font-weight:500;font-size:clamp(38px,11.6vw,54px);line-height:1}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .vision span,.vision b{animation:light linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
   @keyframes light{from{opacity:.2}}
 }}
 @media (min-width:600px) and (max-width:899px){.story .text{max-width:520px;margin-inline:auto}}
 @media (min-width:900px){
-  .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:6vw;align-items:center;padding:80px max(40px,5vw)}
-  .moon{grid-area:1/2;width:min(100%,640px)}
+  .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:7vw;align-items:center;padding:100px max(40px,5vw) 130px}
+  .moon{grid-area:1/2;width:min(94%,600px)}
   .story .text{grid-area:1/1;margin:0}
-  .story .label{font-size:27px}
-  .story h2{font-size:clamp(76px,7.4vw,112px);margin-bottom:8px}
+  .story .label{font-size:25px}
+  .story h2{font-size:clamp(88px,8.6vw,130px)}
   .story p{font-size:20px;max-width:28em}
-  .story .manifest{font-size:clamp(32px,3.2vw,48px);max-width:none;margin:22px 0 18px;padding:20px 0}
+  .story .manifest{font-size:clamp(34px,3.3vw,50px);max-width:none;margin:36px 0 24px}
+  .vision{max-width:none!important}
   .vision span{font-size:clamp(28px,2.6vw,38px)}
   .vision b{font-size:clamp(50px,4.8vw,72px)}
 }
 
 /* ways to work with me: three white cards */
-.ways{background:#fbf6ec;padding:64px 24px}
+.ways{background:linear-gradient(#fff,#fbf6ec 260px);padding:64px 24px}
 .ways h2{font:500 44px/1.05 var(--serif);text-wrap:balance}
 .deck{display:grid;gap:18px;margin-top:30px}
 .deck li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 26px 32px;background:#fff;border-radius:16px;outline:1px solid var(--line);outline-offset:-10px;box-shadow:0 10px 30px #8a54301a}
