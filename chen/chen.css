@@ -20,7 +20,6 @@ ul{list-style:none}
 
 .top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
 .name{font:500 23px/1.2 var(--serif)}
-.tel{display:flex;align-items:center;min-height:44px;font-size:16px}
 
 /* portrait: warm light behind her, melting into the page */
 .figure{position:relative;height:446px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#e3c79d 0,#ecd9ba 32%,var(--cream) 68%)}
@@ -54,7 +53,7 @@ h1 strong{display:block;font-weight:500;font-size:1.6em;line-height:1;margin-top
 }
 @media (min-width:900px){
   .top{padding:26px max(40px,5vw)}
-  .name{font-size:30px}.tel{font-size:18px}
+  .name{font-size:30px}
   .hero{position:relative;min-height:max(100svh,640px);display:grid;align-items:center}
   .figure{position:absolute;inset:0 auto 0 0;width:62%;height:auto;background:radial-gradient(circle at 48% 44%,#e3c79d 0,#ecd9ba 30%,var(--cream) 66%)}
   .figure img{top:auto;bottom:-6%;width:auto;height:min(98%,calc(56vw*1.05));max-width:none;left:48%}
