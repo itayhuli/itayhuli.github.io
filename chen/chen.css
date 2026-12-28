@@ -1,0 +1,40 @@
+*{box-sizing:border-box;margin:0}
+:root{--wine:#5b0f2e;--blush:#fbe6dc;--gold:#ffc061}
+html{overflow-x:clip}
+body{background:var(--wine);color:var(--blush);font:400 18px/1.6 Heebo,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.skip{position:absolute;top:8px;right:8px;z-index:9;padding:10px 16px;background:var(--blush);color:var(--wine);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+.top{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.name{font:700 22px/1.2 'Frank Ruhl Libre',serif}
+.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
+
+.hero{max-width:1200px;margin:auto;padding:20px 24px 32px;display:grid;gap:36px;overflow:clip}
+h1{font:900 clamp(42px,11.6vw,54px)/1.04 'Frank Ruhl Libre',serif;text-wrap:balance}
+h1 span{display:block}
+.lead,.what,.proof{text-wrap:pretty}
+.lead{margin-top:18px;max-width:31em}
+.what{margin-top:10px;max-width:31em;font-weight:500;color:var(--gold)}
+.btn{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:12px;background:var(--gold);color:var(--wine);font-weight:700;font-size:19px;text-decoration:none;transition:background .2s}
+.btn:hover{background:#ffd28c}
+.proof{margin-top:18px;font-size:16px;max-width:34em}
+
+.cards{position:relative;width:100%;max-width:520px;margin-inline:auto;aspect-ratio:1/.6;direction:ltr}
+.card{position:absolute;left:33%;top:4%;width:34%;filter:drop-shadow(0 8px 14px #2b041455)}
+.card text{font:700 29px 'Frank Ruhl Libre',serif;text-anchor:middle;fill:var(--blush)}
+.card .d{fill:var(--wine)}
+.c1{transform:translate(-90%,6%) rotate(-5deg)}
+.c3{transform:translate(90%,6%) rotate(5deg)}
+@media (prefers-reduced-motion:no-preference){
+  .c1,.c3{animation:fan .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
+  @keyframes fan{from{transform:none}}
+}
+@media (max-width:480px){.btn{width:100%}}
+@media (min-width:900px){
+  .hero{grid-template-columns:1fr 1.08fr;align-items:center;gap:40px;min-height:calc(100svh - 80px);padding-block:20px 60px}
+  h1{font-size:clamp(46px,5.3vw,74px)}
+  .lead{font-size:20px}
+  .cards{max-width:none}
+}
