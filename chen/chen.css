@@ -143,12 +143,12 @@ h1 span{display:block;white-space:nowrap}
 }
 
 /* WhatsApp and Instagram, at the side all along the page */
-.reach{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
-.reach a{display:grid;place-items:center;width:46px;height:46px;border:1px solid #d3b68e;border-radius:50%;background:#fdf8eff0;color:#573b29;box-shadow:0 6px 18px #7a552e24;transition:background .3s,translate .3s}
-.reach a:hover{background:#f0e0c5;translate:0 -2px}
-.reach a:focus-visible{outline:2px solid #573b29;outline-offset:3px}
+.reach{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.reach a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#94694a,#5f402b);color:#fdf6e9;box-shadow:0 0 0 2px #fbf5ea,0 0 0 3px #cdac7f,0 8px 20px #5f402b40;transition:filter .3s,translate .3s}
+.reach a:hover{filter:brightness(1.12);translate:0 -2px}
+.reach a:focus-visible{outline:2px solid #573b29;outline-offset:5px}
 .reach svg{width:23px;height:23px}
-@media (min-width:900px){.reach{left:26px;bottom:auto;top:50%;translate:0 -50%;gap:14px}.reach a{width:52px;height:52px}.reach svg{width:25px;height:25px}}
+@media (min-width:900px){.reach{left:26px;bottom:auto;top:50%;translate:0 -50%;gap:18px}.reach a{width:52px;height:52px}.reach svg{width:25px;height:25px}}
 
 /* short screens: the button stays in view */
 @media (max-height:720px){
