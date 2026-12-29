@@ -1,0 +1,14 @@
+{
+  "name": "itayhuli-runway-clips",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "clip": "node clip.mjs"
+  },
+  "dependencies": {
+    "@runwayml/sdk": "^4.32.0"
+  }
+}
