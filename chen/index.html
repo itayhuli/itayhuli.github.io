@@ -73,13 +73,13 @@
   </div>
   <div class="vision">
     <p class="say">החזון שלי הוא להראות לאישה שהיא יכולה</p>
-    <ul class="can">
-        <li>גם להתפתח רוחנית,</li>
-        <li>גם להיות אמא,</li>
-        <li>גם לבנות זוגיות טובה</li>
-        <li>וגם ליצור לעצמה עצמאות כלכלית</li>
-      </ul>
-    <p class="say">מתוך מי שהיא.</p>
+    <ul class="cards">
+      <li style="--n:0"><div class="flip"><i aria-hidden="true"></i><span>גם להתפתח רוחנית,</span></div></li>
+      <li style="--n:1"><div class="flip"><i aria-hidden="true"></i><span>גם להיות אמא,</span></div></li>
+      <li style="--n:2"><div class="flip"><i aria-hidden="true"></i><span>גם לבנות זוגיות טובה</span></div></li>
+      <li style="--n:3"><div class="flip"><i aria-hidden="true"></i><span>וגם ליצור לעצמה עצמאות כלכלית</span></div></li>
+      <li style="--n:4"><div class="flip"><i aria-hidden="true"></i><span>מתוך מי שהיא.</span></div></li>
+    </ul>
     <p class="tell sign"><span>חן מריומה הס</span> יועצת רוחנית ומייסדת אינטולוגיה. אמא עצמאית.</p>
   </div>
 </section>
@@ -172,7 +172,10 @@
 <script>
 // each block plays once, on its own, when it enters the screen; the page itself always scrolls normally
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -56px 0px'});
-document.querySelectorAll('.shelf,.what li,.topics li,.round,.story h2,.say,.tell,.can li').forEach(e=>seen.observe(e));
+document.querySelectorAll('.shelf,.what li,.topics li,.round,.story h2,.say,.tell').forEach(e=>seen.observe(e));
+// the cards wait until a good part of them is on screen, then are dealt and turned one by one
+const deal=new IntersectionObserver(([e])=>{if(e.isIntersecting){e.target.classList.add('in');deal.disconnect()}},{threshold:.35});
+deal.observe(document.querySelector('.cards'));
 // hero ring opens as the page is scrolled
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const hero=document.querySelector('.hero');
