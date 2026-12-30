@@ -71,14 +71,11 @@ h4{font-size:22px;line-height:1.3}
 .why span{color:var(--g)}
 
 /* about and story */
-/* cut-out figure in front of a soft gold sun, melting into the page */
-.st2 .in{max-width:1080px;display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:center}
+/* engraved portrait, drawn straight onto the page */
+.st2 .in{max-width:1080px;display:grid;grid-template-columns:1fr minmax(0,500px);gap:48px;align-items:center}
 .st2-t h2{text-align:start}
-.st2-ph{order:2;position:relative;display:grid;justify-items:center}
-.st2-ph img{position:relative;z-index:1;width:270px}
-.st2-ph::before,.st2-ph::after{content:"";position:absolute;left:50%;top:9%;width:100%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%)}
-.st2-ph::before{background:radial-gradient(circle at 38% 26%,#fff8e4,#ecd5a1 52%,#d3b06c);-webkit-mask:linear-gradient(#000 42%,transparent 98%);mask:linear-gradient(#000 42%,transparent 98%)}
-.st2-ph::after{border:1px solid #c3a05c;margin:-16px 0 0 -18px;-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}
+.st2-ph{order:2}
+.st2-ph img{width:100%}
 .st2-body{display:grid;gap:18px;margin-top:24px}
 .st2-first{font-weight:500}
 .st2-q{margin:10px 0;padding-block:24px;border-block:1px solid #cdb486;text-align:center;font:700 clamp(24px,2.7vw,31px)/1.35 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
@@ -204,7 +201,7 @@ body{font-size:17px}
 .point{width:min(100%,460px);margin-inline:auto}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
 .why{gap:14px}.why li{padding:18px 20px}
-.st2 .in{grid-template-columns:1fr;gap:0}.st2-ph{order:0;width:min(82vw,320px);margin:0 auto -24px}.st2-ph img{width:200px}.st2-t{position:relative;z-index:1}.st2-t h2{text-align:center}
+.st2 .in{grid-template-columns:minmax(0,1fr);gap:0}.st2-ph{order:0;width:min(100%,380px);margin:0 auto -14px}.st2-t h2{text-align:center}
 .steps{grid-template-columns:1fr;gap:26px}
 .steps::before{top:26px;bottom:60px;inset-inline:26px auto;border-top:0;border-inline-start:1px solid var(--gold)}
 .st{display:grid;grid-template-columns:52px 1fr;gap:20px;text-align:start}.st i{margin:0}
