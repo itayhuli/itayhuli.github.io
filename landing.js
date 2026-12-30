@@ -11,12 +11,12 @@ w.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
 const miss=['name','biz'].filter(k=>val(k).length<2);['name','biz'].forEach(k=>bad(el(k),miss.includes(k)));
 if(miss.length){err.classList.remove('ok');err.textContent='כתבו את השם שלכם ומה העסק עושה, כדי שאדע עם מי אני מדבר.';el(miss[0]).focus();return}
 if(needOk(el('consent'),err))return;
-openWA(w.querySelector('[name=kind]:checked').dataset.intro+'\nשם: '+val('name')+'\nהעסק: '+val('biz')+(val('url')?'\nקישור: '+val('url'):'')+OK,err)});
+openWA(w.dataset.intro+'\nשם: '+val('name')+'\nהעסק: '+val('biz')+(val('url')?'\nקישור: '+val('url'):'')+OK,err)});
 w.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))bad(e.target,false)})});
 }
 {/* mobile menu: open/close, close after choosing a section or with Escape */
 const btn=document.querySelector('.menu-btn'),nav=document.getElementById('mnav');
-if(btn&&nav){const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'סגירה':'תפריט'};
+if(btn&&nav){const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'סגירת התפריט':'פתיחת התפריט')};
 btn.addEventListener('click',()=>set(btn.getAttribute('aria-expanded')!=='true'));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
@@ -24,6 +24,4 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.targ
 {/* highlight the section currently on screen in the menu */
 const links=[...document.querySelectorAll('#mnav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
-if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','location')}else{const a=map.get(e.target.id);if(a)a.removeAttribute('aria-current')}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
-{/* "new page" / "upgrade" buttons choose the matching option in the contact form */
-document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=document.getElementById('k-'+a.dataset.pick);if(r)r.checked=true}))}
+if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
