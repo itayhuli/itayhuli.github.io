@@ -71,14 +71,14 @@ h4{font-size:22px;line-height:1.3}
 .why span{color:var(--g)}
 
 /* about and story */
-/* story: portrait in front of a light disc with a fine gold ring, melting down into a gold line through the beats */
+/* story: his sunset photo as a disc inside fine gold rings, head rising out of it, melting down into a gold line through the beats */
 .st2>h2{padding:0 22px;text-align:center;font-size:clamp(38px,5.4vw,66px);line-height:1.1;text-wrap:balance}
 .st2{overflow-x:clip}
-.me-wide{position:relative;width:min(100%,600px);margin:clamp(34px,4vw,54px) auto 0}
-.me-wide::before,.me-wide::after{content:"";position:absolute;left:56%;top:-1%;width:82%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 76%,transparent 94%);mask:linear-gradient(#000 76%,transparent 94%)}
-.me-wide::before{background:radial-gradient(circle at 50% 38%,#fffaf0,#f3e0b8 62%,#e5c98f);border:1.5px solid #c39f5e;box-shadow:inset 0 0 0 16px rgba(255,250,236,.55)}
-.me-wide::after{border:1px solid #c9a662;margin:-12px 0 0 -14px;opacity:.75}
-.me-wide img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.me-sun{position:relative;width:min(80vw,500px);margin:clamp(34px,4vw,54px) auto -34px}
+.me-sun::before,.me-sun::after{content:"";position:absolute;left:-4%;width:108%;bottom:-3.65%;aspect-ratio:1;border-radius:50%;-webkit-mask:linear-gradient(#000 58%,transparent 87%);mask:linear-gradient(#000 58%,transparent 87%)}
+.me-sun::before{background:#fdf3dc;border:1.5px solid #c39f5e}
+.me-sun::after{border:1px solid #c9a662;margin:0 0 12px -13px;opacity:.75}
+.me-sun img{position:relative;z-index:1;display:block;width:100%;height:auto}
 .path{position:relative;max-width:1000px;display:grid;gap:26px;padding-block:84px 0;margin-top:0}
 .path::before{content:"";position:absolute;top:28px;bottom:-64px;left:50%;width:1.5px;background:linear-gradient(transparent,#b7975f 14%,#b7975f 80%,transparent);transform-origin:top}
 .beat{position:relative;width:calc(50% - 52px);line-height:1.75}
