@@ -107,15 +107,17 @@ h4{font-size:22px;line-height:1.3}
 .wform .ferr{color:#b3261e;font-size:15.5px;font-weight:500}
 .wform .ferr.ok{color:var(--k)}.ferr.ok a{text-decoration:underline}
 .ferr:empty{display:none}
-/* what you get: one framed "package" with a gold check on every item */
-.incl{position:relative;margin-top:72px;padding:clamp(40px,5vw,60px) clamp(22px,5vw,60px) clamp(30px,4vw,48px);border:1px solid #c3a05c;border-radius:28px;background:linear-gradient(155deg,#fffaf0,#f3e3c0 60%,#fbf1da);box-shadow:0 30px 54px -34px rgba(110,78,34,.6)}
-.incl::before{content:"";position:absolute;inset:9px;border:1px solid rgba(195,160,92,.5);border-radius:20px;pointer-events:none}
-.incl>h3{text-align:center;font-size:clamp(32px,3.8vw,44px)}
-.gcards{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:26px}
-.gc{position:relative;padding:24px 62px 24px 0;border-top:1px solid rgba(183,151,95,.45)}
-.gc:before{content:"";position:absolute;right:0;top:22px;width:44px;height:44px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3226' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E") center/26px no-repeat,linear-gradient(#f3e3bd,#d3b272);box-shadow:inset 0 0 0 1px #fff3d6,0 8px 14px -8px rgba(110,78,34,.6)}
-.gc h4{font-size:24px;font-weight:700}
-.gc p{color:var(--g);margin-top:4px}
+/* what you get: open on the satin, a gold medallion for every item */
+.incl{margin-top:clamp(72px,9vw,110px)}
+.incl>h3{text-align:center;font-size:clamp(32px,3.8vw,46px)}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;margin-top:56px}
+.gc{display:flex;gap:30px;align-items:flex-start}
+.gc>div{padding-top:8px}
+.medal{position:relative;flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffaea,#ecd6a3 58%,#cfab68);box-shadow:0 16px 26px -16px rgba(110,78,34,.7)}
+.medal::after{content:"";position:absolute;inset:-9px -5px -5px -9px;border:1px solid #c3a05c;border-radius:50%;opacity:.75}
+.gi{width:40px;height:40px;fill:none;stroke:var(--k);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.gc h4{font-size:clamp(27px,2.4vw,31px);line-height:1.2}
+.gc p{color:var(--g);margin-top:8px}
 
 /* free check */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:44px}
@@ -202,6 +204,7 @@ body{font-size:17px}
 .cookie{gap:14px;font-size:14px;line-height:1.4}.cookie button{padding:0 16px}
 }
 @media(max-width:600px){
+.gcards{gap:46px;margin-top:46px}.gc{flex-direction:column;align-items:center;text-align:center;gap:20px}.gc>div{padding:0 6px}.gc p{text-wrap:balance}
 .flow{grid-template-columns:1fr;gap:26px}
 .flow::before{top:30px;bottom:60px;inset-inline:39px auto;border-top:0;border-inline-start:1px solid var(--gold)}
 .flow li{grid-template-columns:78px 1fr;column-gap:14px;justify-items:start;text-align:start;padding:0;gap:0 14px}
