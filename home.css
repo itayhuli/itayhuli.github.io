@@ -46,11 +46,12 @@ h4{font-size:22px;line-height:1.3}
 .trust{font-size:16px;color:var(--g);margin-top:14px}
 .hquote{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:26px;padding-top:20px;border-top:1px solid #cdb486;font-size:17px}
 .hquote b{font-weight:500;color:var(--goldink)}
-.stage{position:relative;align-self:end;justify-self:center;width:min(100%,470px);margin-top:36px}
-/* fine rings and a soft glow behind the portrait */
-.stage::before,.stage::after{content:"";position:absolute;left:50%;top:5%;width:92%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%)}
-.stage::before{background:radial-gradient(circle,#fff9ea,rgba(255,249,234,0) 72%);border:2px solid #cfb27c;-webkit-mask:linear-gradient(#000 40%,transparent 88%);mask:linear-gradient(#000 40%,transparent 88%)}
-.stage::after{border:1px solid #cfb27c;margin:-12px 0 0 14px;opacity:.7;-webkit-mask:linear-gradient(#000 30%,transparent 80%);mask:linear-gradient(#000 30%,transparent 80%)}
+.stage{position:relative;align-self:center;justify-self:center;width:min(100%,580px);margin-top:44px}
+/* light disc with a wide pale rim and a fine gold ring; he stands in front of it and melts into the page */
+.stage::before,.stage::after{content:"";position:absolute;left:56%;top:-1%;width:86%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%)}
+.stage::before{background:radial-gradient(circle at 50% 38%,#fffaf0,#f3e0b8 62%,#e5c98f);border:1.5px solid #c39f5e;box-shadow:inset 0 0 0 16px rgba(255,250,236,.55)}
+.stage::after{border:1px solid #c9a662;margin:-12px 0 0 -14px;opacity:.75}
+.stage::before,.stage::after{-webkit-mask:linear-gradient(#000 76%,transparent 94%);mask:linear-gradient(#000 76%,transparent 94%)}
 .me{position:relative;z-index:1;width:100%}
 
 /* what is a landing page */
@@ -208,7 +209,7 @@ body{font-size:17px}
 .heroband .in{padding-inline:0}.card{padding-inline:22px}
 .sub{font-size:18px;margin:14px auto 22px}.alt{margin-inline:auto}.hquote{justify-content:center;border-color:var(--line)}
 .hero .btn{width:100%;max-width:420px}
-.stage{width:min(76vw,300px);margin:12px auto -34px}
+.stage{width:min(94vw,390px);margin:26px auto -8px}
 .ask{grid-template-columns:1fr;gap:0}.ask>div{padding-block:0 8px;text-align:center}.ask h2,.ask .lead{text-align:center;margin-inline:auto}
 .point{width:min(100%,460px);margin-inline:auto}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
