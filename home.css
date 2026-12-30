@@ -71,12 +71,13 @@ h4{font-size:22px;line-height:1.3}
 .why span{color:var(--g)}
 
 /* about and story */
-/* story: the photo is a scene that melts into the page, then a gold thread leads down through the beats */
-.st2{padding-top:clamp(20px,3vw,40px)}
-.scene{position:relative;max-width:1340px;margin:auto;text-align:center}
-.scene img{display:block;width:100%;height:clamp(600px,56vw,780px);object-fit:cover;object-position:50% 5%;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.35) 3%,rgba(0,0,0,.9) 8%,#000 11%,#000 50%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.25) 84%,transparent),linear-gradient(90deg,transparent,rgba(0,0,0,.1) 5%,rgba(0,0,0,.5) 14%,#000 26%,#000 70%,rgba(0,0,0,.5) 85%,rgba(0,0,0,.1) 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,rgba(0,0,0,.35) 3%,rgba(0,0,0,.9) 8%,#000 11%,#000 50%,rgba(0,0,0,.72) 66%,rgba(0,0,0,.25) 84%,transparent) intersect,linear-gradient(90deg,transparent,rgba(0,0,0,.1) 5%,rgba(0,0,0,.5) 14%,#000 26%,#000 70%,rgba(0,0,0,.5) 85%,rgba(0,0,0,.1) 95%,transparent)}
-.scene h2{position:relative;margin:-96px auto 0;padding:0 22px;font-size:clamp(40px,6.2vw,78px);line-height:1.08;text-wrap:balance}
-.path{position:relative;max-width:1000px;display:grid;gap:26px;padding-block:120px 0;margin-top:0}
+/* story: cut-out portrait in a warm brown disc with loose gold threads, melting down into a gold line through the beats */
+.st2>h2{padding:0 22px;text-align:center;font-size:clamp(38px,5.4vw,66px);line-height:1.1;text-wrap:balance}
+.me-ring{position:relative;width:min(86vw,500px);aspect-ratio:1;margin:clamp(58px,6vw,84px) auto 0}
+.me-ring svg{position:absolute;inset:0;width:100%;overflow:visible;-webkit-mask:linear-gradient(#000 64%,transparent 98%);mask:linear-gradient(#000 64%,transparent 98%)}
+.me-ring .th{transform-origin:300px 300px}
+.me-ring img{position:absolute;bottom:0;left:0;width:100%;height:auto}
+.path{position:relative;max-width:1000px;display:grid;gap:26px;padding-block:100px 0;margin-top:0}
 .path::before{content:"";position:absolute;top:28px;bottom:-64px;left:50%;width:1.5px;background:linear-gradient(transparent,#b7975f 14%,#b7975f 80%,transparent);transform-origin:top}
 .beat{position:relative;width:calc(50% - 52px);line-height:1.75}
 .beat:nth-child(even){margin-inline-start:auto}
@@ -90,10 +91,10 @@ h4{font-size:22px;line-height:1.3}
 .why-me{max-width:36em;margin:34px auto 0;line-height:1.75}
 .st2-sign{margin-top:20px;font:700 25px 'Frank Ruhl Libre',Georgia,serif}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.path::before{animation:thread linear both;animation-timeline:view();animation-range:entry 20% exit 10%}
-.scene img{animation:drift linear both;animation-timeline:view()}}}
+.path::before{animation:thread linear both;animation-timeline:view();animation-range:entry 20% exit 10%}}}
 @keyframes thread{from{transform:scaleY(.05)}}
-@keyframes drift{from{object-position:50% 9%}to{object-position:50% 1%}}
+@media(prefers-reduced-motion:no-preference){.me-ring .th{animation:turn 60s linear infinite}.me-ring .t2{animation-duration:80s;animation-direction:reverse}.me-ring .t3{animation-duration:100s}}
+@keyframes turn{to{transform:rotate(360deg)}}
 
 /* cards: one look everywhere */
 .svcs{padding-top:clamp(40px,5vw,60px)}
@@ -214,7 +215,6 @@ body{font-size:17px}
 .point{width:min(100%,460px);margin-inline:auto}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
 .why{gap:14px}.why li{padding:18px 20px}
-.scene img{height:600px;object-position:22% 0;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.2) 4%,#000 14%,#000 58%,rgba(0,0,0,.7) 74%,rgba(0,0,0,.22) 90%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.2) 4%,#000 14%,#000 58%,rgba(0,0,0,.7) 74%,rgba(0,0,0,.22) 90%,transparent)}.scene h2{margin-top:-104px}
 .path{padding-top:84px;gap:38px}.path::before{left:auto;right:26px;top:22px;bottom:-54px}
 .beat,.beat:nth-child(even){width:auto;margin:0;padding-inline-start:32px}.beat::before,.beat:nth-child(even)::before{inset-inline:0 auto}
 .peak{margin-top:78px}
