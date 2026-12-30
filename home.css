@@ -1,5 +1,5 @@
 /* Home page: soft yellow with a touch of gold, one card style, one spacing rhythm */
-:root{color-scheme:light;--sun:#fdefb8;--pale:#fffae8;--paper:#fffefa;--gold:#b98d35;--goldink:#7a5813;--btn:#f4d06a;--k:#2b2418;--g:#665c4a;--line:#eee0b8;--r:20px}
+:root{color-scheme:light;--sun:#f1da8f;--silk:#f9ebb9;--pale:#fcf6e2;--paper:#fffdf7;--gold:#ab8027;--goldink:#6b4b0c;--btn:#dfba57;--k:#251d10;--g:#5c5240;--line:#e9d9a9;--r:20px}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--paper);color:var(--k);font:18px/1.7 Heebo,Arial,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ h4{font-size:22px;line-height:1.3}
 .wa{width:22px;height:22px;flex:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 30px;border:0;border-radius:28px;background:var(--btn);color:var(--k);font:700 18px/1.2 Heebo,Arial,sans-serif;cursor:pointer;transition:background .2s}
-.btn:hover{background:#eac45f}
+.btn:hover{background:#d1a93f}
 .hero .btn{background:var(--k);color:#fffaf0}.hero .btn:hover{background:#463b28}
 
 /* header */
@@ -37,17 +37,17 @@ h4{font-size:22px;line-height:1.3}
 .menu-btn{display:none;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:22px;background:none;color:var(--k);font:500 16px Heebo,Arial,sans-serif;cursor:pointer}
 
 /* hero: the photo stands on the bottom edge of the section */
-.heroband{background:var(--sun);overflow:hidden}
+.heroband{background:radial-gradient(75% 60% at 72% 60%,var(--silk),transparent) var(--sun);overflow:hidden}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;min-height:600px}
 .card{order:-1;align-self:center;padding-block:48px 64px}
-.sub{font-size:20px;color:#4b4230;margin:20px 0 30px;max-width:27em;text-wrap:pretty}
+.sub{font-size:20px;color:#43381f;margin:20px 0 30px;max-width:27em;text-wrap:pretty}
 .alt{display:block;width:max-content;max-width:100%;margin-top:16px;padding-block:6px}
 .alt b,.hquote b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
 .trust{font-size:16px;color:var(--g);margin-top:14px}
-.hquote{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:26px;padding-top:20px;border-top:1px solid #e3cd8c;font-size:17px}
+.hquote{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:26px;padding-top:20px;border-top:1px solid #d4b665;font-size:17px}
 .hquote b{font-weight:500;color:var(--goldink)}
 .stage{position:relative;height:570px;overflow:hidden}
-.stage::before{content:"";position:absolute;left:50%;bottom:-50px;width:min(450px,100%);aspect-ratio:1;border-radius:50%;background:#f8dd88;transform:translateX(-50%)}
+.stage::before{content:"";position:absolute;left:50%;bottom:-50px;width:min(450px,100%);aspect-ratio:1;border-radius:50%;background:linear-gradient(200deg,#ecca6c,#d6ac45);transform:translateX(-50%)}
 .me{position:absolute;bottom:-146px;left:50%;width:min(366px,88%);max-width:none;transform:translateX(-50%)}
 
 /* what is a landing page */
@@ -71,7 +71,7 @@ h4{font-size:22px;line-height:1.3}
 .st2-ph img{width:210px;height:210px;border-radius:50%;margin:0 auto 26px}
 .st2-body{display:grid;gap:18px;margin-top:24px}
 .st2-first{font-weight:500}
-.st2-q{margin:10px 0;padding-block:24px;border-block:1px solid #e3cd8c;text-align:center;font:700 clamp(24px,2.7vw,31px)/1.35 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
+.st2-q{margin:10px 0;padding-block:24px;border-block:1px solid #d4b665;text-align:center;font:700 clamp(24px,2.7vw,31px)/1.35 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
 .st2-sign{font:700 23px 'Frank Ruhl Libre',Georgia,serif}
 .st2-sign svg{display:none}
 
@@ -106,7 +106,7 @@ h4{font-size:22px;line-height:1.3}
 .incl{margin-top:72px}
 .incl>h3{text-align:center;font-size:30px}
 .gcards{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:28px}
-.gc{padding-block:20px;border-top:1px solid #e3cd8c}
+.gc{padding-block:20px;border-top:1px solid #d4b665}
 .gc p{color:var(--g);margin-top:4px}
 
 /* free check */
@@ -140,20 +140,20 @@ h4{font-size:22px;line-height:1.3}
 .c2-row{display:flex}.c2-out{justify-content:flex-end;margin-bottom:16px}.c2-out:last-child{margin-bottom:0}
 .c2-q,.c2-ab{max-width:85%;padding:11px 17px;border-radius:18px;font:500 17px/1.6 Heebo,Arial,sans-serif}
 .c2-q{border:1px solid var(--line);border-start-start-radius:5px}
-.c2-ab{background:var(--sun);font-weight:400;border-end-end-radius:5px}
+.c2-ab{background:#f7e8b6;font-weight:400;border-end-end-radius:5px}
 
 /* contact and footer */
-.final{background:var(--sun)}
-.final .lead{color:#4b4230}
+.final{background:radial-gradient(60% 65% at 50% 50%,var(--silk),transparent) var(--sun)}
+.final .lead{color:#43381f}
 .endform{max-width:520px;margin:34px auto 0}
 .ph{display:block;text-align:center;margin-top:30px;font:700 29px 'Frank Ruhl Libre',Georgia,serif}
 .frow{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
 .frow a{display:flex;align-items:center;gap:9px;min-height:44px}
 .frow svg{width:32px;height:32px}
-footer{background:var(--sun);font-size:15px;color:#584e3a}
+footer{background:var(--sun);font-size:15px;color:#4d4229}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding-block:24px calc(96px + env(safe-area-inset-bottom,0px))}
-footer .in::before{content:"";flex-basis:100%;border-top:1px solid #e3cd8c;margin-bottom:10px}
-.flinks{--soft:#584e3a;--ink:#2b2418}
+footer .in::before{content:"";flex-basis:100%;border-top:1px solid #d4b665;margin-bottom:10px}
+.flinks{--soft:#4d4229;--ink:#2b2418}
 .fabs{position:fixed;left:16px;bottom:calc(16px + var(--cbh,0px) + env(safe-area-inset-bottom,0px));z-index:9}
 .fab{display:block}.fab svg{display:block;width:56px;height:56px}
 
@@ -165,9 +165,9 @@ footer .in::before{content:"";flex-basis:100%;border-top:1px solid #e3cd8c;margi
 
 @media(max-width:1080px){
 .menu-btn{display:block}.soc{margin-inline-start:auto}
-.links{display:none;position:absolute;top:100%;inset-inline:0;margin:0;padding:4px 22px 16px;background:var(--sun);border-bottom:1px solid #e3cd8c;flex-direction:column;gap:0;font-size:18px}
+.links{display:none;position:absolute;top:100%;inset-inline:0;margin:0;padding:4px 22px 16px;background:var(--sun);border-bottom:1px solid #d4b665;flex-direction:column;gap:0;font-size:18px}
 .links.open{display:flex}
-.links a{padding-block:12px;border-top:1px solid #eeda9f}
+.links a{padding-block:12px;border-top:1px solid #dfc374}
 }
 @media(max-width:820px){
 body{font-size:17px}
