@@ -47,8 +47,8 @@ h4{font-size:22px;line-height:1.3}
 .hquote{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:26px;padding-top:20px;border-top:1px solid #e3cd8c;font-size:17px}
 .hquote b{font-weight:500;color:var(--goldink)}
 .stage{position:relative;height:570px;overflow:hidden}
-.stage::before{content:"";position:absolute;left:50%;bottom:-50px;width:450px;height:450px;border-radius:50%;background:#f8dd88;transform:translateX(-50%)}
-.me{position:absolute;top:48px;left:50%;width:366px;max-width:none;transform:translateX(-50%)}
+.stage::before{content:"";position:absolute;left:50%;bottom:-50px;width:min(450px,100%);aspect-ratio:1;border-radius:50%;background:#f8dd88;transform:translateX(-50%)}
+.me{position:absolute;bottom:-146px;left:50%;width:min(366px,88%);max-width:none;transform:translateX(-50%)}
 
 /* what is a landing page */
 .wl-def{font:700 clamp(23px,2.4vw,29px)/1.4 'Frank Ruhl Libre',Georgia,serif;text-align:center;max-width:24em;margin:22px auto 0;text-wrap:balance}
@@ -176,7 +176,7 @@ body{font-size:17px}
 .heroband .in{padding-inline:0}.card{padding-inline:22px;background:var(--paper);border-radius:26px 26px 0 0;position:relative}
 .sub{font-size:18px;margin:14px auto 22px}.alt{margin-inline:auto}.hquote{justify-content:center;border-color:var(--line)}
 .hero .btn{width:100%;max-width:420px}
-.stage{height:330px}.stage::before{width:340px;height:340px;bottom:-60px}.me{width:216px;top:20px}
+.stage{height:330px}.stage::before{width:340px;bottom:-60px}.me{width:216px;bottom:-84px}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr;gap:26px}
 .steps::before{top:26px;bottom:60px;inset-inline:26px auto;border-top:0;border-inline-start:1px solid var(--gold)}
