@@ -8,175 +8,9 @@
 <title>איתי חולי – בניית דפי נחיתה ושדרוג דפים קיימים</title>
 <meta name="description" content="איתי חולי בונה דפי נחיתה חדשים מאפס ומשדרג דפי נחיתה קיימים לעסקים בכל הארץ, בעבודה אונליין, כדי שהעסק שלכם ייראה מקצועי, יציג את עצמו במיטבו ויקבל יותר פניות.">
 <script src="boot.js?v=1797883000"></script>
-<link rel="preload" href="gf/Rubik-900-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-sans-hebrew-hebrew-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=1797560000">
-<link rel="stylesheet" href="gf/fonts.css?v=1797552000">
-<link rel="stylesheet" href="landing.css?v=1798027200">
-<style>
-*{box-sizing:border-box;margin:0;min-width:0}
-:root{color-scheme:light;--y:#ffcc00;--k:#151515;--g:#5c5c5c;--line:#e8e8e4;--soft:#f6f6f3}
-html{scroll-behavior:smooth}
-body{background:#fff;color:var(--k);font:17px/1.6 Rubik,Heebo,sans-serif;direction:rtl;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
-.in{max-width:1120px;margin-inline:auto;padding-inline:max(20px,4vw)}
-h2{font:800 clamp(30px,6vw,44px)/1.12 Rubik;letter-spacing:-.015em}
-.lead{color:var(--g);font-size:17.5px;margin-top:12px;max-width:36em}
-.sec{padding-block:clamp(56px,9vw,100px)}
-.wa{width:22px;height:22px;flex:none}
-.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:16px;font:700 17.5px Rubik}
-.btn.dark{background:var(--k);color:#fff}
-.btn.dark .wa{color:#25d366}
-.btn.line{border:1.5px solid var(--k)}
-
-/* header */
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
-.brand{font:800 20px Rubik}
-.brand span{display:block;font:400 13px Rubik;color:#6b6b6b;margin-top:-2px}
-.chip{display:flex;align-items:center;gap:8px;background:#f3f3f1;border-radius:999px;padding:9px 14px;font:500 15px Rubik}
-.chip svg{width:18px;height:18px;color:#1faa53}
-nav.links{display:none;gap:26px;font:500 15px Rubik;color:#444}
-
-/* hero: the circle stays exactly as approved */
-.stage{position:relative;height:340px;margin-top:4px;overflow:hidden}
-.sun{position:absolute;width:280px;height:280px;border-radius:50%;background:var(--y);left:50%;top:40px;transform:translateX(-50%)}
-.ring{position:absolute;width:336px;height:336px;border-radius:50%;border:1.5px dashed #d9d9d4;left:50%;top:12px;transform:translateX(-50%)}
-.me{position:absolute;left:50%;transform:translateX(-50%);bottom:-70px;width:196px}
-.badge{position:absolute;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.28);font:500 13.5px/1.3 Rubik;display:flex;gap:9px;align-items:center}
-.badge i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
-.b1{right:8px;top:36px}.b1 i{background:#e8f8ee;color:#1faa53}
-.b2{left:8px;top:236px}.b2 i{background:#fff4c2}
-.badge b{display:block;font-weight:700;font-size:14px}
-.card{position:relative;background:#fff;border-radius:30px 30px 0 0;margin-top:-6px;padding:28px 0 34px;box-shadow:0 -18px 30px -24px rgba(0,0,0,.25)}
-h1{font:900 clamp(38px,7vw,58px)/1.08 Rubik;letter-spacing:-.02em}
-.card .sub{color:var(--g);margin-top:14px;font-size:17.5px;max-width:30em}
-.card .btn{width:100%;margin-top:24px}
-.alt{display:block;text-align:center;margin-top:14px;font:500 16px Rubik;color:#333}
-.alt b{border-bottom:2px solid var(--y)}
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;color:#666;font-size:14px}
-.trust span{display:flex;align-items:center;gap:6px}
-.trust span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y)}
-
-/* intro video */
-.about{background:var(--soft)}
-.about .grid{display:grid;gap:28px;align-items:center}
-.about ul{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
-.about li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}
-.about li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5' fill='none' stroke='%23151515' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
-
-/* problem */
-.probs{display:grid;gap:14px;margin-top:30px}
-.pr{border:1px solid var(--line);border-radius:20px;padding:22px}
-.pr .ic{width:46px;height:46px;border-radius:14px;background:var(--k);display:grid;place-items:center}
-.pr .ic svg{width:24px;height:24px;color:var(--y)}
-.pr h3{font:700 19px Rubik;margin-top:14px}
-.pr p{color:var(--g);font-size:16px;margin-top:4px}
-
-/* services */
-.svcs{background:var(--y)}
-.svcs .lead{color:#3b3200}
-.pair{display:grid;gap:14px;margin-top:30px}
-.svc{background:#fff;border-radius:24px;padding:26px 22px}
-.svc small{font:500 14px Rubik;color:#6b6b6b}
-.svc h3{font:800 24px/1.2 Rubik;margin-top:4px}
-.svc p{color:var(--g);font-size:16px;margin-top:8px}
-.svc ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px;font-size:15.5px}
-.svc li{display:flex;gap:9px;align-items:center}
-.svc li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--y);flex:none}
-.svc .btn{width:100%;margin-top:22px}
-
-/* free check */
-.check .box{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);display:grid;gap:26px}
-.cols{display:grid;gap:22px}
-.cols h3{font:700 17px Rubik;margin-bottom:10px}
-.ticks{list-style:none;padding:0;display:grid;gap:8px;font-size:15.5px;color:#333}
-.ticks li{padding-inline-start:20px;position:relative}
-.ticks li:before{content:"";position:absolute;right:0;top:.6em;width:9px;height:9px;border-radius:50%;border:2px solid var(--k)}
-.out{display:grid;gap:10px}
-.out div{background:var(--soft);border-radius:16px;padding:14px 16px;font-size:15.5px;color:#444}
-.out b{display:block;color:var(--k);font-size:16px}
-.fine{font-size:13.5px;color:#6b6b6b}
-
-/* process */
-.steps{display:grid;gap:0;margin-top:30px;counter-reset:s}
-.st{display:grid;grid-template-columns:52px 1fr;gap:16px;padding-block:18px;border-top:1px solid var(--line)}
-.st:last-child{border-bottom:1px solid var(--line)}
-.st i{width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 20px Rubik;font-style:normal}
-.st h3{font:700 19px Rubik;margin-top:4px}
-.st p{color:var(--g);font-size:16px}
-
-/* reels */
-.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:6px;scrollbar-width:none}
-.reel{flex:0 0 62%;max-width:280px;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:9/16;background:#222}
-.reel img{width:100%;height:100%;object-fit:cover}
-.reel span{position:absolute;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.ig{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:700 16px Rubik;border-bottom:2px solid var(--y);padding-bottom:2px}
-
-/* faq */
-.faq{background:var(--soft)}
-details{background:#fff;border-radius:18px;margin-top:10px}
-details:first-of-type{margin-top:28px}
-summary{list-style:none;cursor:pointer;padding:18px 20px;font:600 17px Rubik;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:400 24px/1 Rubik;color:#888}
-details[open] summary:after{content:"–"}
-details p{padding:0 20px 20px;color:var(--g);font-size:16px}
-
-/* final */
-.final{background:var(--k);color:#fff;text-align:center}
-.final h2{color:#fff;max-width:16em;margin-inline:auto}
-.final .lead{color:#bdbdbd;margin-inline:auto}
-.final .btn{margin-top:28px;background:var(--y);color:var(--k)}
-.final .btn .wa{color:var(--k)}
-.final .ph{display:block;margin-top:16px;color:#bbb;font-size:15px}
-footer{padding-block:26px;font-size:14px;color:#6b6b6b;border-top:1px solid var(--line)}
-footer .in{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
-
-
-
-
-/* reference style: soft patterned hero, centered headings, gold-yellow buttons, lead bar */
-.heroband{background:#fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l24 24-24 24L4 28z' fill='none' stroke='%23f6edcc' stroke-width='1'/%3E%3Ccircle cx='28' cy='28' r='3' fill='none' stroke='%23f6edcc'/%3E%3C/svg%3E");border-bottom:1px solid #f1e6c2}
-.heroband .card{background:transparent;box-shadow:none}
-.btn.gold{background:var(--y);color:var(--k);box-shadow:0 10px 22px -12px rgba(160,120,0,.7)}
-.btn.dark{background:var(--y);color:var(--k);box-shadow:0 10px 22px -12px rgba(160,120,0,.7)}
-.btn.dark .wa{color:#128c4a}
-.leadwrap{position:relative;z-index:2;margin-top:-34px}
-.leadbar{background:#fff;border:1px solid #efe3b8;border-radius:22px;padding:22px 20px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);outline:6px solid rgba(255,204,0,.18)}
-.leadbar .lt{font:800 22px/1.2 Rubik;text-align:center}
-.fields{display:grid;gap:10px;margin-top:16px}
-.fields label:not(.cbox) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.fields input:not([type=checkbox]){width:100%;height:54px;border:1px solid #dcdcd6;border-radius:12px;padding:0 14px;font:16px Rubik;background:#fbfbf9;text-align:right}
-.fields input:not([type=checkbox]):focus{outline:3px solid rgba(255,204,0,.6);border-color:#e0b400}
-.fields .btn{width:100%}
-.leadbar .fine{text-align:center;margin-top:10px}
-.sec h2,.sec>.in>.lead{text-align:center;margin-inline:auto}
-.sec>.in>h2:after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--y);margin:16px auto 0}
-.about h2,.check h2{text-align:start}
-.about h2:after{display:none}
-.svcs .svc .btn{background:var(--k);color:#fff}
-@media (min-width:900px){
-  .fields{grid-template-columns:1fr 1fr 1.3fr auto}
-  .fields .btn{width:auto}
-  .leadbar{padding:28px 32px}
-}
-@media (min-width:900px){
-  nav.links{display:flex}
-  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding-block:30px 60px}
-  .card{box-shadow:none;border-radius:0;padding:0;margin:0}
-  .card .btn{width:auto}.alt,.trust{text-align:start;justify-content:flex-start}
-  .stage{height:520px;order:2}
-  .sun{width:420px;height:420px;top:50px}.ring{width:500px;height:500px;top:10px}.me{width:290px;bottom:-110px}
-  .b1{right:20px;top:90px}.b2{left:10px;top:360px}
-  .about .grid{grid-template-columns:1.1fr 1fr;gap:56px}
-  .probs{grid-template-columns:repeat(3,1fr)}
-  .pair{grid-template-columns:1fr 1fr}
-  .cols{grid-template-columns:1fr 1fr}
-  .reel{flex-basis:30%}
-}
-</style>
-<link rel="stylesheet" href="polish.css?v=1798030000">
+<link rel="stylesheet" href="home.css?v=1798700000">
 <link rel="canonical" href="https://itayhuli.co.il/">
 <meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="QOrPgo6CEzbN2jhphIx7CWPKZFSmTK1I3acoCE6FdEA">
@@ -194,189 +28,145 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icon-32.png">
 <link rel="apple-touch-icon" href="brand/icon-180.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffcc00">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "איתי חולי – דפי נחיתה", "description": "איתי חולי בונה דפי נחיתה חדשים מאפס ומשדרג דפי נחיתה קיימים לעסקים בכל הארץ, בעבודה אונליין, כדי שהעסק שלכם ייראה מקצועי, יציג את עצמו במיטבו ויקבל יותר פניות.", "url": "https://itayhuli.co.il/", "image": "https://itayhuli.co.il/brand/og-image.jpg", "logo": "https://itayhuli.co.il/brand/icon-512.png", "telephone": "+972-52-201-0678", "areaServed": {"@type": "Country", "name": "Israel"}, "founder": {"@type": "Person", "name": "איתי חולי"}, "sameAs": ["https://www.instagram.com/itayhuli.official/"], "knowsLanguage": "he"}</script>
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
-<div class="topbar"><header class="in top"><div class="brand">איתי חולי<span>דפי נחיתה לעסקים</span></div>
-<nav class="links" id="mnav" aria-label="תפריט ראשי"><a href="#top">ראשי</a><a href="#what">מה זה דף נחיתה</a><a href="#about">אודות</a><a href="#services">שירותים</a><a href="#check">בדיקה חינם</a><a href="#process">איך עובדים</a><a href="#reviews">המלצות</a><a href="#faq">שאלות נפוצות</a><a href="#contact">צור קשר</a></nav>
-<div class="soc"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="פתיחת התפריט"><i aria-hidden="true"></i><span>תפריט</span></button><a data-goatcounter-click="instagram" class="logo" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg><use href="#iglogo"/></svg></a><a data-goatcounter-click="whatsapp" class="logo" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg><use href="#walogo"/></svg></a></div></header></div>
+<div class="topbar"><header class="top"><a class="name" href="#top">איתי חולי</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">תפריט</button>
+<nav class="links" id="mnav" aria-label="תפריט ראשי"><a href="#reviews">המלצות</a><a href="#what">מה זה דף נחיתה</a><a href="#services">שירותים</a><a href="#process">איך עובדים</a><a href="#check">בדיקה חינם</a><a href="#about">אודות</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></nav></header></div>
 
-<div class="heroband" id="top"><section class="in hero" id="main" tabindex="-1">
-  <div class="stage">
-    <span class="hring r1" aria-hidden="true"></span><span class="hring r2" aria-hidden="true"></span>
-    <img class="me" src="itay-cut.webp?v=2" alt="איתי חולי" width="426" height="778" fetchpriority="high">
-    <svg class="hart" viewBox="0 0 220 300" aria-hidden="true">
-      <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f6ead0"/></linearGradient></defs>
-      <rect class="ph-body" x="20" y="30" width="140" height="250" rx="24" fill="url(#hg)"/>
-      <rect x="20" y="30" width="140" height="250" rx="24" class="ln"/>
-      <path class="ln" d="M72 44h36"/>
-      <rect x="36" y="62" width="108" height="56" rx="10" class="fillsoft"/>
-      <circle cx="58" cy="84" r="9" class="ln"/><path class="ln" d="M44 112l22-16 16 10 22-18 28 24"/>
-      <path class="ln" d="M36 134h92M36 146h70M36 158h80"/>
-      <rect x="36" y="176" width="108" height="26" rx="13" class="btnfill"/>
-      <path d="M62 189h56" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
-      <path class="ln" d="M36 222h108M36 236h84M36 250h96" opacity=".55"/>
-      <g class="bub"><path d="M128 18h70a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-52l-14 12v-12h-4a14 14 0 0 1-14-14V32a14 14 0 0 1 14-14z" fill="#fff" stroke="#b8904a" stroke-width="1.6"/>
-      <circle class="d d1" cx="150" cy="45" r="4"/><circle class="d d2" cx="165" cy="45" r="4"/><circle class="d d3" cx="180" cy="45" r="4"/></g>
-    </svg>
-    <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.4 2.6 8.4 11 11-8.4 2.6-10.4 5.6-11 11-.6-5.4-2.6-8.4-11-11 8.4-2.6 10.4-5.6 11-11z"/></svg>
-    <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.4 2.6 8.4 11 11-8.4 2.6-10.4 5.6-11 11-.6-5.4-2.6-8.4-11-11 8.4-2.6 10.4-5.6 11-11z"/></svg>
-    <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.4 2.6 8.4 11 11-8.4 2.6-10.4 5.6-11 11-.6-5.4-2.6-8.4-11-11 8.4-2.6 10.4-5.6 11-11z"/></svg>
-  </div>
-  <div class="card">
-    <p class="hbadge"><span class="dot" aria-hidden="true"></span>אונליין, לעסקים בכל הארץ</p>
-    <h1>דף נחיתה שבנוי להביא הודעות, לא רק כניסות.</h1>
-    <p class="sub">אני איתי חולי. אני בונה דפי נחיתה חדשים ומשדרג דפים קיימים, כדי שמי שמגיע מהפרסום שלכם יבין מהר למה לבחור בכם, ויפנה.</p>
-    <a data-goatcounter-click="whatsapp" class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#wa"/></svg>בדיקה חינם לדף שלכם</a>
-    <a class="alt" href="#services">אין לכם דף? <b>נבנה אחד מאפס</b></a>
-    <div class="trust"><span>בלי התחייבות</span><span>עבודה ישירה מולי</span><span>רק דפי נחיתה</span></div>
-    <a class="hquote" href="#reviews"><span class="qm" aria-hidden="true">”</span><span>״אין עליך, שם לב לפרטים הקטנים״</span><b>להמלצות מלקוחות</b></a>
-  </div>
-</section></div>
-
-<section class="sec wl" id="what" aria-labelledby="what-t"><div class="in">
-  <p class="kick">למי שלא יודע</p>
-  <h2 id="what-t">מה זה דף נחיתה?</h2>
-  <p class="wl-def fx">דף נחיתה הוא עמוד אחד באינטרנט, שכל המטרה שלו היא שלקוחות יפנו אליכם.</p>
-  <p class="wl-sub">הוא לא אתר עם הרבה עמודים ותפריטים, אלא עמוד ממוקד שמספר מי אתם, מה אתם מציעים, ואיך פונים אליכם בלחיצה.</p>
-
-  <h3 class="wl-h">הגשר בין הרשתות החברתיות אליכם</h3>
-  <ol class="flow fx">
-    <li><span class="fcirc"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#iground"/></svg></span><b>רואים אתכם ברשתות</b><span>באינסטגרם או בפייסבוק, ועוד לא מכירים אתכם</span></li>
-    <li class="mid"><span class="fcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 11.5h8M8 15h5"/></svg></span><b>מגיעים לדף הנחיתה</b><span>מקבלים עוד פרטים ומבינים מי אתם ומה אתם מציעים</span></li>
-    <li><span class="fcirc"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#walogo"/></svg></span><b>פונים אליכם בביטחון</b><span>בוואטסאפ, בלחיצה אחת</span></li>
-  </ol>
-  <p class="wl-note">קישור ישיר לוואטסאפ מבקש מהצופה לפנות לפני שהוא יודע מספיק, והרבה אנשים פשוט לא ילחצו. דף הנחיתה הוא שלב הביניים.</p>
-
-  <h3 class="wl-h">למה זה עדיף לכם?</h3>
-  <ul class="why">
-    <li class="fx" style="--i:0"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><circle cx="4" cy="12" r="1.2"/></svg></span><div><b>פחות אנשים הולכים לאיבוד.</b><span>מי שלוחץ על המודעה או על הקישור בביו מגיע ישר להצעה שלכם, בלי לחפש בין עמודים.</span></div></li>
-    <li class="fx" style="--i:1"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>רושם מקצועי.</b><span>דף מסודר וברור בונה אמון, ולקוח שסומך עליכם פונה בביטחון.</span></div></li>
-    <li class="fx" style="--i:2"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 10.5V9a1.5 1.5 0 013 0v2"/><path d="M15 10.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-.5a6 6 0 01-4.8-2.4L4.6 15.4a1.5 1.5 0 012.3-1.9L9 15.5"/></svg></span><div><b>פנייה בלחיצה אחת.</b><span>כפתור וואטסאפ או טופס קצר, שנוח להשתמש בהם בטלפון, כי משם מגיעים רוב הלקוחות.</span></div></li>
-    <li class="fx" style="--i:3"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M9 10.5l2 2 4-4"/></svg></span><div><b>פחות הסברים חוזרים.</b><span>מה אתם עושים, למה לבחור בכם ואיך עובדים, הכול כתוב במקום אחד. מי שפונה כבר מבין מה הוא רוצה.</span></div></li>
-    <li class="fx" style="--i:4"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>עובד בשבילכם גם כשאתם עסוקים.</b><span>הדף מציג את העסק בכל שעה, גם כשאתם בעבודה או בבית.</span></div></li>
-    <li class="fx" style="--i:5"><span class="wcirc"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.5-1.5"/></svg></span><div><b>קישור אחד לכל מקום.</b><span>לביו באינסטגרם, לפרסום בפייסבוק ובגוגל, לוואטסאפ ולכרטיס ביקור.</span></div></li>
-  </ul>
-</div></section>
-
-<section class="sec ab" id="about"><div class="in ab-grid solo">
-  <div class="ab-txt fx">
-    <p class="kick">נעים להכיר</p>
-    <h2>נעים מאוד, אני איתי.</h2>
-    <p class="ab-lead">אני בונה דפי נחיתה, ורק דפי נחיתה. קודם אני מבין מה העסק שלכם באמת צריך, ורק אחר כך מציע משהו. אתם עובדים מולי ישירות, מהשיחה הראשונה ועד שהדף באוויר.</p>
-  </div>
-</div></section>
-
-<section class="sec st2" id="story" aria-labelledby="story-t"><div class="in">
-  <figure class="st2-ph fx"><span class="st2-ring" aria-hidden="true"></span><img src="itay-story-round.webp?v=2" width="420" height="420" loading="lazy" decoding="async" alt="איתי חולי בסמטת אבן עתיקה"></figure>
-  <p class="kick">הסיפור שלי</p>
-  <h2 id="story-t">למה הקמתי את העסק הזה</h2>
-  <div class="st2-body">
-    <p class="st2-first fx">מגיל קטן רציתי להקים עסק משלי. ניסיתי כמה עסקים, וחיפשתי את התחום שבו אני באמת יכול לעזור לאנשים.</p>
-    <p class="fx">בדרך ראיתי הרבה בעלי עסקים שעובדים קשה, משקיעים בעסק את כל מה שיש להם, ובכל זאת לא מגיעות מספיק פניות. ראיתי איך זה שוחק אותם. יש רגעים שהם מתבאסים ושואלים את עצמם: אולי לוותר? אולי לסגור? לא כי העסק לא טוב, אלא כי הלקוחות פשוט לא מוצאים אותם.</p>
-    <blockquote class="st2-q fx"><p>עסק טוב לא צריך להיסגר רק כי הלקוחות לא מצאו אותו.</p></blockquote>
-    <p class="fx">בשביל זה הקמתי את העסק. דף נחיתה טוב הוא המקום שבו מי שמתעניין בכם מבין מהר מה אתם מציעים, ופונה. אני כאן כדי לבנות לכם דף כזה, ולעזור לכם להביא כמה שיותר פניות.</p>
-    <p class="st2-sign fx">איתי חולי<svg viewBox="0 0 160 14" aria-hidden="true"><path d="M3 9c30-6 62-7 92-3 20 2.5 40 2 62-3"/></svg></p>
-  </div>
-</div></section>
-
-<section class="sec svcs" id="services"><div class="in">
-  <h2>שני שירותים. מטרה אחת.</h2>
-  <p class="lead">לפעמים צריך דף חדש, ולפעמים מספיק לשפר את מה שכבר יש. קודם נבין מה נכון לכם.</p>
-  <p class="proof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>עסקים כבר בנו איתי את דף הנחיתה שלהם. <b>עכשיו תורך.</b></span></p>
-  <div class="pair">
-    <div class="svc"><small>עדיין אין לכם דף נחיתה?</small><h3>דף נחיתה חדש, מאפס</h3><p>דף שמסביר בפשטות מה העסק שלכם עושה ולמה כדאי לבחור דווקא בכם, כדי שלקוחות יפנו אליכם בקלות. אפשר גם דף לאירוע מסוים, כמו סדנה, הרצאה, השקה או מבצע.</p><form class="wform" data-intro="היי איתי, אני רוצה דף נחיתה חדש." novalidate><label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label><label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" required placeholder="לדוגמה: קוסמטיקאית בחיפה"></label><label class="fl"><span>קישור לאתר או לאינסטגרם של העסק <em>(לא חובה)</em></span><input name="url" inputmode="url" dir="ltr" placeholder="https://"></label><label class="cbox"><input type="checkbox" name="consent" id="fn-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label><p class="ferr" role="alert"></p><button class="btn dark" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>אני רוצה דף נחיתה חדש</button><p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p></form></div>
-    <div class="svc"><small>כבר יש לכם דף נחיתה?</small><h3>שדרוג הדף הקיים</h3><p>הדף קיים אבל לא מביא מספיק פניות? מזהים מה מפריע, ומשפרים רק את מה שצריך.</p><form class="wform" data-intro="היי איתי, יש לי דף נחיתה ואני רוצה לשדרג אותו." novalidate><label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label><label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" required placeholder="לדוגמה: קוסמטיקאית בחיפה"></label><label class="fl"><span>קישור לדף הנחיתה שלכם <em>(לא חובה)</em></span><input name="url" inputmode="url" dir="ltr" placeholder="https://"></label><label class="cbox"><input type="checkbox" name="consent" id="fu-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label><p class="ferr" role="alert"></p><button class="btn dark" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>אני רוצה לשדרג את הדף</button><p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p></form></div>
-  </div>
-  <div class="incl">
-    <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
-    <h3>מה מקבלים</h3>
-    <p class="incl-lead">בדף חדש מקבלים את כל אלה. בשדרוג, אני משלים את מה שחסר לדף שלכם.</p>
-    <ul class="gcards">
-      <li class="gc k1" style="--i:0"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path class="acc" d="M13 20h7"/></svg><h4>טקסטים ועיצוב</h4><p>נכתבים ומעוצבים במיוחד לעסק שלכם.</p></li>
-      <li class="gc k2" style="--i:1"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path class="acc" d="M10.5 18.5h3"/></svg><h4>מותאם לטלפון</h4><p>עם כפתור וואטסאפ לפנייה מהירה, וכפתורים לרשתות החברתיות שלכם, כמו אינסטגרם ופייסבוק.</p></li>
-      <li class="gc k3" style="--i:2"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/><path class="acc" d="M3 12h18"/></svg><h4>הדף עולה לאוויר</h4><p>הדף יושב בחברת אחסון, עם קישור קבוע שכולל את שם החברה. האחסון בתשלום נפרד. רוצים כתובת רק בשם העסק? רוכשים דומיין בעצמכם, ואני אכוון אתכם איפה.</p></li>
-      <li class="gc k6" style="--i:3"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M6 18v-5M12 18V8"/><path class="acc" d="M18 18v-9"/></svg><h4>מעקב כניסות</h4><p>רואים מהטלפון כמה אנשים נכנסו לדף.</p></li>
-    </ul>
-  </div>
+<main id="main" tabindex="-1">
+<section class="hero" id="top">
+<div class="hero-t">
+<h1>דף נחיתה שבנוי להביא לכם הודעות.</h1>
+<p class="lead">אני איתי חולי. אני בונה דפי נחיתה חדשים ומשדרג דפים קיימים, כדי שמי שמגיע מהפרסום שלכם יבין מהר למה לבחור בכם, ויפנה.</p>
+<div class="hero-a"><a data-goatcounter-click="whatsapp" class="btn" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>בדיקה חינם לדף שלכם</a><a class="txt" href="#contact" data-pick="new">אין לכם דף? נבנה אחד</a></div>
+<p>בלי התחייבות. עובדים ישירות מולי, אונליין, מכל הארץ.</p>
 </div>
-</div></section>
+<div class="hero-p"><img src="itay-alley.webp" srcset="itay-alley-560.webp 560w, itay-alley.webp 840w" sizes="(max-width:820px) 100vw, 44vw" width="840" height="1120" fetchpriority="high" alt="איתי חולי עומד בסמטת אבן עתיקה"></div>
+</section>
 
-<section class="sec check" id="check"><div class="in"><div class="box">
-  <div><h2>לא בטוחים? נתחיל בבדיקה חינם.</h2><p class="lead">שלחו לי קישור לדף. אעבור עליו ואחזור אליכם עם מה שראיתי: מה עובד ומה כדאי לשפר.</p></div>
-  <div class="cols">
-    <div><h3>על מה אני מסתכל</h3><ul class="ticks"><li>האם המסר ברור מהשנייה הראשונה</li><li>איך הדף נראה ועובד בטלפון</li><li>האם יש קריאה ברורה לפעולה</li><li>כמה קל ליצור איתכם קשר</li><li>מה עלול להפריע לגולש לפנות</li></ul></div>
-    <div><h3>מה יכול לצאת מהבדיקה</h3><div class="out"><div><b>הדף שלכם בסדר</b>אגיד לכם, ותמשיכו בראש שקט.</div><div><b>יש מה לשפר</b>תשמעו מה כדאי לשנות, ותחליטו איך להתקדם.</div><div><b>כדאי לבנות מחדש</b>אסביר למה, ונדבר על זה רק אם זה מתאים לכם.</div></div></div>
-  </div>
-  <div><a data-goatcounter-click="whatsapp" class="btn dark" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#wa"/></svg>שלחו לי את הדף לבדיקה</a><p class="fine" style="margin-top:12px">בדיקה ראשונית לפי מה שרואים בדף, בלי גישה לנתוני הקמפיינים. היא מזהה בעיות ואפשרויות לשיפור, ולא מבטיחה כמות פניות מסוימת.</p></div>
-</div></div></section>
+<section class="sec grey rev" id="reviews" aria-labelledby="reviews-t">
+<div class="rev-t"><h2 id="reviews-t">מה לקוחות כתבו לי</h2>
+<p class="big">״ממש הרגשתי שיש לי פרטנר לתהליך ולא סתם מישהו שבונה לי דף נחיתה.״</p>
+<figure><img src="media/reviews/r3.webp" width="720" height="427" loading="lazy" decoding="async" alt="הודעת וואטסאפ: אני רוצה להמליץ על איתי שבנה לי דף נחיתה באופן מקצועי ביותר בנחת בשמחה והמון סבלנות לשיגעונות שלי על הדרך וההסברים לאורך כל הזמן. למי שמתעניין בדף נחיתה איתי זה הכתובת אין שאלה! התשובה שלי: תודה רבה."></figure>
+<p class="small">צילומי מסך מתוך הודעות של לקוחות. בלי שמות, לשמירה על הפרטיות שלהם.</p></div>
+<figure><img src="media/reviews/r1.webp" width="720" height="1180" loading="lazy" decoding="async" alt="הודעת וואטסאפ מלקוחה: אני פשוט אוהבת את הראש שלך!! אתה לא רק בא לבצע משימה, אתה באמת חושב איתי, שואל את השאלות הנכונות, פתאום מעלה רעיונות שלא חשבתי עליהם, מוסיף דברים, מציע כיוונים ומשדרג את כל התוצאה תוך כדי תנועה. והקטע הכי מטורף? כל זה קרה בכמה שעות בודדות!! ממש הרגשתי שיש לי פרטנר לתהליך ולא סתם מישהו שבונה לי דף נחיתה. אני הכי שמחה שבחרתי לעבוד איתך. התשובה שלי: תודה רבה מאוד, ריגשת אותי מאוד."></figure>
+<figure><img src="media/reviews/r2.webp" width="720" height="791" loading="lazy" decoding="async" alt="שיחת וואטסאפ עם לקוח: אלוףףף, אין עליך, שם לב לפרטים הקטנים. התשובה שלי: כן כן, בסוף גם אני עושה בדיקה ארוכה של כל הדף."></figure>
+</section>
 
-<section class="sec" id="process"><div class="in">
-  <h2>איך עובדים איתי</h2>
-  <p class="lead">ארבעה שלבים פשוטים, ושום דבר לא עולה לאוויר בלי האישור שלכם.</p>
-  <div class="steps">
-    <div class="st"><i>1</i><div><h3>שיחה קצרה</h3><p>מספרים לי על העסק, או שולחים קישור לדף הקיים. בלי התחייבות.</p></div></div>
-    <div class="st"><i>2</i><div><h3>אתם מקבלים טיוטה</h3><p>אני בונה את הדף ושולח לכם לצפייה, עוד לפני שהוא באוויר.</p></div></div>
-    <div class="st"><i>3</i><div><h3>הערות ותיקונים</h3><p>אומרים לי מה לשנות, ואני מתקן.</p></div></div>
-    <div class="st"><i>4</i><div><h3>אישור, והדף באוויר</h3><p>רק אחרי האישור שלכם הדף עולה, ואתם מקבלים את הקישור.</p></div></div>
-  </div>
-</div></section>
+<section class="sec what" id="what" aria-labelledby="what-t">
+<div><h2 id="what-t">מה זה דף נחיתה?</h2>
+<p class="lead">עמוד אחד באינטרנט, שכל המטרה שלו היא שלקוחות יפנו אליכם. מישהו רואה אתכם באינסטגרם או בפייסבוק, נכנס לדף, מבין מי אתם ומה אתם מציעים, ושולח הודעה.</p>
+<p class="lead">קישור ישיר לוואטסאפ מבקש ממנו לפנות לפני שהוא יודע מספיק, והרבה אנשים פשוט לא ילחצו.</p>
+<ul class="rows">
+<li><b>פחות אנשים הולכים לאיבוד</b><span>מי שלוחץ על המודעה או על הקישור בביו מגיע ישר להצעה שלכם, בלי לחפש בין עמודים.</span></li>
+<li><b>רושם מקצועי</b><span>דף מסודר וברור בונה אמון, ולקוח שסומך עליכם פונה בביטחון.</span></li>
+<li><b>פנייה בלחיצה אחת</b><span>כפתור וואטסאפ או טופס קצר, שנוח להשתמש בהם בטלפון. משם מגיעים רוב הלקוחות.</span></li>
+<li><b>פחות הסברים חוזרים</b><span>מה אתם עושים, למה לבחור בכם ואיך עובדים, הכול כתוב במקום אחד. מי שפונה כבר מבין מה הוא רוצה.</span></li>
+<li><b>עובד גם כשאתם עסוקים</b><span>הדף מציג את העסק בכל שעה, גם כשאתם בעבודה או בבית.</span></li>
+<li><b>קישור אחד לכל מקום</b><span>לביו באינסטגרם, לפרסום בפייסבוק ובגוגל, לוואטסאפ ולכרטיס ביקור.</span></li>
+</ul></div>
+<figure class="demo"><div class="phone" role="img" aria-label="דוגמה לדף נחיתה של קוסמטיקאית בטלפון: תמונה, כותרת, רשימת טיפולים וכפתור לקביעת תור בוואטסאפ">
+<svg class="ph-art" viewBox="0 0 360 270" aria-hidden="true">
+<path fill="#f1d3c9" d="M0 0h360v190H0z"/><circle cx="262" cy="96" r="70" fill="#f8e6dc"/><path fill="#c98b82" d="M0 190h360v80H0z"/>
+<path fill="#a9685f" d="M78 214h226l-30 14H60z"/>
+<path fill="#fdf8f4" d="M206 118h88v92a10 10 0 0 1-10 10h-68a10 10 0 0 1-10-10z"/><path fill="#ead9cf" d="M266 118h28v92a10 10 0 0 1-10 10h-18z"/><path fill="#5a1f38" d="M200 96h100v26H200z"/><path fill="#43142a" d="M268 96h32v26h-32z"/><path fill="#5a1f38" d="M222 154h32v4h-32zm0 10h22v3h-22z"/>
+<path fill="#8c3a4b" d="M112 104c0-10 6-14 6-22h28c0 8 6 12 6 22v106a10 10 0 0 1-10 10h-20a10 10 0 0 1-10-10z"/><path fill="#6f2a3b" d="M138 82h8c0 8 6 12 6 22v106a10 10 0 0 1-10 10h-4z"/><path fill="#fdf8f4" d="M112 138h40v44h-40z"/><path fill="#43142a" d="M121 52h22v30h-22z"/><path fill="#8c3a4b" d="M118 152h20v4h-20zm0 10h14v3h-14z"/>
+<path fill="#6d7f5a" d="M44 220c-14-46-10-92 10-134 14 44 14 92 2 134z"/><path fill="#55664a" d="M54 86c14 44 14 92 2 134h-6c6-46 8-90 4-134z"/><path fill="#7f936a" d="M40 220C22 196 10 168 12 134c22 20 34 52 38 86z"/>
+</svg>
+<div class="ph-b"><strong>עור רגוע מתחיל בטיפול אחד נכון</strong><span>טיפולי פנים אישיים בחיפה, בקליניקה שקטה ובלי למהר.</span>
+<ul><li><span>טיפול פנים קלאסי</span><span>60 דק׳</span></li><li><span>טיפול לעור רגיש</span><span>75 דק׳</span></li></ul>
+<span class="ph-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>לקביעת תור בוואטסאפ</span></div></div>
+<figcaption class="small">דוגמה להמחשה, לא עסק אמיתי.</figcaption></figure>
+</section>
 
-<section class="sec tst" id="reviews" aria-labelledby="reviews-t"><div class="in">
-  <p class="kick">מלקוחות שעבדו איתי</p>
-  <h2 id="reviews-t">המלצות</h2>
-  <div class="tst-shots">
-    <figure class="shot s1 fx" style="--i:0"><img src="media/reviews/r1.webp" width="720" height="1180" loading="lazy" decoding="async" alt="הודעת וואטסאפ מלקוחה: אני פשוט אוהבת את הראש שלך!! אתה לא רק בא לבצע משימה, אתה באמת חושב איתי, שואל את השאלות הנכונות, פתאום מעלה רעיונות שלא חשבתי עליהם, מוסיף דברים, מציע כיוונים ומשדרג את כל התוצאה תוך כדי תנועה. והקטע הכי מטורף? כל זה קרה בכמה שעות בודדות!! ממש הרגשתי שיש לי פרטנר לתהליך ולא סתם מישהו שבונה לי דף נחיתה. אני הכי שמחה שבחרתי לעבוד איתך. התשובה שלי: תודה רבה מאוד, ריגשת אותי מאוד."></figure>
-    <div class="shot-col">
-      <figure class="shot s2 fx" style="--i:1"><img src="media/reviews/r3.webp" width="720" height="427" loading="lazy" decoding="async" alt="הודעת וואטסאפ: אני רוצה להמליץ על איתי שבנה לי דף נחיתה באופן מקצועי ביותר בנחת בשמחה והמון סבלנות לשיגעונות שלי על הדרך וההסברים לאורך כל הזמן. למי שמתעניין בדף נחיתה איתי זה הכתובת אין שאלה! התשובה שלי: תודה רבה."></figure>
-      <figure class="shot s3 fx" style="--i:2"><img src="media/reviews/r2.webp" width="720" height="791" loading="lazy" decoding="async" alt="שיחת וואטסאפ עם לקוח: אלוףףף, אין עליך, שם לב לפרטים הקטנים. התשובה שלי: כן כן, בסוף גם אני עושה בדיקה ארוכה של כל הדף."></figure>
-    </div>
-  </div>
-  <p class="fine tst-note">צילומי מסך מתוך הודעות של לקוחות. בלי שמות, לשמירה על הפרטיות שלהם.</p>
-</div></section>
+<section class="sec grey" id="services" aria-labelledby="services-t">
+<h2 id="services-t">דף חדש, או שדרוג של מה שיש</h2>
+<div class="two">
+<div class="new"><h3>דף נחיתה חדש, מאפס</h3><p>דף שמסביר בפשטות מה העסק שלכם עושה ולמה כדאי לבחור דווקא בכם. אפשר גם דף לאירוע מסוים, כמו סדנה, הרצאה, השקה או מבצע.</p><a class="btn" href="#contact" data-pick="new">אני רוצה דף נחיתה חדש</a></div>
+<div style="background:#fff"><h3>שדרוג הדף הקיים</h3><p>הדף קיים אבל לא מביא מספיק פניות? מזהים מה מפריע, ומשפרים רק את מה שצריך.</p><a class="btn" href="#contact" data-pick="upgrade">אני רוצה לשדרג את הדף</a></div>
+</div>
+<div class="incl"><div><h3>מה מקבלים</h3><p>בדף חדש מקבלים את כל אלה. בשדרוג, אני משלים את מה שחסר לדף שלכם.</p></div>
+<ul class="rows">
+<li><b>טקסטים ועיצוב</b><span>נכתבים ומעוצבים במיוחד לעסק שלכם.</span></li>
+<li><b>התאמה לטלפון</b><span>עם כפתור וואטסאפ לפנייה מהירה, וכפתורים לרשתות החברתיות שלכם, כמו אינסטגרם ופייסבוק.</span></li>
+<li><b>העלאה לאוויר</b><span>הדף יושב בחברת אחסון, עם קישור קבוע שכולל את שם החברה. האחסון בתשלום נפרד. רוצים כתובת רק בשם העסק? רוכשים דומיין בעצמכם, ואני אכוון אתכם איפה.</span></li>
+<li><b>מעקב כניסות</b><span>רואים מהטלפון כמה אנשים נכנסו לדף.</span></li>
+</ul></div>
+</section>
 
-<section class="sec faq" id="faq" aria-labelledby="faq-t"><div class="in">
-  <p class="kick">לפני שפונים</p>
-  <h2 id="faq-t">שאלות נפוצות</h2>
-  <div class="c2">
-    <div class="c2-bar"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div><b>איתי חולי</b><small>דפי נחיתה לעסקים</small></div></div>
-    <div class="c2-body">
-      <p class="c2-day">שאלות שלקוחות שואלים אותי</p>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">כבר יש לי אתר. אני צריך גם דף נחיתה?</h3><span class="c2-meta">10:02 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>לא בהכרח. אם אתם מפרסמים שירות מסוים ושולחים אנשים לאתר הכללי, דף ייעודי ייתן להם דרך קצרה וברורה יותר. נבדוק את זה יחד.</p><span class="c2-meta">10:02</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">אפשר לשדרג דף שמישהו אחר בנה?</h3><span class="c2-meta">10:03 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>כן. אני בודק כל דף נחיתה, לא משנה מי בנה אותו.</p><span class="c2-meta">10:03</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">אני לא יודע מה לכתוב. זו בעיה?</h3><span class="c2-meta">10:05 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>ממש לא. זה חלק מהעבודה: נדבר על העסק ועל הלקוחות, ומשם נבנה את המסרים.</p><span class="c2-meta">10:05</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">זה מתאים לעסק שלי? גם לעסק שרק מתחיל?</h3><span class="c2-meta">10:06 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>כן. דף נחיתה מתאים גם לעסק קיים וגם לעסק שרק התחיל. הוא מציג בצורה ברורה מי אתם ומה אתם מציעים, בלי לבנות אתר שלם.</p><span class="c2-meta">10:06</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">אני צריך להבין במחשבים או בבניית אתרים?</h3><span class="c2-meta">10:08 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>לא. אתם מספרים לי על העסק, ואני דואג לכל השאר.</p><span class="c2-meta">10:08</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">כמה זמן זה לוקח?</h3><span class="c2-meta">10:09 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>תלוי בעסק ובזמינות שלכם. בדרך כלל דף חדש: יום עד 3 ימים. שדרוג: אפילו תוך 24 שעות.</p><span class="c2-meta">10:09</span></div></div>
-      <div class="c2-row c2-in fx"><h3 class="c2-q">כמה זה עולה?</h3><span class="c2-meta">10:11 <svg class="c2-tk" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L10 2.5M7 9.5l1 1 7-8"/></svg><span class="sr">נקרא</span></span></div>
-      <div class="c2-row c2-out fx"><img src="itay-face.webp?v=2" width="480" height="480" loading="lazy" decoding="async" alt=""><div class="c2-ab"><p>כל דף שונה. אחרי שיחה קצרה על מה שאתם צריכים, תקבלו הצעה מותאמת.</p><span class="c2-meta">10:11</span></div></div>
-    </div>
-  </div>
-</div></section>
+<section class="sec" id="process" aria-labelledby="process-t">
+<h2 id="process-t">איך עובדים איתי</h2>
+<ol class="steps">
+<li><h3>שיחה קצרה</h3><p>מספרים לי על העסק, או שולחים קישור לדף הקיים.</p></li>
+<li><h3>אתם מקבלים טיוטה</h3><p>אני בונה את הדף ושולח לכם לצפייה, עוד לפני שהוא באוויר.</p></li>
+<li><h3>הערות ותיקונים</h3><p>אומרים לי מה לשנות, ואני מתקן.</p></li>
+<li><h3>אישור, והדף באוויר</h3><p>רק אחרי האישור שלכם הדף עולה, ואתם מקבלים את הקישור.</p></li>
+</ol>
+</section>
 
-<section class="sec final" id="contact"><div class="in">
-  <h2>בואו נדאג שמי שנכנס, גם יפנה.</h2>
-  <p class="lead">שלחו הודעה, ואחזור אליכם בעצמי.</p>
-  <form class="wform endform" aria-label="טופס יצירת קשר" data-intro="היי איתי, הגעתי מהאתר שלך ואשמח לשמוע פרטים." novalidate><label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label><label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" required></label><label class="cbox"><input type="checkbox" name="consent" id="fe-ok" required><span class="cb-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label><p class="ferr" role="alert"></p><button class="btn dark" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>שליחת הודעה בוואטסאפ</button><p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p></form>
-  <span class="ph" dir="ltr">052-201-0678</span>
-  <div class="frow"><a data-goatcounter-click="whatsapp" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener"><svg><use href="#walogo"/></svg>וואטסאפ</a><a data-goatcounter-click="instagram" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener"><svg><use href="#iglogo"/></svg>@itayhuli.official</a></div>
-</div></section>
+<section class="sec check" id="check" aria-labelledby="check-t">
+<h2 id="check-t">לא בטוחים? נתחיל בבדיקה חינם.</h2>
+<p class="lead">שלחו לי קישור לדף. אעבור עליו ואחזור אליכם עם מה שראיתי: מה עובד ומה כדאי לשפר.</p>
+<div class="cols">
+<div><h3>על מה אני מסתכל</h3><ul><li>האם המסר ברור מהשנייה הראשונה</li><li>איך הדף נראה ועובד בטלפון</li><li>האם יש קריאה ברורה לפעולה</li><li>כמה קל ליצור איתכם קשר</li><li>מה עלול להפריע לגולש לפנות</li></ul></div>
+<div><h3>מה יכול לצאת מהבדיקה</h3><ul><li><b>הדף שלכם בסדר</b>אגיד לכם, ותמשיכו בראש שקט.</li><li><b>יש מה לשפר</b>תשמעו מה כדאי לשנות, ותחליטו איך להתקדם.</li><li><b>כדאי לבנות מחדש</b>אסביר למה, ונדבר על זה רק אם זה מתאים לכם.</li></ul></div>
+</div>
+<a data-goatcounter-click="whatsapp" class="btn" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%93%D7%A3%20%D7%94%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>שלחו לי את הדף לבדיקה</a>
+<p class="small">בדיקה ראשונית לפי מה שרואים בדף, בלי גישה לנתוני הקמפיינים. היא מזהה בעיות ואפשרויות לשיפור, ולא מבטיחה כמות פניות מסוימת.</p>
+</section>
 
-<footer><div class="in"><span>© 2026 איתי חולי · דפי נחיתה לעסקים</span><nav class="flinks" aria-label="מסמכים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav></div></footer>
-<div class="fabs"><a data-goatcounter-click="instagram" class="fab" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg><use href="#iground"/></svg></a><a data-goatcounter-click="whatsapp" class="fab" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ"><svg><use href="#walogo"/></svg></a></div>
-<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
-<symbol id="walogo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><g transform="translate(11 11) scale(1.0833)"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></g></symbol>
-<symbol id="iglogo" viewBox="0 0 48 48"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></symbol>
-<symbol id="iground" viewBox="0 0 48 48"><defs><radialGradient id="iggr" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><circle cx="24" cy="24" r="24" fill="url(#iggr)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></symbol></svg>
-<script src="landing.js?v=1798030000"></script>
+<section class="sec story" id="about" aria-labelledby="about-t">
+<img src="itay-work.webp" width="540" height="630" loading="lazy" decoding="async" alt="איתי חולי עובד מול מחשב נייד">
+<div><h2 id="about-t">למה הקמתי את העסק הזה</h2>
+<p>מגיל קטן רציתי להקים עסק משלי. ניסיתי כמה עסקים, וחיפשתי את התחום שבו אני באמת יכול לעזור לאנשים.</p>
+<p>בדרך ראיתי הרבה בעלי עסקים שעובדים קשה, משקיעים בעסק את כל מה שיש להם, ובכל זאת לא מגיעות מספיק פניות. ראיתי איך זה שוחק אותם. יש רגעים שהם מתבאסים ושואלים את עצמם: אולי לוותר? אולי לסגור?</p>
+<p class="big">עסק טוב לא צריך להיסגר רק כי הלקוחות לא מצאו אותו.</p>
+<p>בשביל זה הקמתי את העסק. אני בונה דפי נחיתה, ורק דפי נחיתה. קודם אני מבין מה העסק שלכם באמת צריך, ורק אחר כך מציע משהו. אתם עובדים מולי ישירות, מהשיחה הראשונה ועד שהדף באוויר.</p></div>
+</section>
+
+<section class="sec grey faq" id="faq" aria-labelledby="faq-t">
+<h2 id="faq-t">שאלות ששואלים אותי</h2>
+<dl>
+<div><dt>כבר יש לי אתר. אני צריך גם דף נחיתה?</dt><dd>לא בהכרח. אם אתם מפרסמים שירות מסוים ושולחים אנשים לאתר הכללי, דף ייעודי ייתן להם דרך קצרה וברורה יותר. נבדוק את זה יחד.</dd></div>
+<div><dt>אפשר לשדרג דף שמישהו אחר בנה?</dt><dd>כן. אני בודק כל דף נחיתה, לא משנה מי בנה אותו.</dd></div>
+<div><dt>אני לא יודע מה לכתוב. זו בעיה?</dt><dd>ממש לא. זה חלק מהעבודה: נדבר על העסק ועל הלקוחות, ומשם נבנה את המסרים.</dd></div>
+<div><dt>זה מתאים לעסק שלי? גם לעסק שרק מתחיל?</dt><dd>כן. דף נחיתה מתאים גם לעסק קיים וגם לעסק שרק התחיל. הוא מציג בצורה ברורה מי אתם ומה אתם מציעים, בלי לבנות אתר שלם.</dd></div>
+<div><dt>אני צריך להבין במחשבים או בבניית אתרים?</dt><dd>לא. אתם מספרים לי על העסק, ואני דואג לכל השאר.</dd></div>
+<div><dt>כמה זמן זה לוקח?</dt><dd>תלוי בעסק ובזמינות שלכם. בדרך כלל דף חדש: יום עד 3 ימים. שדרוג: אפילו תוך 24 שעות.</dd></div>
+<div><dt>כמה זה עולה?</dt><dd>כל דף שונה. אחרי שיחה קצרה על מה שאתם צריכים, תקבלו הצעה מותאמת.</dd></div>
+</dl>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-t">
+<div><h2 id="contact-t">ספרו לי על העסק שלכם</h2>
+<p class="lead">שלחו הודעה, ואחזור אליכם בעצמי.</p>
+<a class="tel" dir="ltr" href="tel:+972522010678">052-201-0678</a>
+<a class="txt" data-goatcounter-click="whatsapp" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">וואטסאפ</a>
+<a class="txt" data-goatcounter-click="instagram" href="https://www.instagram.com/itayhuli.official/" target="_blank" rel="noopener">אינסטגרם: <bdi>@itayhuli.official</bdi></a></div>
+<form class="wform" aria-label="טופס יצירת קשר" novalidate>
+<fieldset class="kind"><legend>מה אתם צריכים?</legend><div>
+<label><input type="radio" name="kind" id="k-new" value="new" data-intro="היי איתי, אני רוצה דף נחיתה חדש.">דף חדש</label>
+<label><input type="radio" name="kind" id="k-upgrade" value="upgrade" data-intro="היי איתי, יש לי דף נחיתה ואני רוצה לשדרג אותו.">שדרוג דף קיים</label>
+<label><input type="radio" name="kind" id="k-any" value="any" data-intro="היי איתי, הגעתי מהאתר שלך ואשמח לשמוע פרטים." checked>עוד לא יודע/ת</label></div></fieldset>
+<label class="fl"><span>שם מלא</span><input name="name" id="f-name" autocomplete="name" required></label>
+<label class="fl"><span>מה העסק שלכם עושה?</span><input name="biz" id="f-biz" required placeholder="לדוגמה: קוסמטיקאית בחיפה"></label>
+<label class="fl"><span>קישור לדף, לאתר או לאינסטגרם <em>(לא חובה)</em></span><input name="url" id="f-url" inputmode="url" dir="ltr"></label>
+<label class="cbox"><input type="checkbox" name="consent" id="fe-ok" required><span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label>
+<p class="ferr" role="alert"></p>
+<button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>שליחת הודעה בוואטסאפ</button>
+<p class="small">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה.</p>
+</form>
+</section>
+</main>
+
+<footer class="foot"><span>© 2026 איתי חולי, דפי נחיתה לעסקים</span><nav class="flinks" aria-label="מסמכים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav></footer>
+<a data-goatcounter-click="whatsapp" class="wafab" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="שלחו הודעה בוואטסאפ"><svg><use href="#walogo"/></svg></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol><symbol id="walogo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><g transform="translate(11 11) scale(1.0833)"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></g></symbol></svg>
+<script src="landing.js?v=1798700000"></script>
 <script src="site.js?v=1797760000"></script>
 <script data-goatcounter="https://itayhuli.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
