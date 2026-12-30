@@ -71,8 +71,8 @@ h4{font-size:22px;line-height:1.3}
 .why span{color:var(--g)}
 
 /* about and story */
-/* engraved portrait, drawn straight onto the page */
-.st2 .in{max-width:1080px;display:grid;grid-template-columns:1fr minmax(0,500px);gap:48px;align-items:center}
+/* his real photo, lit like a studio shot against the page */
+.st2 .in{max-width:1080px;display:grid;grid-template-columns:1fr minmax(0,420px);gap:56px;align-items:center}
 .st2-t h2{text-align:start}
 .st2-ph{order:2}
 .st2-ph img{width:100%}
@@ -201,7 +201,7 @@ body{font-size:17px}
 .point{width:min(100%,460px);margin-inline:auto}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
 .why{gap:14px}.why li{padding:18px 20px}
-.st2 .in{grid-template-columns:minmax(0,1fr);gap:0}.st2-ph{order:0;width:min(100%,380px);margin:0 auto -14px}.st2-t h2{text-align:center}
+.st2 .in{grid-template-columns:minmax(0,1fr);gap:0}.st2-ph{order:0;left:-7%;width:min(100%,340px);margin:0 auto -26px;position:relative;z-index:0}.st2-t{position:relative;z-index:1}.st2-t h2{text-align:center}
 .steps{grid-template-columns:1fr;gap:26px}
 .steps::before{top:26px;bottom:60px;inset-inline:26px auto;border-top:0;border-inline-start:1px solid var(--gold)}
 .st{display:grid;grid-template-columns:52px 1fr;gap:20px;text-align:start}.st i{margin:0}
