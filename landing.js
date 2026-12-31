@@ -25,3 +25,8 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.targ
 const links=[...document.querySelectorAll('#mnav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const secs=[...map.keys()].map(id=>document.getElementById(id)).filter(Boolean);
 if('IntersectionObserver' in window&&secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}}
+{/* story: each part fades in when it comes on screen; without this script, or with animations off, everything simply shows */
+const parts=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.documentElement.classList.contains('a-still')){
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,n)=>{io.unobserve(e.target);e.target.style.setProperty('--d',n*.13+'s');e.target.classList.replace('wait','go')}),{threshold:.12});
+parts.forEach(p=>{if(p.getBoundingClientRect().bottom>0){p.classList.add('wait');io.observe(p)}})}}
