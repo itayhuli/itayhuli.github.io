@@ -71,27 +71,11 @@ h4{font-size:22px;line-height:1.3}
 .why span{color:var(--g)}
 
 /* about and story */
-/* story: cut-out portrait straight on the page (on phones the shoulder runs off the screen edge), melting down into a gold line through the beats */
-.st2>h2{padding:0 22px;text-align:center;font-size:clamp(38px,5.4vw,66px);line-height:1.1;text-wrap:balance}
-.st2{overflow-x:clip}
-.me-pic{display:block;width:min(100%,560px);margin:clamp(18px,2.4vw,34px) auto 0}
-.me-pic img{display:block;width:100%;height:auto}
-.path{position:relative;max-width:1000px;display:grid;gap:26px;padding-block:84px 0;margin-top:0}
-.path::before{content:"";position:absolute;top:28px;bottom:-64px;left:50%;width:1.5px;background:linear-gradient(transparent,#b7975f 14%,#b7975f 80%,transparent);transform-origin:top}
-.beat{position:relative;width:calc(50% - 52px);line-height:1.75}
-.beat:nth-child(even){margin-inline-start:auto}
-.beat::before{content:"";position:absolute;top:13px;inset-inline-end:-57px;width:9px;height:9px;transform:rotate(45deg);background:#b7975f;box-shadow:0 0 0 5px #f6ecd8}
-.beat:nth-child(even)::before{inset-inline:-57px auto}
-.beat b,.why-me b{display:block;margin-bottom:6px;font:700 clamp(23px,2.3vw,29px)/1.3 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
-.beat:nth-child(3) b{margin-block:4px 8px;font-size:clamp(29px,3vw,38px);color:var(--goldink)}
-.peak{max-width:860px;margin-top:92px;text-align:center}
-.peak blockquote{margin:0;font:900 clamp(35px,5.4vw,64px)/1.16 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
-.peak blockquote p{background:linear-gradient(100deg,#5d3d1c,#95692a 45%,#6d4a22 75%,#4a3226);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
-.why-me{max-width:36em;margin:34px auto 0;line-height:1.75}
-.st2-sign{margin-top:20px;font:700 25px 'Frank Ruhl Libre',Georgia,serif}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.path::before{animation:thread linear both;animation-timeline:view();animation-range:entry 20% exit 10%}}}
-@keyframes thread{from{transform:scaleY(.05)}}
+.st2 .in{max-width:680px}
+.st2-ph img{display:block;width:min(100%,340px);height:auto;margin:0 auto 18px}
+.st2-body{display:grid;gap:26px;margin-top:28px}
+.st2-body>p b{display:block;margin-bottom:4px;font:700 22px/1.35 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
+.st2-q{margin:14px 0;text-align:center;font:700 clamp(27px,3vw,34px)/1.3 'Frank Ruhl Libre',Georgia,serif;text-wrap:balance}
 
 /* cards: one look everywhere */
 .svcs{padding-top:clamp(40px,5vw,60px)}
@@ -121,17 +105,12 @@ h4{font-size:22px;line-height:1.3}
 .wform .ferr{color:#b3261e;font-size:15.5px;font-weight:500}
 .wform .ferr.ok{color:var(--k)}.ferr.ok a{text-decoration:underline}
 .ferr:empty{display:none}
-/* what you get: open on the satin, a gold medallion for every item */
-.incl{margin-top:clamp(72px,9vw,110px)}
-.incl>h3{text-align:center;font-size:clamp(32px,3.8vw,46px)}
-.gcards{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;margin-top:56px}
-.gc{display:flex;gap:30px;align-items:flex-start}
-.gc>div{padding-top:8px}
-.medal{position:relative;flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffaea,#ecd6a3 58%,#cfab68);box-shadow:0 16px 26px -16px rgba(110,78,34,.7)}
-.medal::after{content:"";position:absolute;inset:-9px -5px -5px -9px;border:1px solid #c3a05c;border-radius:50%;opacity:.75}
-.gi{width:40px;height:40px;fill:none;stroke:var(--k);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.gc h4{font-size:clamp(27px,2.4vw,31px);line-height:1.2}
-.gc p{color:var(--g);margin-top:8px}
+.incl{margin-top:72px}
+.incl>h3{text-align:center;font-size:30px}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:44px}
+.gc{display:flex;gap:22px;align-items:flex-start}
+.ln{flex:none;width:72px;height:72px;fill:none;stroke:var(--k);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ln .ac{stroke:#a98142}
+.gc p{color:var(--g);margin-top:4px}.gc p,.st2-body>p{text-wrap:pretty}
 
 /* free check */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:44px}
@@ -212,16 +191,12 @@ body{font-size:17px}
 .point{width:min(100%,460px);margin-inline:auto}
 .pair,.cols,.why,.gcards{grid-template-columns:1fr}
 .why{gap:14px}.why li{padding:18px 20px}
-.path{padding-top:52px;gap:38px}.path::before{left:auto;right:26px;top:22px;bottom:-54px}
-.beat,.beat:nth-child(even){width:auto;margin:0;padding-inline-start:32px}.beat::before,.beat:nth-child(even)::before{inset-inline:0 auto}
-.peak{margin-top:78px}
 .steps{grid-template-columns:1fr;gap:26px}
 .steps::before{top:26px;bottom:60px;inset-inline:26px auto;border-top:0;border-inline-start:1px solid var(--gold)}
 .st{display:grid;grid-template-columns:52px 1fr;gap:20px;text-align:start}.st i{margin:0}
 .cookie{gap:14px;font-size:14px;line-height:1.4}.cookie button{padding:0 16px}
 }
 @media(max-width:600px){
-.gcards{gap:46px;margin-top:46px}.gc{flex-direction:column;align-items:center;text-align:center;gap:20px}.gc>div{padding:0 6px}.gc p{text-wrap:balance}
 .flow{grid-template-columns:1fr;gap:26px}
 .flow::before{top:30px;bottom:60px;inset-inline:39px auto;border-top:0;border-inline-start:1px solid var(--gold)}
 .flow li{grid-template-columns:78px 1fr;column-gap:14px;justify-items:start;text-align:start;padding:0;gap:0 14px}
