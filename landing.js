@@ -30,3 +30,9 @@ const parts=[...document.querySelectorAll('.rv')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.documentElement.classList.contains('a-still')){
 const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,n)=>{io.unobserve(e.target);e.target.style.setProperty('--d',n*.13+'s');e.target.classList.replace('wait','go')}),{threshold:.12});
 parts.forEach(p=>{if(p.getBoundingClientRect().bottom>0){p.classList.add('wait');io.observe(p)}})}}
+{/* sample numbers screen: count up once, together with its entrance (which never runs when animations are off) */
+const f=document.querySelector('.dash-f');
+if(f)f.addEventListener('animationstart',e=>{if(e.target!==f)return;
+const ns=[...f.querySelectorAll('[data-n]')].map(el=>[el,+el.textContent]),t0=performance.now();
+const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1300)),k=1-(1-p)**3;ns.forEach(([el,n])=>{el.textContent=Math.round(n*k)});if(p<1)requestAnimationFrame(tick)};
+requestAnimationFrame(tick)})}
