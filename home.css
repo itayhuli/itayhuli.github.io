@@ -106,10 +106,28 @@ h4{font-size:22px;line-height:1.3}
 .ferr:empty{display:none}
 .incl{margin-top:72px}
 .incl>h3{text-align:center;font-size:30px}
-.gcards{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:44px}
-.gc{display:flex;gap:22px;align-items:flex-start}
-.ln{flex:none;width:72px;height:72px;fill:none;stroke:var(--k);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ln .ac{stroke:#a98142}
-.gc p{color:var(--g);margin-top:4px}.gc p,.st2-body>p{text-wrap:pretty}
+/* what you get: phone with the items slowly circling it, labels stay upright; tap pauses */
+.incl{overflow-x:clip;margin-inline:-22px}.incl-lead{padding-inline:22px}
+.orbit{position:relative;width:370px;height:540px;margin:26px auto 0;color:#4a3226}
+.o-ring{position:absolute;inset:0;fill:none;stroke:#b7975f}.o-ring ellipse+ellipse{opacity:.4}
+.orbit svg{display:block}
+.o-ph{position:absolute;left:121px;top:139px;width:20em;height:39.5em;font-size:6.4px;padding:.55em;border-radius:3.3em;background:linear-gradient(120deg,#8a6a45,#3a271c 14%,#24170f 50%,#3a271c 86%,#a5835a);box-shadow:0 0 0 1px #c9a96c,0 22px 26px -12px rgba(74,50,38,.6)}
+.o-sc{height:100%;border-radius:2.8em;overflow:hidden;background:#fffaf0;display:flex;flex-direction:column;line-height:1.35}
+.o-sb{display:flex;justify-content:space-between;align-items:center;padding:.7em 1.5em .3em;height:2.7em;direction:ltr;font-weight:700}.o-sb em{width:5.6em;height:1.55em;border-radius:1em;background:#1a100a}.o-sb i{width:1.9em;height:.95em;border:.12em solid;border-radius:.3em;background:linear-gradient(90deg,#4a3226 75%,#0000 0)}
+.o-nav{display:flex;justify-content:space-between;align-items:center;padding:.5em 1.3em .8em}.o-nav b{font:700 1.35em 'Frank Ruhl Libre',Georgia,serif}.o-nav u{width:1.6em;height:.95em;border-block:.14em solid}
+.o-hero{background:linear-gradient(90deg,#fffaf000 10%,#fffaf0d8 75%),url(silk.webp) center/cover;padding:2.6em 1.3em;text-align:right}.o-hero b{display:block;font:700 2.35em/1.05 'Frank Ruhl Libre',Georgia,serif}.o-hero span{display:block;margin-top:.7em;width:12em}
+.o-cta{display:flex;align-items:center;justify-content:center;gap:.6em;margin:1.2em 1.3em;height:3.3em;border-radius:1.2em;background:linear-gradient(#f0e0bd,#d9bc80);font-weight:700}.o-cta svg{width:1.7em;height:1.7em}
+.o-tx{padding:.3em 1.5em;color:var(--g);text-align:right}.o-tx b{font:700 1.6em 'Frank Ruhl Libre',Georgia,serif;color:var(--k)}.o-tx span{display:block;padding:.5em 0;border-bottom:1px solid #ecdcb9}
+.o-so{display:flex;justify-content:center;gap:1em;margin-top:auto;padding:.8em 0 1.4em}.o-so svg{width:2.3em;height:2.3em}
+.o-s{position:absolute;left:0;top:0;width:112px;display:grid;justify-items:center;gap:4px;offset-path:path("M185 46A134 212 0 0 1 185 470A134 212 0 0 1 185 46");offset-rotate:0deg;offset-anchor:50% 29px;offset-distance:calc(var(--n)*16.6667%);animation:orbit 36s linear infinite;animation-delay:calc(var(--n)*-6s);will-change:offset-distance}
+@keyframes orbit{from{offset-distance:0%}to{offset-distance:100%}}
+.o-s span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,#fff6e0,#dfc084);box-shadow:0 0 0 4px #fbf1dd,0 12px 18px -8px rgba(74,50,38,.6)}.o-s svg{width:32px;height:32px}.o-s .ic{width:28px;height:28px;fill:none;stroke:var(--k);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.o-s b{padding:2px 9px 3px;border-radius:12px;background:rgba(251,241,221,.9);font:700 16px/1.2 'Frank Ruhl Libre',Georgia,serif;white-space:nowrap}
+.orbit:hover .o-s{animation-play-state:paused}
+.incl-all{width:min(100% - 44px,560px);margin:20px auto 0}.incl-all summary{display:grid;place-items:center;min-height:44px;list-style:none;cursor:pointer;font-weight:700;color:var(--goldink);text-decoration:underline;text-underline-offset:5px}.incl-all summary::-webkit-details-marker{display:none}.incl-all li{margin-top:18px}.incl-all p{color:var(--g);text-wrap:pretty}
+@media(max-width:369px){.orbit{zoom:.86}}
+@media(prefers-reduced-motion:reduce){.o-s{animation:none}}
+.st2-body>p{text-wrap:pretty}
 
 /* free check */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:44px}
@@ -188,7 +206,7 @@ body{font-size:17px}
 .stage{width:min(76vw,300px);margin:12px auto -34px}
 .ask{grid-template-columns:1fr;gap:0}.ask>div{padding-block:0 8px;text-align:center}.ask h2,.ask .lead{text-align:center;margin-inline:auto}
 .point{width:min(100%,460px);margin-inline:auto}
-.pair,.cols,.why,.gcards{grid-template-columns:1fr}
+.pair,.cols,.why{grid-template-columns:1fr}
 .why{gap:14px}.why li{padding:18px 20px}
 .steps{grid-template-columns:1fr;gap:26px}
 .steps::before{top:26px;bottom:60px;inset-inline:26px auto;border-top:0;border-inline-start:1px solid var(--gold)}
