@@ -128,6 +128,7 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 .ask{display:block;font-size:.56em;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--l);margin-bottom:10px}
 .asked{padding-block:48px}.asked p{margin-top:10px}.wall{display:grid;gap:14px;margin-top:22px;align-items:center}.wall img{border-radius:18px;background:#0c0f14;width:100%}.wall>div{display:grid;gap:14px}.wall .tall{width:62%;justify-self:start}.wall .sm3{width:50%}
 @media(min-width:680px){.wall{grid-template-columns:.75fr 1.2fr 1.2fr}.wall .tall{width:100%}}
+.tips{padding-block:24px 48px}.tips .two{margin-top:36px;align-items:start}.tips .two p,.tips .two ul{margin-top:12px;max-width:34em}.tips .two ul{padding-inline-start:22px;display:grid;gap:8px}
 </style></head><body>
 
 <header class="hero"><div class="in">
@@ -150,7 +151,7 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 </ol></div></section>
 
 <main class="in" id="steps" style="padding-top:56px"><h2>לפני שמתחילים</h2>
-<p class="lead">עושים את השלבים לפי הסדר, אחד אחרי השני. לא חייבים לסיים ביום אחד. לחיצה על שלב תיקח אתכם ישר אליו.</p>
+<p class="lead">עושים את השלבים לפי הסדר, אחד אחרי השני. לא חייבים לסיים ביום אחד. לחיצה על שלב תיקח אתכם ישר אליו. לפני שיוצרים את הסצנה הראשונה, כדאי לקרוא גם את <a href="#tips">הטיפים החשובים</a>.</p>
 <nav class="toc" aria-label="כל השלבים"><div><b>הכנה</b><ol><li><a href="#s1"><span>א</span>מכירים את הכלים</a></li><li><a href="#s2"><span>ב</span>עושים טבלה של כל הסצנות</a></li><li><a href="#s3"><span>ג</span>נותנים ל-ChatGPT לנסח</a></li><li><a href="#s4"><span>ד</span>יוצרים את התמונות ב-ChatGPT</a></li></ol></div><div><b>הסצנות הראשונות</b><ol><li><a href="#s5"><span>ה</span>יוצרים את הסצנות הראשונות ב-Muse</a></li></ol></div><div><b>הסצנות הבאות</b><ol><li><a href="#s6"><span>ו</span>קונים מנוי ופותחים את Claude Code</a></li><li><a href="#s7"><span>ז</span>פותחים חשבון ב-Runway ויוצרים מפתח</a></li><li><a href="#s8"><span>ח</span>מחברים את Runway ל-Claude Code</a></li><li><a href="#s9"><span>ט</span>יוצרים את שאר הסצנות עם Claude Code</a></li></ol></div><div><b>סיום</b><ol><li><a href="#s10"><span>י</span>מדייקים את העברית</a></li><li><a href="#s11"><span>יא</span>מחברים ומוסיפים כתוביות</a></li><li><a href="#s12"><span>יב</span>בודקים ומפרסמים</a></li></ol></div></nav>
 <div class="words"><h3>מילים שתפגשו במדריך</h3><dl>
 <dt>סצנה</dt><dd>חלק אחד מהסיפור, במקום אחד. בסרטון שלי יש 5.</dd>
@@ -354,6 +355,43 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 <p>צופים פעם אחת עם אוזניות ופעם אחת בלי קול. מסמנים ברשימה כל דבר שבדקתם. אם הכול מסומן, מעלים לטיקטוק ולאינסטגרם.</p><p>בהעלאה מסמנים שהסרטון נוצר בעזרת AI.</p></div>
 <div class="box"><label><input type="checkbox" id="q1">כל מילה ברורה ובעברית נכונה</label><label><input type="checkbox" id="q2">הכתוביות תואמות לדיבור</label><label><input type="checkbox" id="q3">הדמות נראית אותו דבר בכל הקטעים</label><label><input type="checkbox" id="q4">אין טשטושים, כתמים או ידיים מוזרות</label><label><input type="checkbox" id="q5">אם יש מוזיקה, מותר להשתמש בה</label></div></li>
 </ol>
+
+<section class="tips" id="tips"><h2>טיפים חשובים</h2>
+<p class="lead">אלה הדברים שהכי שיפרו את הסרטון שלי. לכל טיפ יש הודעה מוכנה, שאפשר לשלוח ל-Claude או ל-Muse.</p>
+
+<div class="two"><div><h3>תנו לו סרטון השראה</h3>
+<p>ככה אני עשיתי: לקחתי כמה סרטוני אנימציה שאהבתי, שלחתי אותם וביקשתי לקחת מהם השראה.</p>
+<ul><li>בוחרים סרטון אחד עד שלושה שאתם אוהבים.</li><li>כותבים בדיוק מה לקחת מהם: קצב, תאורה, צילום או כתוביות. "תעשה כזה" לא מספיק.</li><li>אפשר גם עם הסרטון שלי: <a href="film.mp4" download="itay-huli-animation.mp4">הורידו אותו</a> ושלחו.</li><li>אי אפשר לצרף סרטון? מצרפים כמה צילומי מסך ממנו.</li></ul>
+<p>לוקחים השראה, לא מעתיקים. הדמויות והסיפור צריכים להיות שלכם.</p></div>
+<div class="copy"><div>הודעה עם סרטון השראה<button type="button">העתקה</button></div><pre>צירפתי סרטון השראה. אל תעתיק ממנו דמויות, משפטים או סיפור.
+קח ממנו השראה רק לדברים האלה:
+הקצב: [דיבור מהיר וברור, בלי שקטים ארוכים].
+הצילום: [פנים מקרוב כשמדברים, ומרחוק כשמגיעים למקום חדש].
+התאורה: [חמה ונעימה].
+הכתוביות: [גדולות, למטה, מילה מודגשת בצהוב].
+
+קודם תכתוב לי מה הבנת מהסרטון, ואיך תשתמש בזה בסצנה שלי. אל תיצור כלום עד שאאשר.</pre></div></div>
+
+<div class="two"><div><h3>דיבור טבעי, לא הצגה</h3>
+<ul><li><b>קצב אחיד:</b> כולם מדברים באותה מהירות, כמו בשיחה רגילה בין חברים.</li><li><b>שפתיים:</b> הפה זז בדיוק עם המילים, ונסגר כשהדמות שותקת.</li><li><b>דמות אחת מדברת בכל קטע.</b> ככה לא מתבלבלים מי אומר מה.</li><li><b>עברית תקינה:</b> משפטים קצרים, כמו שמדברים באמת, עם זכר ונקבה נכונים.</li></ul>
+<p>מוסיפים את ההודעה הזאת לכל סצנה שיוצרים.</p></div>
+<div class="copy"><div>הודעה על הדיבור<button type="button">העתקה</button></div><pre>הדיבור צריך להישמע כמו שיחה אמיתית בין חברים, לא כמו הצגה ולא כמו קריין.
+קצב אחיד בכל הקטעים, בלי להאט ובלי למרוח מילים.
+השפתיים זזות בדיוק לפי המילים. מי שלא מדבר, הפה שלו סגור.
+רק דמות אחת מדברת בכל קטע.
+עברית ישראלית תקינה וברורה, עם לשון זכר ונקבה נכונה.
+לפני שאתה יוצר, תכתוב לי את כל המשפטים כדי שאבדוק אותם.</pre></div></div>
+
+<div class="two"><div><h3>קטעים קטנים, ואז מקצרים</h3>
+<ul><li>יוצרים קטעים קצרים, של 4 עד 8 שניות כל אחד.</li><li>אוספים לכל סצנה בערך דקה של קטעים. ככה יש לכם ממה לבחור.</li><li>משאירים רק את הקטעים הטובים, ומקצרים לאט לאט. אצלי יצאו בסוף 5 סצנות ב-2 דקות.</li><li>כתוביות מוסיפים רק בסוף: כתב גדול וקריא, תמיד באותו מקום, ולא על הפנים.</li></ul>
+<p>דקה של קטעים ב-Runway עולה בערך 5$ עד 10$. רוצים לשלם פחות? מתחילים מחצי דקה.</p></div>
+<div class="copy"><div>הודעה לקיצור ולכתוביות<button type="button">העתקה</button></div><pre>אלה כל הקטעים של סצנה [1]. ביחד הם בערך דקה.
+תקצר את הסצנה ל-[25] שניות: תשאיר את הקטעים הכי טובים, ותוריד שקטים, חזרות וקטעים עם טעויות.
+אל תחתוך מילים באמצע, ושהסיפור יישאר ברור.
+תוסיף כתוביות בעברית תקינה: כתב גדול וקריא, למטה, תמיד באותו מקום, ולא על הפנים.
+הכתוביות מופיעות בדיוק כשאומרים את המילים.
+תכתוב לי מה הורדת, כדי שאוכל להחזיר אם צריך.</pre></div></div>
+</section>
 
 <section class="faq"><h2>נתקעתם? הנה הפתרון</h2>
 <details><summary>Runway לא מקבל את המפתח</summary><p>בדרך כלל הועתק השם של המפתח ולא המפתח עצמו. יוצרים מפתח חדש, מעתיקים את הטקסט שמתחיל ב-<span dir="ltr">key_</span>, מוחקים את הישן ב-Network secrets ושומרים את החדש. מחכים דקה ומנסים שוב.</p></details>
