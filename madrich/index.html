@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itayhuli.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'self' https://itayhuli.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>המדריך בחינם לסרטוני פיקסאר</title>
 <meta name="description" content="מדריך חינם, שלב אחרי שלב: איך ליצור סרטון אנימציה בתלת־ממד עם דיבור בעברית.">
 <link rel="canonical" href="https://itayhuli.co.il/madrich/">
 <meta property="og:title" content="המדריך בחינם לסרטוני פיקסאר"><meta property="og:description" content="איך עשיתי סרטון אנימציה לבד, שלב אחרי שלב."><meta property="og:type" content="article"><meta property="og:url" content="https://itayhuli.co.il/madrich/"><meta property="og:image" content="https://itayhuli.co.il/madrich/poster.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../site.css?v=1797560000">
 <style>
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2190}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2190}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2190}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(fonts/rubik-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(fonts/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2190}
+
 :root{--y:#7a4a2b;--k:#2e1a10;--l:#ecd9c6;--soft:#f8f2ec}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth}
@@ -131,7 +142,10 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 .tips{padding-block:24px 48px}.tips .two{margin-top:36px;align-items:start}.tips .two p,.tips .two ul{margin-top:12px;max-width:34em}.tips .two ul{padding-inline-start:22px;display:grid;gap:8px}
 .help{background:var(--l);border-radius:28px;padding:28px 22px;margin-bottom:64px;display:grid;gap:20px}.help img{width:112px;height:112px;border-radius:50%}.help p,.help ol{margin-top:12px;max-width:36em}.help ol{padding-inline-start:22px;display:grid;gap:6px}.help .go{margin-top:20px}
 @media(min-width:680px){.help{grid-template-columns:160px 1fr;gap:36px;padding:40px}.help img{width:160px;height:160px}}
-</style></head><body>
+#hform{margin-top:24px;background:#fff;border-radius:22px;padding:22px 18px;max-width:520px;display:grid;gap:14px}#hform .fl{display:grid;gap:6px;font-weight:700}#hform .fl input,#hform textarea{width:100%;height:auto;min-height:48px;border:2px solid #8a6a52;border-radius:12px;padding:10px 12px;font:400 17px/1.5 Rubik,Arial,sans-serif;color:var(--k);background:#fff}#hform textarea{resize:vertical}#hform [aria-invalid]{border-color:#b3261e;outline:2px solid #b3261e}#hform .ck{align-items:flex-start;font-size:15px;line-height:1.5}#hform p{margin:0}#hform button{margin:0}.ferr{color:#b3261e;font-weight:700}.ferr:empty{display:none}.ferr.ok{color:#1d6b3a}.fine{font-size:14px;color:#6b5546}
+.docs{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:36px;padding-top:18px;border-top:1px solid #6b4a37}.docs a,.docs button{min-height:44px;display:inline-flex;align-items:center;padding:0;background:none;color:#fff;font:500 15px Rubik,sans-serif;text-decoration:underline}.sm{margin-top:16px;padding-bottom:76px}
+.cookie{border-top-color:var(--y);font-family:Rubik,Arial,sans-serif}.cookie button{background:var(--k);border-color:var(--k);color:#fff}.a11y-panel,.cdlg{font-family:Rubik,Arial,sans-serif}.a11y-panel h2,.cdlg h2{font-family:Rubik,sans-serif}.a11y-x{min-height:40px;padding:0}.a11y-foot .linkbtn{min-height:44px;background:none}.cdlg{margin:auto}
+</style></head><body><a class="skip" href="#steps">דילוג לתוכן</a>
 
 <header class="hero"><div class="in">
 <div><div class="me"><img src="itai.jpg" alt="איתי חולי" width="480" height="480"><p><b>איתי חולי</b>ככה עשיתי את הסרטון שלי</p></div><h1><span class="ask">אחרי שהרבה שאלו אותי איך עושים את זה:</span> המדריך בחינם לסרטוני פיקסאר</h1>
@@ -409,7 +423,13 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 <p>עברתם על כל השלבים והטיפים, ואתם כבר לא יודעים מה לעשות? אפשר לפנות אליי לליווי אישי, בנפרד מהמדריך.</p>
 <ol><li>יושבים לשיחה אחד על אחד, במשך שעה.</li><li>אתם מספרים לי מה הסיפור שלכם ומה אתם רוצים שיהיה בסרטון.</li><li>אני יוצר לכם את הסרטון.</li></ol>
 <p>המטרה היא סרטון שאנשים ירצו לראות עד הסוף, שיביא צפיות ויוכל להביא לכם גם פניות, כמו שהסרטון שלי הביא לי.</p>
-<a class="go" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%A2%D7%A9%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A9%D7%9C%D7%91%D7%99%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%95%D7%A2%D7%93%D7%99%D7%99%D7%9F%20%D7%9C%D7%90%20%D7%99%D7%A6%D7%90%20%D7%9C%D7%99%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%98%D7%95%D7%91.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA.%20%D7%94%D7%A1%D7%99%D7%A4%D7%95%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%94%D7%95%D7%90%3A%20">דברו איתי בוואטסאפ</a></div></section></main>
+<form id="hform" novalidate><h3>השאירו פרטים</h3>
+<label class="fl"><span>שם מלא</span><input name="name" autocomplete="name" required></label>
+<label class="fl"><span>על מה הסרטון שלכם? (לא חובה)</span><textarea name="story" rows="3"></textarea></label>
+<label class="ck"><input type="checkbox" name="consent" required><span>קראתי את <a href="../privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואת <a href="../terms.html" target="_blank" rel="noopener">תנאי השימוש</a>, ואני מסכים/ה שאיתי חולי יחזור אליי בנוגע לפנייה הזאת.</span></label>
+<p class="ferr" role="alert"></p>
+<button type="submit">שליחה לאיתי בוואטסאפ</button>
+<p class="fine">נפתח וואטסאפ עם הפרטים, וההודעה נשלחת רק כשתלחצו שם על שליחה. מתחת לגיל 18? פנו יחד עם הורה.</p></form></div></section></main>
 
 <section class="cost" id="cost"><div class="in"><h2>כמה זה עולה?</h2>
 <div class="row"><div><img src="s1.jpg" alt=""><b class="fr">חינם</b><span>סצנה 1<br>Muse</span></div><div><img src="s2.jpg" alt=""><b class="fr">חינם</b><span>סצנה 2<br>Muse</span></div><div><img src="s3.jpg" alt=""><b>10$</b><span>סצנה 3<br>Runway</span></div><div><img src="s4.jpg" alt=""><b>10$</b><span>סצנה 4<br>Runway</span></div><div><img src="s5.jpg" alt=""><b>10$</b><span>סצנה 5<br>Runway</span></div></div>
@@ -438,12 +458,9 @@ dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-
 <h3>אני בונה את הדפים האלה</h3>
 <p>אני כותב את הטקסטים, מעצב ומתאים לטלפון. אתם רואים הכול ומאשרים לפני שזה עולה לאוויר. כבר יש לכם דף? אבדוק אותו בחינם ואגיד לכם מה כדאי לשפר, וגם אם הוא בסדר כמו שהוא.</p>
 <div class="bt"><a class="go" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%9C%D7%A1%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94">שלחו לי הודעה בוואטסאפ</a><a href="https://itayhuli.co.il/" style="font-size:20px;font-weight:700">itayhuli.co.il</a></div></div></div>
+<nav class="docs" aria-label="מסמכים"><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a><a href="../accessibility.html">הצהרת נגישות</a><a href="../cookies.html">מדיניות עוגיות</a><button type="button" class="linkbtn" data-cookies>הגדרות עוגיות</button></nav>
 <p class="sm">המדריך עצמאי ואינו קשור לחברת Pixar.</p></div></footer>
 
-<script>{
-for(const b of document.querySelectorAll('.copy button'))b.addEventListener('click',async()=>{
-  const p=b.closest('.copy').querySelector('pre');let ok=true
-  try{await navigator.clipboard.writeText(p.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-  b.textContent=ok?'הועתק':'סומן, העתיקו';setTimeout(()=>b.textContent='העתקה',2000)})
-}</script>
+<script src="guide.js"></script>
+<script data-goatcounter="https://itayhuli.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
