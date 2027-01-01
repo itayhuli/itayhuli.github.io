@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המדריך בחינם לסרטוני פיקסאר</title>
+<meta name="description" content="מדריך חינם, שלב אחרי שלב: איך ליצור סרטון אנימציה בתלת־ממד עם דיבור בעברית.">
+<link rel="canonical" href="https://itayhuli.co.il/madrich/">
+<meta property="og:title" content="המדריך בחינם לסרטוני פיקסאר"><meta property="og:description" content="איך עשיתי סרטון אנימציה לבד, שלב אחרי שלב."><meta property="og:type" content="article"><meta property="og:url" content="https://itayhuli.co.il/madrich/"><meta property="og:image" content="https://itayhuli.co.il/madrich/poster.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{--y:#7a4a2b;--k:#2e1a10;--l:#ecd9c6;--soft:#f8f2ec}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{color-scheme:light;background:#fff;color:var(--k);font:17px/1.6 Rubik,Heebo,Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;font-weight:500;text-underline-offset:3px}
+.in{max-width:1120px;margin-inline:auto;padding-inline:max(18px,4vw)}
+h1{font:900 clamp(38px,7vw,52px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h2{font:900 clamp(28px,5vw,40px)/1.1 Rubik,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+h3{font:700 clamp(22px,3.6vw,28px)/1.2 Rubik,sans-serif}
+button,.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:14px;background:var(--k);color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #c98a5b;outline-offset:3px}
+
+.hero{background:var(--y);color:#fff}.hero .go{background:#fff;color:var(--k)}
+.hero .in{display:grid;gap:28px;padding-block:36px 44px;align-items:center}
+.hero p{font-size:19px;margin:16px 0 24px;max-width:30em}
+.phone{justify-self:center;width:min(290px,76vw);border-radius:34px;border:9px solid var(--k);background:var(--k);box-shadow:0 26px 44px -22px #0009}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:25px;object-fit:cover}
+@media(min-width:680px){.hero .in{grid-template-columns:1.15fr .85fr}}
+
+.how{background:var(--k);color:#fff;padding-block:48px}
+.road{display:grid;gap:12px;margin-top:26px;list-style:none;padding:0}
+.road li{background:#472b1c;border-radius:20px;padding:20px;position:relative}
+.road b{display:block;font-size:21px;margin-bottom:4px;color:var(--l)}
+@media(min-width:900px){.road{grid-template-columns:repeat(4,1fr);gap:34px}
+.road li:not(:last-child)::after{content:"";position:absolute;left:-25px;top:calc(50% - 8px);border:8px solid transparent;border-right-color:var(--l)}}
+
+.steps{list-style:none;padding:0;position:relative;margin-top:36px}
+.steps::before{content:"";position:absolute;right:27px;top:20px;bottom:60px;width:6px;border-radius:3px;background:var(--y)}
+.steps>li{position:relative;padding:0 78px 56px 0;display:grid;gap:20px;align-items:start}
+.steps>li>i{letter-spacing:-.04em;position:absolute;right:0;top:-8px;width:60px;height:60px;border-radius:50%;background:var(--y);border:5px solid #fff;display:grid;place-items:center;color:#fff;font:900 28px Rubik,sans-serif}
+.steps p{margin-top:8px;max-width:34em}
+.steps ul,.steps ol{margin-top:12px;padding-inline-start:22px;display:grid;gap:6px}
+@media(min-width:860px){.steps>li{grid-template-columns:1fr 1fr;gap:44px;padding-bottom:72px}}
+@media(max-width:480px){.steps::before{right:19px}.steps>li{padding-right:56px}.steps>li>i{width:44px;height:44px;font-size:21px;top:-5px;border-width:3px}}
+
+.box{background:var(--soft);border-radius:22px;padding:18px}
+.say{display:grid;grid-template-columns:58px 1fr;gap:8px 12px;font-size:16px}
+.say span{background:#fff;border-radius:12px;padding:8px 12px}
+.say em{font-style:normal;font-weight:700;padding-top:8px;font-size:15px}
+.pair{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center}
+.pair img{border-radius:16px}
+.clips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.clips img{border-radius:10px;aspect-ratio:9/16;object-fit:cover}
+.clips span{display:block;text-align:center;font-size:14px;font-weight:500;margin-top:4px}
+@media(max-width:480px){.clips{grid-template-columns:repeat(3,1fr)}}
+.wire{display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;text-align:center;font-weight:700}
+.wire div{border-radius:16px;padding:18px 8px;background:var(--k);color:#fff;direction:ltr}
+.wire div+hr+div{background:var(--y)}
+.wire hr{border:0;border-top:5px dotted var(--k)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-weight:500}
+.cmp img{border-radius:16px;margin-bottom:6px;width:100%}
+.copy{background:var(--k);color:#fff;border-radius:22px;padding:16px}
+.copy div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.copy button{background:#fff;color:var(--k);min-height:44px;padding:0 18px}
+.copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Rubik,Arial,sans-serif;margin-top:12px;color:#f5ebe1}
+.copy pre[dir=ltr]{text-align:left}
+.stack2{display:grid;gap:14px}
+label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+input{width:24px;height:24px;accent-color:var(--k);flex:none}
+
+.cost{background:var(--y);color:#fff;padding-block:52px}
+.cost .row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:26px 0 18px}
+.cost .row div{background:#fff;color:var(--k);border-radius:16px;overflow:hidden;text-align:center;font-weight:700;padding-bottom:8px}
+.cost .row img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cost .row b{display:block;font-size:clamp(18px,4vw,28px);line-height:1.3;direction:ltr}
+.cost .row span{font-size:14px;font-weight:500}
+.sum{font:900 clamp(30px,6.4vw,50px)/1.15 Rubik,sans-serif}
+.cost p{margin-top:10px;max-width:42em}
+.end{padding-block:52px;text-align:center}.end p{margin:10px auto 22px;max-width:32em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}.vs b{display:block;margin-bottom:4px}.vs .good{background:var(--y);color:#fff}
+.fix{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px 4px;align-items:center;text-align:center;font-size:19px}.fix b,.fix s{background:#fff;border-radius:12px;padding:8px}.fix s{color:#7d6a5d}.fix b{background:var(--y);color:#fff}.fix small{font-size:15px;font-weight:700}
+h4{font:700 18px/1.3 Rubik,sans-serif;margin-bottom:6px}
+.steps p:first-child{margin-top:0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tools div{background:var(--soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}.tools a{font-weight:700;font-size:19px}.tools b{margin-top:auto;color:var(--y)}
+.steps>li.wide{grid-template-columns:minmax(0,1fr)}
+.tw{background:#fff;position:relative}
+table{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--k);border-radius:16px;overflow:hidden;font-size:16px;line-height:1.5}
+caption{text-align:start;font-weight:700;padding-bottom:8px}
+thead th{background:var(--k);color:#fff;text-align:start;padding:10px}
+td,tbody th{padding:12px 10px;vertical-align:top;border-top:1px solid #dcc7b4}
+td+td,tbody th+td{border-inline-start:1px solid #dcc7b4}
+tbody th{font:900 26px Rubik,sans-serif;color:var(--y);text-align:center;width:64px}
+tbody tr:nth-child(even){background:var(--soft)}
+td:nth-child(2){width:25%}td:nth-child(4){width:36%}
+td img{display:inline-block;width:calc(33.3% - 6px);aspect-ratio:1;object-fit:cover;border-radius:10px;margin:0 0 4px 4px}
+.two{display:grid;gap:20px}@media(min-width:860px){.two{grid-template-columns:1fr 1fr;gap:44px}}
+@media(max-width:640px){.tw{margin-right:-56px;padding-block:4px}table{font-size:14px}thead th{padding:8px 6px;font-size:13px}td,tbody th{padding:10px 6px}tbody th{width:38px;font-size:22px}td:nth-child(2){width:27%}td:nth-child(4){width:24%}td img{width:100%;margin:0 0 6px}}
+.ui{direction:ltr;unicode-bidi:isolate;background:var(--l);border-radius:6px;padding:1px 7px;font-weight:500;overflow-wrap:anywhere}
+.alt{border:2px dashed #c9a98c}.alt ol{margin-block:10px}
+.key{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin-top:8px;color:#7d6a5d}.key.ok{background:var(--y);color:#fff}
+.form{border:2px solid var(--k);border-radius:22px;padding:18px}.form h4{text-align:left}
+dl{direction:ltr;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:15px}dt{color:#6b5546}dd{margin:0;background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;overflow-wrap:anywhere}
+.faq{padding-block:24px 64px}.faq h2{margin-bottom:18px}details{border-top:1px solid #dcc7b4}details:last-child{border-bottom:1px solid #dcc7b4}summary{min-height:52px;padding:12px 0;font-weight:700;font-size:18px;cursor:pointer}details p{padding-bottom:18px;max-width:42em}
+.bill{background:#fff;color:var(--k);border-radius:18px;padding:6px 18px;margin-top:20px;max-width:640px}.bill div{display:flex;justify-content:space-between;gap:14px;padding:11px 0}.bill div+div{border-top:1px solid #dcc7b4}.bill b{text-align:left;flex:none;max-width:48%}
+@media(max-width:640px){dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:8px}caption{padding-inline-start:12px}}
+.ui{display:inline-block}
+.full{background:#fff;position:relative}.full summary{display:flow-root list-item}.full summary small{display:block;font-size:14px;font-weight:500;color:#6b5546}
+.full details p,.full details ul{padding:0;margin:0 0 10px;max-width:none}.full details ul{padding-inline-start:20px}.full h5{font:700 16px/1.4 Rubik,sans-serif;color:var(--y);margin:14px 0 6px}.full h5:first-child{margin-top:0}
+.r{display:grid;grid-template-columns:110px minmax(0,1fr);border:1px solid #dcc7b4;border-bottom:0;font-size:16px}.r:last-child{border-bottom:1px solid #dcc7b4;margin-bottom:22px}.r>strong{background:var(--k);color:#fff;padding:14px}.r>div{padding:14px}.r:nth-of-type(even)>div{background:var(--soft)}
+.orig{margin:16px 0 22px}.orig div{display:grid;gap:10px}.orig img{border:1px solid #dcc7b4;border-radius:10px;width:100%}figcaption{font-size:14px;margin-top:6px;color:#6b5546}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics figure{margin:0}.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(min-width:860px){.orig div{grid-template-columns:repeat(3,1fr);align-items:start}}
+@media(max-width:640px){.full{margin-right:-56px;padding-block:8px}.r{grid-template-columns:1fr}.r>strong{padding:8px 14px}}
+.cost .row .fr{direction:rtl}.bill strong{font-weight:900}
+.lead{margin-top:12px;max-width:36em}.toc{display:grid;gap:12px;margin-top:22px}.toc>div{background:var(--soft);border-radius:20px;padding:16px 18px}.toc ol{list-style:none;padding:0;margin-top:6px}.toc a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;line-height:1.3}.toc span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--y);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}.toc b{color:var(--y);font-size:18px}
+.words{margin-top:36px}.words dl{direction:rtl;grid-template-columns:auto 1fr;font-size:16px;margin-top:12px;gap:8px 16px;max-width:700px}.words dt{font-weight:700;color:var(--k)}.words dd{background:none;padding:0;font-weight:400;margin:0}
+.tip{background:var(--l);border-radius:18px;padding:16px 18px;margin-top:20px;max-width:700px}
+.steps>li.part{display:block;padding:20px 0 34px;background:#fff}.steps>li:not(.part){z-index:1}.part p{color:#6b5546}
+.steps .goal{background:var(--l);border-radius:12px;padding:8px 14px;margin:10px 0 12px;font-size:16px}.steps>li{scroll-margin-top:14px}
+.next{margin-top:16px}details.alt{border-top:2px dashed #c9a98c!important;border:2px dashed #c9a98c;padding:2px 18px;margin-top:16px}details.alt[open]{padding-bottom:16px}details.alt p{padding-bottom:6px}
+@media(min-width:680px){.toc{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.toc{grid-template-columns:repeat(4,1fr)}}
+.hero .me{display:flex;align-items:center;gap:16px;margin-bottom:22px}.me img{width:112px;height:112px;border-radius:50%;flex:none}.hero .me p{margin:0;font-size:17px;line-height:1.4}.me b{display:block;font-size:22px}@media(min-width:680px){.me img{width:136px;height:136px}}
+.biz{background:var(--k);color:#fff;padding-block:48px 28px}.bz{display:grid;gap:22px}.bz img{width:120px;height:120px;border-radius:50%}.bz p{margin-top:12px;max-width:36em}.bz ul{margin-top:12px;padding-inline-start:22px;display:grid;gap:6px}.bt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}.bt .go{background:#fff;color:var(--k)}.bt a:not(.go){min-height:44px;display:inline-flex;align-items:center}.sm{font-size:14px;margin-top:36px;color:var(--l)}
+@media(min-width:680px){.bz{grid-template-columns:180px 1fr;gap:40px}.bz img{width:180px;height:180px}}
+.bz h3{margin-top:30px}.ab{display:grid;gap:12px;margin-top:18px}.ab>div{background:#472b1c;border-radius:18px;padding:16px 18px}.ab .yes{background:var(--l);color:var(--k)}.ab p{margin-top:4px}.ab b{font-size:18px}
+@media(min-width:680px){.ab{grid-template-columns:1fr 1fr}}
+.ask{display:block;font-size:.56em;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--l);margin-bottom:10px}
+.asked{padding-block:48px}.asked p{margin-top:10px}.wall{display:grid;gap:14px;margin-top:22px;align-items:center}.wall img{border-radius:18px;background:#0c0f14;width:100%}.wall>div{display:grid;gap:14px}.wall .tall{width:62%;justify-self:start}.wall .sm3{width:50%}
+@media(min-width:680px){.wall{grid-template-columns:.75fr 1.2fr 1.2fr}.wall .tall{width:100%}}
+</style></head><body>
+
+<header class="hero"><div class="in">
+<div><div class="me"><img src="itai.jpg" alt="איתי חולי" width="480" height="480"><p><b>איתי חולי</b>ככה עשיתי את הסרטון שלי</p></div><h1><span class="ask">אחרי שהרבה שאלו אותי איך עושים את זה:</span> המדריך בחינם לסרטוני פיקסאר</h1>
+<p>ככה תיצרו סרטון אנימציה בסגנון פיקסאר לבד, בדיוק כמו שאני עשיתי: 5 סצנות, 2 דקות, דיבור בעברית. בלי אולפן ובלי לדעת אנימציה.</p>
+<a class="go" href="#steps">בואו נתחיל</a></div>
+<div class="phone"><video src="film.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="הסרטון הסיפור של איתי"></video></div>
+</div></header>
+
+<section class="how"><div class="in"><h2>הדרך שלי בקצרה</h2>
+<ol class="road">
+<li><b>טבלה ותמונות</b>עשיתי טבלה של הסצנות. ChatGPT ניסח אותה ויצר את הדמויות.</li>
+<li><b>סצנות 1 ו-2 ב-Muse</b>יצרתי אותן בגרסה החינמית. לא עלה לי כסף.</li>
+<li><b>Claude Code ו-Runway</b>הגעתי למגבלה ב-Muse, אז מסצנה 3 המשכתי ככה, עם מנוי Pro. בערך 10$ לסצנה.</li>
+<li><b>עברית תקינה</b>Muse עשה עברית, ו-Claude Code ממש שיפר אותה.</li>
+</ol></div></section>
+
+<main class="in" id="steps" style="padding-top:56px"><h2>לפני שמתחילים</h2>
+<p class="lead">עושים את השלבים לפי הסדר, אחד אחרי השני. לא חייבים לסיים ביום אחד. לחיצה על שלב תיקח אתכם ישר אליו.</p>
+<nav class="toc" aria-label="כל השלבים"><div><b>הכנה</b><ol><li><a href="#s1"><span>א</span>מכירים את הכלים</a></li><li><a href="#s2"><span>ב</span>עושים טבלה של כל הסצנות</a></li><li><a href="#s3"><span>ג</span>נותנים ל-ChatGPT לנסח</a></li><li><a href="#s4"><span>ד</span>יוצרים את התמונות ב-ChatGPT</a></li></ol></div><div><b>הסצנות הראשונות</b><ol><li><a href="#s5"><span>ה</span>יוצרים את הסצנות הראשונות ב-Muse</a></li></ol></div><div><b>הסצנות הבאות</b><ol><li><a href="#s6"><span>ו</span>קונים מנוי ופותחים את Claude Code</a></li><li><a href="#s7"><span>ז</span>פותחים חשבון ב-Runway ויוצרים מפתח</a></li><li><a href="#s8"><span>ח</span>מחברים את Runway ל-Claude Code</a></li><li><a href="#s9"><span>ט</span>יוצרים את שאר הסצנות עם Claude Code</a></li></ol></div><div><b>סיום</b><ol><li><a href="#s10"><span>י</span>מדייקים את העברית</a></li><li><a href="#s11"><span>יא</span>מחברים ומוסיפים כתוביות</a></li><li><a href="#s12"><span>יב</span>בודקים ומפרסמים</a></li></ol></div></nav>
+<div class="words"><h3>מילים שתפגשו במדריך</h3><dl>
+<dt>סצנה</dt><dd>חלק אחד מהסיפור, במקום אחד. בסרטון שלי יש 5.</dd>
+<dt>קטע</dt><dd>סרטון קצר של כמה שניות. כמה קטעים ביחד הם סצנה.</dd>
+<dt>קרדיטים</dt><dd>הכסף בתוך Runway. כל קטע שיוצרים מוריד קרדיטים.</dd>
+<dt>מפתח</dt><dd>סיסמה ארוכה שמחברת בין Claude Code ל-Runway.</dd>
+<dt>מכסה</dt><dd>כמה מותר ליצור עד שצריך לחכות.</dd></dl>
+<p class="tip"><b>איך משתמשים בהודעות המוכנות?</b> לוחצים "העתקה", מדביקים, ומחליפים את מה שכתוב [בסוגריים] בפרטים שלכם.</p></div>
+<ol class="steps">
+
+<li class="part"><h2>חלק 1: הכנה</h2><p>שלבים א' עד ד'. אפשר לעשות בחינם.</p></li>
+
+<li id="s1"><i>א</i><div><h3>מכירים את הכלים</h3><p class="goal"><b>בסוף השלב:</b> אתם יודעים במה משתמשים וכמה זה עולה.</p>
+<p>עובדים עם ארבעה כלים. עכשיו נרשמים רק ל-ChatGPT ול-Muse. ל-Claude ול-Runway נרשמים בשלבים ו' וז', כדי לא לשלם סתם.</p>
+<p><b>כמה זה עולה?</b> לי זה עלה בערך 170 ₪. <a href="#cost">כל הפירוט כאן</a>.</p>
+<p><b>מתחת לגיל 18?</b> ההורים פותחים את החשבונות, משלמים ועובדים איתכם. החשבון של Claude מותר רק מגיל 18.</p></div>
+<div class="tools">
+<div><a href="https://chatgpt.com/">ChatGPT</a><span>מנסח את הטקסטים ויוצר את תמונות הדמויות.</span><b>אפשר להתחיל בחינם</b></div>
+<div><a href="https://muse.ai/">Muse</a><span>יוצר את הסרטונים הראשונים. לא זמין בכל מדינה.</span><b>חינם עד המגבלה</b></div>
+<div><a href="https://claude.ai/code">Claude Code</a><span>יוצר את שאר הסצנות, מתקן ועורך.</span><b>מנוי Pro, כ-70 ₪ לחודש</b></div>
+<div><a href="https://dev.runway.com/">Runway</a><span>החברה שמייצרת את הסרטונים בשביל Claude Code.</span><b>תשלום ראשון: 10$</b></div>
+</div></li>
+
+<li class="wide" id="s2"><i>ב</i><div><h3>עושים טבלה של כל הסצנות</h3><p class="goal"><b>בסוף השלב:</b> כל הסיפור כתוב ומחולק לסצנות.</p>
+<p>זה מה שאני עשיתי לפני הכול. כל שורה היא סצנה אחת: מה קורה בה, מה אומרים, ואיזה אנשים צריך. ככה לא שוכחים כלום, וה-AI מבין בדיוק מה רוצים.</p></div>
+<div class="tw"><table><caption>הטבלה של הסרטון שלי, במבט אחד</caption><thead><tr><th>סצנה</th><th>מה קורה</th><th>מה אומרים</th><th>תמונות</th></tr></thead><tbody>
+<tr><th>1</th><td>איתי, בן 9, מוכר צעצועים על ספסל בגינה.</td><td><b>איתי:</b> אתה רוצה לקנות צעצוע?<br><b>איש:</b> סליחה, אין לי צורך בזה.<br><b>ילד:</b> אמא, בא לי צעצוע!</td><td><img src="p1a.jpg" alt="איתי בן 9"><img src="p1b.jpg" alt="האמא והילד"><img src="p1c.jpg" alt="שני אנשים בגינה"></td></tr>
+<tr><th>2</th><td>איתי מוציא כלבים לטיול, ואחר כך מחפש עבודה בחנויות.</td><td><b>איתי:</b> שלום, אתם מחפשים עובדים?<br><b>בעל עסק:</b> לא, תודה.<br><b>בעל עסק אחר:</b> כן, בטח!</td><td><img src="p2a.jpg" alt="שתי הנשים עם הכלבים"><img src="p2b.jpg" alt="הכלב והכלבה"><img src="p2c.jpg" alt="בעלי העסקים"></td></tr>
+<tr><th>3</th><td>איתי עובד קשה, חוזר עייף ומחליט להתפטר.</td><td><b>איתי:</b> נשבר לי כבר.<br><b>איתי:</b> אני לא רוצה להיות שכיר יותר.</td><td><img src="p3b.jpg" alt="איתי מול בעל חנות"><img src="p3a.jpg" alt="איתי עייף על הספה"></td></tr>
+<tr><th>4</th><td>איתי מתקשר לחבר, והם מנסים להקים עסק ביחד.</td><td><b>איתי:</b> מה אתה אומר שנקים עסק ביחד?<br><b>חבר:</b> וואלה, כן! רעיון טוב.</td><td><img src="p4a.jpg" alt="איתי בטלפון"><img src="p4b.jpg" alt="איתי והחבר"></td></tr>
+<tr><th>5</th><td>איתי נשאר לבד, לומד ובונה עסק משלו.</td><td><b>איתי:</b> טוב, אני פשוט אנסה.<br><b>איתי:</b> הדרך עוד ארוכה.</td><td><img src="p5a.jpg" alt="איתי מול הטלוויזיה"><img src="p5b.jpg" alt="איתי ליד השולחן"></td></tr>
+</tbody></table></div>
+<div class="two"><div><h4>עכשיו תורכם</h4><ul><li>מעתיקים את הטבלה הריקה לפתק בטלפון וממלאים.</li><li>3 עד 5 סצנות מספיקות לסרטון ראשון.</li><li>משפטים קצרים, עד 8 מילים.</li><li>כותבים ליד כל משפט מי אומר אותו.</li><li>רושמים גיל ובגדים של כל דמות.</li></ul></div>
+<div class="copy"><div>טבלה ריקה למילוי<button type="button">העתקה</button></div><pre>סצנה 1
+איפה ומתי:
+מי נמצא, גיל ובגדים:
+מה קורה:
+מה אומרים (שם: משפט):
+איזו הרגשה:
+תמונות שצריך:
+
+סצנה 2
+איפה ומתי:
+מי נמצא, גיל ובגדים:
+מה קורה:
+מה אומרים (שם: משפט):
+איזו הרגשה:
+תמונות שצריך:</pre></div></div>
+<div class="full"><h4>רוצים לראות דוגמה אמיתית? זה כל מה שאני רשמתי</h4>
+<p>זה התסריט המלא שלי. אני כתבתי מה אני רוצה, ו-ChatGPT עזר לי לנסח. לוחצים על סצנה ורואים את כל מה שרשום בה.</p>
+<figure class="orig"><div><img src="o1.jpg" alt="עמוד מהתסריט המקורי: מה קורה בסצנה 1" width="562" height="315"><img src="o2.jpg" alt="עמוד מהתסריט המקורי: מה אומרים בסצנה 1" width="561" height="315"><img src="o3.jpg" alt="עמוד מהתסריט המקורי: הדמויות של סצנה 1" width="562" height="240"></div><figcaption>ככה זה נראה בקובץ המקורי של סצנה 1.</figcaption></figure>
+<details><summary>סצנה 1: המכירה הראשונה שלי (30 שניות)<small>איתי, בן 9</small></summary><div class="r"><strong>מה קורה</strong><div><p>איתי יושב על ספסל בגינה ציבורית. לידו, על הספסל, מסודרים צעצועים שהוא מנסה למכור.</p><p>בהתחלה אף אחד לא מגיע. הוא יושב ומחכה שאנשים יתעניינו.</p><p>איתי קם מהספסל, לוקח איתו צעצועים וניגש לאנשים שעוברים בגינה, אחד אחרי השני, בניסיון למכור להם.</p><p>הוא פונה לאדם הראשון ומציע לו צעצוע. לאחר שהאדם מסרב, איתי ממשיך לאדם נוסף ומנסה שוב.</p><p>מגיעה אישה עם הילד שלה. הילד מבחין בצעצועים, מתלהב ומושך את אמא שלו ביד לכיוון הספסל.</p><p>האישה ניגשת, בוחרת צעצוע וקונה אותו. איתי נותן לה את הצעצוע, מקבל כסף ומחייך חיוך קטן וטבעי.</p><p>מגיעים עוד כמה אנשים וקונים צעצועים.</p><p>עוברים בהדרגה מיום ללילה. איתי הולך הביתה ברחוב, שמח ומרוצה, מחזיק שטר של 100 שקלים ומסתכל עליו בגאווה. רואים את השטר בבירור.</p></div></div><div class="r"><strong>מה אומרים</strong><div><p><b>איתי:</b> "אתה רוצה לקנות צעצוע?"</p><p><b>האיש הראשון:</b> "סליחה, אין לי צורך בזה."</p><p><b>איתי:</b> "טוב."</p><p><b>איתי פונה לאדם נוסף:</b> "סליחה, אתה רוצה משהו מכאן?"</p><p><b>האיש השני:</b> "לא."</p><p><b>הילד, כשהוא מבחין בצעצועים:</b> "אמא, בא לי צעצוע!"</p><p><b>האמא:</b> "טוב."</p><p><b>איתי, כשהוא פונה לילד:</b> "איזה תרצה?"</p><p><b>האמא, בזמן שהיא משלמת:</b> "בבקשה, חמוד."</p><p><b>איתי:</b> "תודה!"</p><p><b>הלקוחות הנוספים, כשהם מתקרבים לספסל:</b> "אפשר גם? אפשר גם?"</p><p><b>איתי:</b> "בטח!"</p><p><b>איתי, בסוף היום, כשהוא הולך הביתה עם השטר:</b> "זה הכסף הראשון שהרווחתי!"</p></div></div><div class="r"><strong>תמונות</strong><div><div class="pics"><figure><img src="p1a.jpg" alt="" loading="lazy"><figcaption>איתי, בן 9</figcaption></figure><figure><img src="p1b.jpg" alt="" loading="lazy"><figcaption>האמא והילד</figcaption></figure><figure><img src="p1c.jpg" alt="" loading="lazy"><figcaption>שני האנשים שאיתי פנה אליהם</figcaption></figure></div></div></div></details>
+<details><summary>סצנה 2: הניסיונות הראשונים למצוא עבודה<small>איתי, בן 13 ואז בן 15</small></summary><div class="r"><strong>מה קורה</strong><div><p>עוברים ימים ולילות, ואנחנו רואים את איתי גדל. עכשיו הוא כבר בן 13.</p><p>איתי יושב בבית מול המחשב. הוא רוצה להתחיל לעבוד ולהרוויח כסף, אבל הוא עדיין צעיר מדי ורוב המקומות לא מוכנים להעסיק אותו.</p><p>הוא מתחיל לחפש במחשב עבודה שמתאימה לגילו. תוך כדי החיפוש הוא נתקל במודעה של אישה שמחפשת מישהו שיוציא את הכלב שלה לטיול.</p><p>איתי יוצר איתה קשר, מגיע אליה, מקבל ממנה את הכלב ויוצא איתו לטיול. לאחר הטיול הוא חוזר אליה, מחזיר לה את הכלב ומקבל ממנה כסף.</p><p>אנחנו רואים את הפעולה הזאת מתרחשת שלוש פעמים, בימים שונים, כדי להמחיש שהוא מתחיל לעבוד ולהרוויח כסף.</p><p>לאחר מכן הטלפון של איתי מצלצל. זו אותה אישה. היא אומרת לו שהיא כבר לא צריכה שהוא יוציא את הכלב. איתי מקשיב ועונה לה.</p><p>אחרי השיחה איתי חוזר למחשב וממשיך לחפש עבודה. הפעם הוא מוצא מודעה של אישה אחרת שמחפשת מישהו שיוציא את הכלבה שלה לטיול.</p><p>איתי מגיע אליה, לוקח את הכלבה לטיול, מחזיר אותה ומקבל כסף. גם כאן רואים שהוא עושה את העבודה וחוזר עם הכסף.</p><p>לאחר תקופה, הטלפון מצלצל שוב. זו האישה השנייה, שמודיעה לו שהיא כבר לא צריכה את שירותיו. איתי עונה לה ומסיים את השיחה.</p><h5>חיפוש עבודה בעיר</h5><p>מעבר בזמן: עוברים ימים, ואיתי כבר בן 15.</p><p>הפעם אנחנו רואים אותו מסתובב ברחובות העיר, נכנס לחנויות ועסקים שונים ומנסה למצוא עבודה.</p><p>הוא נכנס לחנות הראשונה ושואל אם מחפשים עובדים. אומרים לו שלא.</p><p>הוא ממשיך לחנות השנייה, שואל שוב ומקבל תשובה שלילית.</p><p>כך הוא ממשיך לעבור בין חמישה מקומות שונים. בכל פעם הוא מנסה להתקבל לעבודה, אבל מקבל סירוב.</p><p>חשוב להראות כל אחד מחמשת המקומות כעסק שונה, עם אנשים שונים, כדי להמחיש את הניסיונות החוזרים שלו.</p><p>לבסוף איתי מגיע למקום השישי. הוא נכנס, ניגש לאדם שעובד שם ושואל אם מחפשים עובדים.</p><p>הפעם התשובה שונה: האדם מחייך ואומר לו שכן, בטח!</p><p>איתי שמח ומבין שסוף סוף מישהו מוכן לתת לו הזדמנות.</p></div></div><div class="r"><strong>מה אומרים</strong><div><p><b>האישה הראשונה:</b> "אני מחפשת מישהו שיוציא לי את הכלב לטיול."</p><p><b>איתי:</b> "שלום, ראיתי את המודעה שלך. אני יכול להוציא לך את הכלב."</p><p><b>האישה הראשונה:</b> "כן, בטח."</p><p><b>אחרי הטיול, האישה הראשונה:</b> "תודה רבה."</p><p><b>איתי:</b> "בכיף, תודה!"</p><p><b>בשיחת הטלפון הראשונה, האישה הראשונה:</b> "היי איתי, רציתי להגיד לך שאני כבר לא צריכה שתוציא לי את הכלב."</p><p><b>איתי:</b> "טוב."</p><p><b>האישה השנייה, במודעה:</b> "מחפשת מישהו שיוציא לי את הכלבה לטיול."</p><p><b>איתי:</b> "שלום, ראיתי שאת מחפשת מישהו שיוציא את הכלבה שלך. אני יכול."</p><p><b>האישה השנייה:</b> "כן, בטח."</p><p><b>אחרי הטיול, האישה השנייה:</b> "תודה רבה."</p><p><b>איתי:</b> "בכיף!"</p><p><b>בשיחת הטלפון השנייה, האישה השנייה:</b> "היי איתי, אני כבר לא צריכה שתוציא את הכלבה."</p><p><b>איתי:</b> "טוב."</p><h5>חיפוש עבודה בעיר</h5><p><b>איתי, בחנות הראשונה:</b> "שלום, אתם מחפשים עובדים?"</p><p><b>בעל העסק:</b> "לא, תודה."</p><p><b>איתי, בחנות השנייה:</b> "שלום, אתם צריכים עובדים?"</p><p><b>בעל העסק:</b> "לא, אנחנו מסודרים."</p><p><b>איתי, בחנות השלישית:</b> "סליחה, יש לכם עבודה בשבילי?"</p><p><b>בעל העסק:</b> "לא, מצטער."</p><p><b>איתי, בחנות הרביעית:</b> "שלום, אתם מחפשים מישהו לעבודה?"</p><p><b>בעל העסק:</b> "לא, לא כרגע."</p><p><b>איתי, בחנות החמישית:</b> "שלום, אפשר לעבוד אצלכם?"</p><p><b>בעל העסק:</b> "לא, תודה."</p><p><b>איתי, במקום השישי:</b> "שלום, אתם מחפשים עובדים?"</p><p><b>בעל העסק:</b> "כן, בטח!"</p></div></div><div class="r"><strong>תמונות</strong><div><div class="pics"><figure><img src="p2a.jpg" alt="" loading="lazy"><figcaption>שתי הנשים שמחפשות מישהו שיוציא את הכלבים שלהן</figcaption></figure><figure><img src="p2b.jpg" alt="" loading="lazy"><figcaption>הכלב והכלבה</figcaption></figure><figure><img src="p2c.jpg" alt="" loading="lazy"><figcaption>בעלי העסקים, אחד מהם אומר כן</figcaption></figure></div></div></div><div class="r"><strong>הנחיות</strong><div><ul><li>לשמור על סגנון סרט אנימציה תלת-ממדי קולנועי בסגנון Pixar, באיכות גבוהה.</li><li>איתי צריך להיראות כמו אותה דמות לאורך כל הסרט, עם שינוי טבעי במראה בהתאם לגיל: תחילה בן 13 ובהמשך בן 15.</li><li>להציג את חיפוש העבודה במחשב בצורה ברורה, ואת הטיולים עם הכלבים באמצעות קטעי אנימציה אמיתיים ולא תמונות מתחלפות.</li><li>להראות את המעבר בין הימים באמצעות קטעים קצרים שממחישים את הזמן שעובר.</li><li>בסצנת החנויות להראות את איתי ממש נכנס לכל עסק, שואל ומקבל תשובה, ולא רק להציג אותו עומד ומדבר.</li><li>הדיבור בעברית טבעית, ברורה ובמבטא ישראלי. תנועות הפה והבעות הפנים צריכות להתאים לדיאלוגים.</li><li>לא להוסיף אירועים או דיאלוגים שלא מופיעים בתסריט.</li></ul></div></div></details>
+<details><summary>סצנה 3: מבין שאני לא רוצה להיות שכיר<small>איתי, בן 15</small></summary><div class="r"><strong>מה קורה</strong><div><h5>חלק ראשון – העבודה בחנות ההמבורגרים</h5><p>איתי מתחיל לעבוד בעבודה החדשה שלו בחנות המבורגרים.</p><p>אנחנו רואים אותו מגיע לעבודה, לובש את בגדי העבודה של המקום, כולל חולצת עבודה וכובע, ומתכונן להתחיל את המשמרת.</p><p>הוא עובד קשה לאורך היום. רואים אותו מכין המבורגרים, עובד במטבח, נותן שירות ללקוחות ומבצע משימות שונות. המקום עמוס והוא ממשיך לעבוד.</p><p>עוברים ימים, ואנחנו רואים קטעים קצרים שמראים שהוא מגיע לעבודה שוב ושוב, עובד קשה ומתעייף.</p><p>בסיום כל משמרת איתי חוזר הביתה כשהוא עייף מאוד. הוא מניח את הדברים שלו, מתיישב ואומר לעצמו שאין לו יותר כוח לעבודה הזאת.</p><p>אחרי כמה ימים כאלה, איתי מחליט שהוא לא רוצה להמשיך. הוא לוקח את הטלפון ומתקשר לבעל העסק כדי להודיע לו שהוא רוצה להתפטר.</p><h5>חלק שני – העבודה השנייה</h5><p>איתי מחפש עבודה חדשה. אנחנו רואים אותו שוב מול המחשב ומחפש מקומות עבודה.</p><p>הוא מוצא עבודה אחרת, בסופר, ומתחיל לעבוד בה.</p><p>גם בעבודה הזאת הוא עובד קשה. עוברים ימים, ואנחנו רואים אותו חוזר הביתה בשעות הלילה, עייף ומתוסכל.</p><p>בכל פעם שהוא חוזר הביתה, הוא מרגיש יותר ויותר שהוא לא רוצה להמשיך במצב הזה.</p><p>באחד הלילות, איתי נכנס הביתה, מניח את הדברים שלו ומתיישב. הוא נראה מותש ומתחיל לדבר לעצמו בקול.</p><p>הפעם הוא מבטא את מה שהוא באמת מרגיש: הוא לא מסתדר עם העובדים, לא מסתדר עם המנהל, ונמאס לו להיות שכיר.</p><p>המצלמה מתקרבת אליו בהדרגה בזמן שהוא אומר שהוא רוצה להקים עסק משלו, להיות עצמאי, לחיות את החיים שלו ולא להיות תלוי באף אחד.</p><p>הסצנה מסתיימת כשהוא יושב וחושב על העתיד שלו. אפשר להרגיש שמשהו מתחיל להשתנות בדרך שבה הוא מסתכל על החיים.</p></div></div><div class="r"><strong>מה אומרים</strong><div><h5>בסיום משמרת בחנות ההמבורגרים</h5><p><b>איתי, לעצמו:</b> "אין לי כוח לזה יותר."</p><h5>בשיחת הטלפון עם בעל העסק</h5><p><b>איתי:</b> "היי, רציתי להגיד לך שאני רוצה להתפטר."</p><p><b>בעל העסק:</b> "למה? קרה משהו?"</p><p><b>איתי:</b> "לא, פשוט לא בא לי להמשיך."</p><p><b>בעל העסק:</b> "טוב, בסדר."</p><p><b>איתי:</b> "תודה, ביי."</p><h5>אחרי שאיתי מתחיל לעבוד בעבודה השנייה, כשהוא חוזר הביתה בלילה</h5><p><b>איתי, לעצמו:</b> "נשבר לי כבר."</p><p><b>איתי:</b> "אני גם לא מסתדר עם העובדים, גם עם המנהל אני לא מסתדר."</p><p><b>איתי:</b> "אני לא רוצה להיות שכיר יותר."</p><p><b>איתי:</b> "אני לא רוצה להיות תלוי באף אחד."</p><p><b>איתי:</b> "אני רוצה לחיות את החיים שלי, להקים עסק משלי ולהיות בעל עסק."</p></div></div><div class="r"><strong>תמונות</strong><div><div class="pics"><figure><img src="p3b.jpg" alt="" loading="lazy"><figcaption>איתי מול בעל חנות</figcaption></figure><figure><img src="p3a.jpg" alt="" loading="lazy"><figcaption>איתי חוזר הביתה עייף</figcaption></figure></div></div></div><div class="r"><strong>הנחיות</strong><div><ul><li>לשמור על סגנון אנימציה תלת-ממדי קולנועי באיכות גבוהה, בסגנון Pixar.</li><li>לשמור על אותה דמות של איתי לאורך כל הסרט.</li><li>להראות עבודה אמיתית עם תנועות טבעיות ולא רק את איתי עומד במקום.</li><li>להמחיש את העייפות והתסכול בהדרגה, בלי הבעות מוגזמות או משחק דרמטי מדי.</li><li>להציג את שיחת ההתפטרות בזמן שאיתי באמת מחזיק את הטלפון ומדבר.</li><li>בשיחה האחרונה עם עצמו, הדיבור צריך להיות רגשי, טבעי ואמין, כאילו הוא באמת פורק את מה שיושב עליו.</li><li>כל הדיאלוגים חייבים להיות בעברית טבעית ובמבטא ישראלי ברור.</li><li>אין להוסיף דיאלוגים או לשנות את סדר האירועים.</li></ul></div></div></details>
+<details><summary>סצנה 4: הניסיון הראשון להקים עסק<small>איתי והחבר</small></summary><div class="r"><strong>מה קורה</strong><div><h5>חלק ראשון – הרעיון להקים עסק</h5><p>איתי חוזר הביתה מהסופר. כשהוא מגיע הביתה, הוא מניח את הדברים שלו ולוקח את הטלפון כדי להתקשר לחבר שלו.</p><p>איתי מתקשר לחבר ומעלה בפניו רעיון: להקים עסק משלהם.</p><p>החבר מתלהב מהרעיון ומסכים. הם קובעים להיפגש כדי לחשוב ביחד על עסק שאפשר להקים.</p><h5>חלק שני – עסק הכובעים</h5><p>איתי והחבר נפגשים בבית, יושבים יחד מול המחשב ומתחילים לחשוב איזה עסק הם יכולים להקים.</p><p>אחרי שהם חושבים על כמה רעיונות, הם מחליטים לנסות להקים עסק למכירת כובעים.</p><p>אנחנו רואים אותם יושבים מול המחשב, מחפשים רעיונות לעיצוב כובעים ומנסים ליצור דגם ראשוני של כובע משלהם.</p><p>הם מתעסקים בעיצוב, משנים רעיונות, בודקים איך הכובע ייראה ומנסים להגיע לעיצוב שהם אוהבים.</p><p>אבל עם הזמן ההתלהבות יורדת. הם מתחילים לאבד מוטיבציה וחשק להמשיך לעבוד על העסק. החבר כבר פחות מעוניין להמשיך, וגם איתי מרגיש שאין להם מספיק מוטיבציה כדי להתקדם.</p><p>חשוב להדגיש: הם לא מגיעים לשלב של מכירת הכובעים. הם פשוט מפסיקים לעבוד על הרעיון כי אין להם חשק ומוטיבציה להמשיך.</p><p>בסופו של דבר, רעיון עסק הכובעים ננטש.</p><h5>חלק שלישי – הניסיון השני: עסק בשמים</h5><p>עובר זמן, ואיתי והחבר מחליטים לנסות שוב. הפעם הם רוצים להקים עסק למכירת בשמים.</p><p>אנחנו רואים אותם שוב נפגשים, יושבים מול המחשב ומנסים לתכנן את העסק החדש.</p><p>הם מחפשים בשמים, בודקים רעיונות ומנסים לחשוב איך העסק שלהם ייראה.</p><p>בהתחלה הם מנסים להתקדם עם הרעיון, אבל שוב קורה אותו הדבר: ההתלהבות יורדת, אין מספיק מוטיבציה וחשק להמשיך, והחבר כבר לא רוצה להמשיך עם העסק.</p><p>גם הפעם הם לא מגיעים לשלב של מכירת מוצרים. העסק לא יוצא לפועל והם מפסיקים לעבוד עליו.</p><p>הסצנה מסתיימת בכך שאיתי שוב נשאר בלי עסק שהצליח להקים, אחרי שני ניסיונות שלא יצאו לפועל.</p></div></div><div class="r"><strong>מה אומרים</strong><div><h5>בשיחת הטלפון הראשונה</h5><p><b>איתי:</b> "היי, מה קורה?"</p><p><b>החבר:</b> "הכול טוב, מה איתך?"</p><p><b>איתי:</b> "חשבתי על משהו. מה אתה אומר שנקים עסק ביחד?"</p><p><b>החבר:</b> "וואלה, כן! רעיון טוב."</p><p><b>איתי:</b> "יאללה, בוא ניפגש ונחשוב על איזה עסק אפשר לעשות."</p><p><b>החבר:</b> "סבבה, בוא."</p><h5>כשהם יושבים מול המחשב וחושבים על עסק</h5><p><b>החבר:</b> "אז איזה עסק נעשה?"</p><p><b>איתי:</b> "חשבתי אולי שנעשה עסק של כובעים."</p><p><b>החבר:</b> "וואלה, יכול להיות מגניב."</p><p><b>איתי:</b> "בוא ננסה לעצב כובע משלנו."</p><p><b>החבר:</b> "יאללה, בוא ננסה."</p><h5>אחרי שהם עובדים על העיצוב ומתחילים לאבד מוטיבציה</h5><p><b>איתי:</b> "תקשיב, אין לי כבר כל כך חשק לזה."</p><p><b>החבר:</b> "גם לי האמת. אין לי ממש מוטיבציה להמשיך."</p><p><b>איתי:</b> "טוב, אז עזוב, נעזוב את זה בינתיים."</p><p><b>החבר:</b> "כן, אולי נחשוב על משהו אחר."</p><h5>כשהם מחליטים לנסות להקים עסק בשמים</h5><p><b>איתי:</b> "חשבתי אולי שננסה לעשות עסק של בשמים."</p><p><b>החבר:</b> "כן, אפשר לנסות."</p><p><b>איתי:</b> "בוא נשב ונראה איך אנחנו מתחילים."</p><p><b>החבר:</b> "יאללה."</p><h5>אחרי שהם מנסים לעבוד על עסק הבשמים</h5><p><b>איתי:</b> "מה אתה אומר, נמשיך עם זה?"</p><p><b>החבר:</b> "האמת שאין לי כל כך חשק לזה."</p><p><b>איתי:</b> "גם לי כבר אין ממש מוטיבציה."</p><p><b>החבר:</b> "אז אולי נעזוב גם את זה."</p><p><b>איתי:</b> "טוב."</p></div></div><div class="r"><strong>תמונות</strong><div><div class="pics"><figure><img src="p4a.jpg" alt="" loading="lazy"><figcaption>איתי מתקשר לחבר</figcaption></figure><figure><img src="p4b.jpg" alt="" loading="lazy"><figcaption>איתי והחבר מול המחשב</figcaption></figure></div></div></div><div class="r"><strong>הנחיות</strong><div><ul><li>לשמור על סגנון אנימציה תלת-ממדי קולנועי באיכות גבוהה בסגנון Pixar.</li><li>לשמור על דמות עקבית של איתי ועל מראה עקבי של החבר לאורך הסצנה.</li><li>להראות את איתי באמת חוזר מהסופר ומתקשר לחבר, ולא לדלג ישר לפגישה.</li><li>להראות את שניהם עובדים מול המחשב ומנסים לעצב דגם של כובע.</li><li>להמחיש את ירידת המוטיבציה בהדרגה באמצעות הבעות פנים, שפת גוף והפסקת העבודה על המחשב.</li><li>בעסק הבשמים להראות ניסיון נוסף, עם תהליך דומה אך מוצרים ורעיונות שונים.</li><li>לא להראות מכירות, לקוחות או הצלחה עסקית. שני הרעיונות נעצרים עוד בשלב התכנון.</li><li>כל הדיאלוגים צריכים להשתלב בפעולות בזמן אמת, בעברית טבעית ובמבטא ישראלי.</li><li>להגות את השם איתי בצורה הנכונה: אִיתַי (ITAI), ולא אִיתִי.</li></ul></div></div></details>
+<details><summary>סצנה 5: איתי מתחיל לבנות את העסק שלו<small>איתי, בן 16</small></summary><div class="r"><strong>מה קורה</strong><div><h5>חלק 1 – החבר הולך ואיתי נשאר לבד</h5><p>החבר של איתי קם, נפרד ממנו והולך. איתי נשאר לבד בבית. הוא נראה מתוסכל וחושב על כל הניסיונות העסקיים שהם ניסו לעשות ביחד ולא הצליחו.</p><p>איתי מתיישב מול הטלוויזיה ומתחיל לצפות בסרטונים ובתוכניות על אנשים שהצליחו להקים עסקים משלהם. רואים על מסך הטלוויזיה אנשים שמספרים על העסק שלהם, על הדרך שעברו ועל ההצלחה שלהם. איתי צופה בהם בריכוז ולומד מהם.</p><h5>חלק 2 – הרצון ליצור תוכן והפחד</h5><p>עובר קצת זמן. איתי יושב מול המחשב והטלפון וחושב על רעיון שכבר הרבה זמן הוא רוצה לעשות – להתחיל ליצור תוכן ולהעלות סרטונים לרשתות החברתיות.</p><p>הוא פותח את המצלמה ומנסה להתכונן לצילום, אבל עוצר ומהסס. רואים שהוא חושש ממה שאנשים יחשבו עליו ושיצחקו עליו.</p><p>איתי חושב עוד רגע, מחליט להתגבר על הפחד ואומר לעצמו.</p><h5>חלק 3 – הסרטון הראשון והצחוקים</h5><p>איתי מצלם את הסרטון הראשון שלו ומעלה אותו לאינסטגרם. מראים אותו לוחץ על כפתור הפרסום ומסתכל על הטלפון.</p><p>עובר זמן, וילדים בגילו מתחילים לצחוק עליו בגלל הסרטונים שהוא מעלה. זה קורה גם במציאות וגם ברשתות החברתיות. מראים ילדים בגילו שמדברים עליו וצוחקים, וגם תגובות ברשת.</p><p>איתי מבחין בזה ונראה לרגע לא נעים לו. אבל הוא מחליט לא לתת לזה לעצור אותו.</p><p>איתי ממשיך לצלם סרטונים ולהעלות אותם לאינסטגרם, גם כשהוא יודע שיש אנשים שצוחקים עליו. ככל שעובר הזמן הוא ממשיך להתמיד ולא נותן לביקורת לעצור אותו.</p><h5>חלק 4 – איתי מקים עסק משלו</h5><p>אחרי תקופה שבה הוא ממשיך ליצור תוכן, איתי מחליט להתחיל לבנות עסק משלו.</p><p>הוא יושב מול המחשב, לומד על דפי נחיתה ומתחיל להבין איך אפשר לעזור לבעלי עסקים להשיג יותר פניות מלקוחות באמצעות דפי נחיתה.</p><p>רואים אותו עובד על המחשב, בונה דפי נחיתה, מתכנן את השירות שלו ומתחיל לפרסם את העסק.</p><p>הוא מתחיל לפנות לבעלי עסקים ולהציע להם את השירות שלו. בהתחלה לא הרבה אנשים פונים אליו, אבל בהמשך כמה בעלי עסקים בודדים מתעניינים ופונים אליו.</p><p>רואים את איתי מקבל פניות, מתרגש ומבין שהוא סוף סוף מתחיל לעשות משהו אמיתי עם העסק שלו.</p><h5>חלק 5 – היום איתי בעל עסק</h5><p>רואים את איתי יושב מול המחשב ועובד על העסק שלו. הוא כבר לא רק חולם להקים עסק – הוא התחיל לבנות אחד משלו.</p><p>איתי ממשיך לעבוד מול המחשב, והמצלמה מתרחקת לאט.</p></div></div><div class="r"><strong>מה אומרים</strong><div><h5>חלק 1 – מול הטלוויזיה</h5><p><b>איתי, לעצמו:</b> "למה הם כן ואני לא? גם אני רוצה להקים עסק משלי. אני לא מבין למה זה לא עובד לי."</p><h5>חלק 2 – לפני הצילום</h5><p><b>איתי, לעצמו:</b> "אני כבר הרבה זמן רוצה להתחיל ליצור תוכן, אבל אני מפחד שיצחקו עליי. מה יקרה אם אנשים יראו את הסרטונים שלי ויצחקו עליי?"</p><h5>כשהוא מחליט להתגבר על הפחד</h5><p><b>איתי, לעצמו:</b> "טוב, אני פשוט אנסה. מה כבר הדבר הכי גרוע שיכול לקרות?"</p><h5>חלק 3 – אחרי שצוחקים עליו</h5><p><b>איתי, לעצמו:</b> "לא אכפת לי מה הם אומרים ומה הם חושבים עליי. אני יודע מה אני רוצה להשיג, ואני לא הולך לוותר בגלל אחרים."</p><h5>חלק 4 – כשהוא בונה את העסק</h5><p><b>איתי:</b> "אני רוצה להקים עסק משלי ולעזור לבעלי עסקים להשיג יותר פניות באמצעות דפי נחיתה."</p><h5>חלק 5 – היום</h5><p><b>איתי:</b> "היום אני כבר בעל עסק. הדרך עוד ארוכה, יש לי עוד המון ללמוד ולהשתפר, אבל סוף סוף התחלתי לבנות משהו משלי."</p><h5>משפט הסיום</h5><p><b>איתי:</b> "וזו רק ההתחלה."</p></div></div><div class="r"><strong>תמונות</strong><div><div class="pics"><figure><img src="p5a.jpg" alt="" loading="lazy"><figcaption>איתי מול הטלוויזיה</figcaption></figure><figure><img src="p5b.jpg" alt="" loading="lazy"><figcaption>איתי ליד השולחן</figcaption></figure></div></div></div><div class="r"><strong>הנחיות</strong><div><ul><li>סגנון כללי: אנימציה תלת־ממדית בסגנון פיקסאר, באיכות של סרט קולנוע. לשמור על המראה הקבוע של איתי ועל רצף טבעי בין הסצנות. הדיבור בעברית ישראלית טבעית, עם הבעות פנים ורגשות מתאימים.</li><li>להראות בבירור שהחבר הולך ואיתי נשאר לבד.</li><li>להראות את התסכול שלו מול הטלוויזיה ואת ההשראה שהוא מקבל מהאנשים שהצליחו.</li><li>להמחיש את הפחד שלו לפני הסרטון הראשון, ולאחר מכן את ההחלטה להתגבר עליו.</li><li>להראות שהצחוקים והביקורת מגיעים גם מילדים בגילו במציאות וגם ברשתות החברתיות.</li><li>להראות שאיתי ממשיך ליצור תוכן ולא מוותר.</li><li>בעסק דפי הנחיתה, להראות את תהליך הלמידה, העבודה מול המחשב וקבלת הפניות הראשונות.</li><li>לא להציג הצלחה גדולה או עסק עם המון לקוחות. איתי רק בתחילת הדרך, אבל הוא כבר התחיל לבנות עסק משלו.</li></ul></div></div></details>
+<details><summary>סגנון הסרטון<small>אותן הנחיות לכל הסצנות</small></summary><div class="r"><strong>הנחיות</strong><div><p><b>אנימציה:</b> תלת־ממד קולנועית בסגנון Pixar לכל אורך הסצנה, לא אנימציה פשוטה ולא מראה של סרטון AI גנרי.</p><p><b>דמות:</b> איתי נראה אותו דבר בכל הסצנה, עם הבעות פנים ותנועות גוף אמינות.</p><p><b>מצלמה:</b> קולנועית, עם זוויות מעניינות ומעברים חלקים.</p><p><b>סביבה:</b> חיה ומפורטת, עם תאורה קולנועית.</p><p><b>דיבור:</b> בכל הסרטון עברית תקינה ודיבור תקין, ברור וטבעי, במבטא ישראלי. המילים שכתובות בטבלה נאמרות בעברית תקנית ממש. כל דמות מדברת בדיוק בזמן הפעולה שלה, והבעות הפנים והתנועות מתאימות למילים. לא מוסיפים משפטים ולא משנים את הניסוח.</p><p><b>משחק:</b> בלי הגזמה, בלי חיוכים מלאכותיים ובלי תחושה של הצגה.</p></div></div></details>
+<p>בסרטון הסופי חלק מהמשפטים קוצרו, כדי שהכול ייכנס ב-2 דקות.</p></div>
+<!--/full-->
+</li>
+
+<li id="s3"><i>ג</i><div><h3>נותנים ל-ChatGPT לנסח</h3><p class="goal"><b>בסוף השלב:</b> טקסט ברור ומוכן לכל סצנה.</p>
+<p>כתבתי ל-ChatGPT בערך מה אני רוצה, במילים שלי, והוא ניסח את זה טוב יותר. ככה Muse ו-Claude Code מבינים בדיוק מה ליצור.</p>
+<ol><li>פותחים שיחה חדשה ב-ChatGPT.</li><li>מדביקים את ההודעה שכאן, ומתחתיה את הטבלה.</li><li>קוראים הכול. אם הוא המציא משפט או שינה את הסיפור, מבקשים להחזיר.</li><li>שומרים כל סצנה בפתק נפרד בטלפון.</li></ol></div>
+<div class="copy"><div>הודעה ל-ChatGPT<button type="button">העתקה</button></div><pre>אני עושה סרטון אנימציה בתלת־ממד. מצורפת טבלה של הסצנות שלי.
+תנסח כל סצנה בנפרד, ברור ומפורט, כדי שכלי ליצירת סרטונים יבין אותה.
+
+לכל סצנה תכתוב: מקום ושעה, מי נמצא ואיך הוא נראה, מה קורה לפי הסדר, מה כל אחד אומר, איזו הרגשה ומה המצלמה עושה.
+
+חשוב:
+אל תשנה את הסיפור ואל תוסיף משפטים.
+עברית ישראלית תקינה, עם לשון זכר ונקבה נכונה.
+תחלק כל סצנה לקטעים של 4 עד 8 שניות.
+
+הטבלה שלי:</pre></div></li>
+
+<li id="s4"><i>ד</i><div><h3>יוצרים את התמונות ב-ChatGPT</h3><p class="goal"><b>בסוף השלב:</b> תמונה אחת לכל דמות ותמונה אחת לכל מקום.</p>
+<p>שלחתי לו תמונה שלי וביקשתי דמות בסגנון פיקסאר שתתאים לי. ככה יצרתי את כל התמונות.</p>
+<ol><li>לוחצים על סימן ה-+ ומעלים תמונה ברורה של הפנים, באור טוב ובלי משקפי שמש.</li>
+<li>מדביקים את ההודעה שכאן ושולחים.</li>
+<li>לא דומה? כותבים דבר אחד לתקן בכל פעם, למשל: "השיער יותר מתולתל".</li>
+<li>שומרים את התמונה בטלפון. מצרפים את אותה תמונה לכל קטע, וככה הדמות לא משתנה.</li>
+<li>חוזרים על זה לכל דמות בטבלה.</li><li>בסוף יוצרים תמונה לכל מקום, למשל הסלון או החנות, עם ההודעה השנייה.</li></ol>
+<p>משתמשים רק בתמונה שלכם, או של מי שהסכים.</p></div>
+<div class="stack2"><div class="box pair"><img src="hero.jpg" alt="הדמות של איתי יושבת על ספה אפורה" width="420" height="747"><p><b>ככה יצאה הדמות שלי.</b><br>אותו שיער, אותן גבות ואותן עיניים, רק באנימציה.</p></div>
+<div class="copy"><div>הודעה לתמונה של דמות<button type="button">העתקה</button></div><pre>צור לי תמונה של דמות אנימציה בתלת־ממד בסגנון פיקסאר, שמתאימה לאדם שבתמונה ששלחתי.
+תשמור על אותו שיער, עיניים, גבות וצורת פנים.
+הדמות לובשת [חולצה אפורה כהה וג'ינס] ו[יושבת על ספה אפורה בסלון נעים].
+תאורה חמה כמו בסרט, הבעה טבעית, תמונה לאורך 9:16, בלי טקסט ובלי לוגו.</pre><p style="font-size:15px;margin-top:12px;color:#ecd9c6">אם ChatGPT לא מסכים בגלל השם פיקסאר, כתבו במקומו "סרט אנימציה קולנועי בתלת־ממד".</p></div>
+<div class="copy"><div>הודעה לתמונה של מקום<button type="button">העתקה</button></div><pre>צור לי תמונה של [סלון נעים בערב, עם ספה אפורה ומנורה], באותו סגנון אנימציה כמו הדמות.
+בלי אנשים בתמונה.
+תאורה חמה כמו בסרט, תמונה לאורך 9:16, בלי טקסט ובלי לוגו.</pre></div></div></li>
+
+<li class="part"><h2>חלק 2: הסצנות הראשונות</h2><p>שלב ה'. בחינם, עד המגבלה של Muse.</p></li>
+
+<li id="s5"><i>ה</i><div><h3>יוצרים את הסצנות הראשונות ב-Muse</h3><p class="goal"><b>בסוף השלב:</b> סצנה 1 מוכנה ושמורה אצלכם, ואחריה סצנה 2.</p>
+<p><b>זה הדבר הכי חשוב שלמדתי:</b> לא מספרים את כל הסיפור בבת אחת, כי זה יוצא פחות טוב. מדייקים סצנה אחת, ורק אז עוברים לבאה.</p>
+<ol><li>נכנסים ל-<a href="https://muse.ai/">muse.ai</a> או לאפליקציה ומתחברים.</li>
+<li>פותחים שיחה חדשה ומצרפים את תמונת הדמות ואת תמונת המקום.</li>
+<li>ממלאים את ההודעה שכאן לפי הניסוח של סצנה 1, ושולחים.</li>
+<li>צופים פעמיים: פעם בשביל התמונה ופעם בשביל הדיבור.</li>
+<li>כותבים מה לתקן, דבר אחד בכל פעם, עד שזה טוב.</li>
+<li>מורידים את הסרטון לטלפון ועוברים לסצנה 2.</li></ol>
+<p>ככה עשיתי את סצנות 1 ו-2, בגרסה החינמית, ולא שילמתי כלום.</p>
+<div class="box next"><b>ומה עכשיו?</b><ul><li><b>המכסה נגמרה?</b> מחכים שתתחדש, או ממשיכים לשלב ו' כמו שאני עשיתי.</li><li><b>הספקתם את כל הסצנות?</b> קופצים לשלב יא' ומחברים ב-CapCut, בלי לשלם.</li></ul></div></div>
+<div class="stack2"><div class="vs"><div class="box"><b>פחות טוב</b>"הנה כל הסיפור שלי, תעשה לי סרטון."</div><div class="box good"><b>ככה כן</b>"זאת סצנה 1. נדייק אותה, ואז נעבור לסצנה 2."</div></div>
+<div class="copy"><div>הודעה ל-Muse<button type="button">העתקה</button></div><pre>צור סרטון של סצנה [1] בלבד. אל תמשיך לסצנה הבאה.
+הדמות: בדיוק כמו בתמונה שצירפתי.
+המקום: [סלון בערב, ספה אפורה, אור חם].
+מה קורה: [הוא יושב על הספה, מרים את הטלפון ומתקשר לחבר].
+מה הוא אומר: "[היי, מה קורה?]"
+ההרגשה: [רגוע, עם חיוך קטן].
+אורך: 6 שניות.
+אנימציה בתלת־ממד כמו בסרט קולנוע, לאורך 9:16, עברית ישראלית ברורה, בלי כתוביות ובלי מוזיקה.</pre></div></div></li>
+
+<li class="part"><h2>חלק 3: הסצנות הבאות</h2><p>שלבים ו' עד ט'. מכאן מתחילים לשלם.</p></li>
+
+<li id="s6"><i>ו</i><div><h3>קונים מנוי ופותחים את Claude Code</h3><p class="goal"><b>בסוף השלב:</b> Claude Code פתוח ומוכן לקבל הודעות.</p>
+<p>Claude Code הוא חלק מ-Claude שיודע לבצע עבודה בעצמו: ליצור קטעים, לחבר, לתקן ולערוך. הוא <b>לא כלול בחינם</b>. מספיק המנוי הזול, Pro.</p>
+<ol><li>נכנסים ל-<a href="https://claude.com/pricing">claude.com/pricing</a>, נרשמים ובוחרים Pro. זה 20$ לחודש, בערך 70 ₪, ולפעמים נוסף מס. אפשר לקנות חודש אחד בלבד ולבטל את החידוש.</li>
+<li>נכנסים ל-<a href="https://claude.ai/code">claude.ai/code</a>. באפליקציה בטלפון זה נמצא בלשונית Code.</li>
+<li>אם מבקשים לחבר GitHub: זה אתר חינמי לשמירת קבצים. נרשמים ומאשרים.</li>
+<li>מתחת לתיבת ההודעה, בבחירת הפרויקט (repository), בוחרים <span class="ui">No repository</span>. לסרטון לא צריך פרויקט קוד.</li></ol>
+<p><b>את שלבים ו' עד ח' עושים במחשב,</b> כי שם קל יותר למצוא את ההגדרות. אחר כך אפשר להמשיך מהטלפון.</p></div>
+<details class="box alt"><summary>יש גם דרך בלי Claude Code</summary>
+<p>אפשר לחבר את Runway ל-Claude הרגיל, גם בחשבון חינמי:</p>
+<ol><li>פותחים חשבון ב-<a href="https://app.runwayml.com/">app.runwayml.com</a>.</li><li>ב-Claude פותחים את <a href="https://claude.ai/customize/connectors">עמוד החיבורים</a> (Connectors).</li><li>לוחצים על הוספת חיבור מותאם אישית (custom connector).</li><li>שם: Runway. כתובת:<br><span class="ui">https://mcp.runwayml.com/mcp</span></li><li>לוחצים Connect ומתחברים. לא צריך מפתח.</li></ol>
+<p>אני לא עשיתי ככה. בדרך הזאת משלמים בקרדיטים של אפליקציית Runway, והם <b>נפרדים</b> מהקרדיטים שקונים בשלב ז'. בחרו דרך אחת לפני שמשלמים. אם בחרתם בה, מדלגים על שלבים ז' וח'.</p></details></li>
+
+<li id="s7"><i>ז</i><div><h3>פותחים חשבון ב-Runway ויוצרים מפתח</h3><p class="goal"><b>בסוף השלב:</b> יש קרדיטים בחשבון, ומפתח שמתחיל ב-<bdi>key_</bdi></p>
+<p>המפתח הוא כמו סיסמה. הוא מאפשר ל-Claude Code ליצור סרטונים מהקרדיטים שלכם.</p>
+<ol><li>נכנסים ל-<a href="https://dev.runway.com/">dev.runway.com</a>. שימו לב ל-dev בהתחלה, זה לא האתר הרגיל.</li>
+<li>נרשמים ויוצרים פרויקט חדש. שם לדוגמה: my-video.</li>
+<li>נכנסים ל-<span class="ui">Billing</span> ומוסיפים קרדיטים. המינימום הוא 10$, שהם 1,000 קרדיטים.</li>
+<li>נכנסים ל-<span class="ui">API Keys</span>, יוצרים מפתח חדש ונותנים לו שם.</li>
+<li>מעתיקים את המפתח <b>מיד</b>. הוא מוצג פעם אחת בלבד.</li></ol></div>
+<div class="stack2"><div class="box"><h4>איך יודעים שהעתקתי נכון?</h4>
+<div class="key ok"><b>נכון</b><span dir="ltr">key_a1b2c3d4…</span></div><div class="key"><b>לא נכון</b><span>השם שנתתם למפתח</span></div>
+<p>אצלי זה נכשל כמה פעמים עד ששמתי את המפתח המלא. הוא ארוך ותמיד מתחיל ב-<span dir="ltr">key_</span></p></div>
+<div class="box"><b>לא שולחים את המפתח לאף אחד.</b> לא בצ'אט, לא בצילום מסך ולא בסרטון הדרכה. אם הוא נחשף, מבטלים אותו באותו עמוד ויוצרים חדש.</div></div></li>
+
+<li id="s8"><i>ח</i><div><h3>מחברים את Runway ל-Claude Code</h3><p class="goal"><b>בסוף השלב:</b> Claude Code כותב לכם כמה קרדיטים יש בחשבון.</p>
+<p>עושים את זה פעם אחת בלבד. המסכים באנגלית, אז כתבתי בדיוק על מה ללחוץ:</p>
+<ol><li>נכנסים ל-claude.ai/code ולוחצים על הכפתור הראשון בשורה שמתחת לתיבת ההודעה. אם מופיע <span class="ui">Environments</span>, נכנסים אליו.</li>
+<li>עומדים עם העכבר על <span class="ui">Default</span> ולוחצים על סמל ההגדרות שמופיע לידו.</li>
+<li>ב-<span class="ui">Network access</span> בוחרים <span class="ui">Full</span>, כדי ש-Claude יוכל להוריד את הסרטונים המוכנים.</li>
+<li>לוחצים <span class="ui">Save changes</span>, ופותחים שוב את אותן הגדרות.</li>
+<li>נכנסים ל-<span class="ui">Network secrets</span> ולוחצים <span class="ui">Add secret</span>.</li>
+<li>ממלאים כמו בטופס שכאן ולוחצים <span class="ui">Add</span>.</li>
+<li>פותחים שיחה חדשה ושולחים את הודעת הבדיקה.</li></ol>
+<p><b>לא מצאתם את Network secrets?</b> מבקשים מ-Claude Code: "תעזור לי לשמור מפתח של Runway". אם נפתח טופס, מדביקים את המפתח שם. ככה זה היה אצלי.</p></div>
+<div class="stack2"><div class="form" role="group" aria-label="מה ממלאים בטופס Add secret"><h4 dir="ltr">Add secret</h4>
+<dl><dt>Secret type</dt><dd>Bearer</dd><dt>Allowed websites</dt><dd>api.dev.runwayml.com</dd><dt>Header name</dt><dd>Authorization</dd><dt>Prefix</dt><dd>Bearer</dd><dt>Value</dt><dd>key_…</dd></dl><p>ב-Value מדביקים את המפתח המלא שלכם.</p></div>
+<div class="copy"><div>הודעת בדיקה<button type="button">העתקה</button></div><pre>שמרתי מפתח של Runway בסביבה, לכתובת api.dev.runwayml.com.
+תבדוק שהחיבור עובד ותגיד לי כמה קרדיטים יש לי.
+אל תיצור עדיין שום סרטון.</pre></div></div></li>
+
+<li id="s9"><i>ט</i><div><h3>יוצרים את שאר הסצנות עם Claude Code</h3><p class="goal"><b>בסוף השלב:</b> כל הסצנות שלכם מוכנות.</p>
+<ol><li>מצרפים לשיחה את תמונות הדמויות והמקומות.</li>
+<li>מצרפים גם את הסרטונים שכבר יצאו טוב ב-Muse, כדי שבסוף הכול יהיה במקום אחד.</li>
+<li>שולחים את ההודעה שכאן, ומתחתיה את הניסוח של הסצנה הבאה.</li>
+<li>Claude Code כותב כמה זה יעלה. מאשרים רק אם המחיר מתאים לכם.</li>
+<li>הוא שולח קטע ניסיון אחד. יצא טוב? כותבים לו להמשיך לשאר הסצנה.</li>
+<li>קטע לא טוב? מבקשים ליצור רק אותו שוב, לא את כל הסצנה.</li><li>הסצנה מוכנה? חוזרים על זה עם הסצנה הבאה.</li></ol>
+<p>אני עבדתי ככה מסצנה 3 והלאה, ושילמתי בערך 10$ לסצנה.</p></div>
+<div class="stack2"><div class="box clips"><div><img src="c03.jpg" alt=""><span>רעיון</span></div><div><img src="c05.jpg" alt=""><span>פחד</span></div><div><img src="c09.jpg" alt=""><span>צוחקים</span></div><div><img src="c12.jpg" alt=""><span>עבודה</span></div><div><img src="c17.jpg" alt=""><span>הצלחה</span></div><div><img src="c18.jpg" alt=""><span>סיום</span></div></div>
+<div class="copy"><div>הודעה ל-Claude Code<button type="button">העתקה</button></div><pre>תיצור דרך Runway את סצנה [3] בלבד, במודל muse_video_2, לאורך 9:16.
+מצורפות תמונות הדמויות והמקום. הדמויות חייבות להיראות בדיוק כמו בתמונות, בכל הקטעים.
+תחלק את הסצנה לקטעים של 4 עד 8 שניות.
+הדיבור בעברית ישראלית תקינה. תכתוב כל משפט בניקוד מלא, ותציין מי מדבר אל מי.
+בלי כתוביות ובלי מוזיקה בתוך הקטעים.
+
+לפני שאתה יוצר: תגיד לי כמה קרדיטים זה יעלה ותחכה לאישור.
+תתחיל מקטע ניסיון אחד ותשלח לי אותו.
+
+הסצנה:</pre></div></div></li>
+
+<li class="part"><h2>חלק 4: סיום</h2><p>שלבים י' עד יב'.</p></li>
+
+<li id="s10"><i>י</i><div><h3>מדייקים את העברית</h3><p class="goal"><b>בסוף השלב:</b> כל משפט נשמע נכון וברור.</p>
+<p>זה ממש חשוב. מילה אחת לא נכונה, וכל הסרטון נשמע מזויף. Muse עשה לי עברית, אבל Claude Code ממש שיפר אותה.</p>
+<ol><li>מקשיבים עם אוזניות, משפט אחרי משפט.</li><li>רושמים כל מילה מוזרה ובאיזו שנייה היא נאמרת.</li><li>שולחים ל-Claude Code את הרשימה, עם המילה הנכונה.</li><li>בודקים לשון זכר ונקבה בכל משפט.</li><li>מקשיבים שוב לתיקון לפני שממשיכים.</li></ol></div>
+<div class="stack2"><div class="box fix"><small>איך יצא</small><span></span><small>אחרי התיקון</small><s>ארוחה</s><span>←</span><b>ארוכה</b><s>שׁכיר</s><span>←</span><b>שׂכיר</b><s>להשׁיג</s><span>←</span><b>להשׂיג</b><s>נֶפָגש</s><span>←</span><b>ניפָּגש</b></div>
+<div class="copy"><div>הודעה לתיקון העברית<button type="button">העתקה</button></div><pre>תעבור על כל הדיבור בסרטון ותוודא שהעברית ישראלית ותקינה.
+תבדוק לשון זכר ונקבה, ותבדוק ש"ש" ו"ס" נשמעות נכון.
+המילה "[ארוכה]" בשנייה [50] נשמעת "[ארוחה]". תתקן אותה.
+תשאיר את אותו קול ואת אותה תמונה.</pre></div></div></li>
+
+<li id="s11"><i>יא</i><div><h3>מחברים ומוסיפים כתוביות</h3><p class="goal"><b>בסוף השלב:</b> סרטון אחד שלם עם כתוביות.</p>
+<ol><li>מוודאים שכל הסצנות נמצאות באותה שיחה ב-Claude Code.</li><li>שולחים את הודעת העריכה שכאן.</li><li>צופים בסרטון ורושמים תיקונים לפי שניות.</li><li>שולחים את כל התיקונים בהודעה אחת.</li><li>כשהכול טוב, פותחים את הסרטון שקיבלתם ושומרים אותו.</li></ol>
+<p>רוצים מוזיקה? הכי פשוט להוסיף אותה בטיקטוק או באינסטגרם, מתוך ספריית השירים שלהם. בחשבון עסקי בוחרים שיר שמותר לשימוש מסחרי.</p>
+<details class="box alt"><summary>לערוך לבד ב-CapCut</summary><ol><li>פותחים פרויקט חדש ובוחרים את כל הסרטונים לפי הסדר.</li><li>חותכים את השקט בהתחלה ובסוף של כל קטע.</li><li>מוסיפים כתוביות בטקסט. אם יש כתוביות אוטומטיות בעברית, בודקים ומתקנים כל מילה.</li><li>מייצאים באיכות 1080.</li></ol></details></div>
+<div class="stack2"><div class="box cmp"><div><img src="before.jpg" alt="קטע בלי כתוביות">לפני</div><div><img src="after.jpg" alt="אותו קטע עם כתוביות">אחרי</div></div>
+<div class="copy"><div>הודעה לעריכה<button type="button">העתקה</button></div><pre>חבר את כל הסצנות לסרטון אחד לפי הסדר, במהירות אחידה ובלי קפיצות.
+תחתוך שקטים מיותרים, אבל אל תחתוך מילים.
+הוסף כתוביות בעברית: כתב גדול, למטה, תמיד באותו מקום, והמילה שנאמרת בצהוב.
+בדוק שכל מילה ברורה ושאין טשטושים או כתמים.
+שלח לי סרטון אחד מוכן, לאורך, באיכות 1080.</pre></div></div></li>
+
+<li style="padding-bottom:40px" id="s12"><i>יב</i><div><h3>בודקים ומפרסמים</h3><p class="goal"><b>בסוף השלב:</b> הסרטון באוויר.</p>
+<p>צופים פעם אחת עם אוזניות ופעם אחת בלי קול. מסמנים ברשימה כל דבר שבדקתם. אם הכול מסומן, מעלים לטיקטוק ולאינסטגרם.</p><p>בהעלאה מסמנים שהסרטון נוצר בעזרת AI.</p></div>
+<div class="box"><label><input type="checkbox" id="q1">כל מילה ברורה ובעברית נכונה</label><label><input type="checkbox" id="q2">הכתוביות תואמות לדיבור</label><label><input type="checkbox" id="q3">הדמות נראית אותו דבר בכל הקטעים</label><label><input type="checkbox" id="q4">אין טשטושים, כתמים או ידיים מוזרות</label><label><input type="checkbox" id="q5">אם יש מוזיקה, מותר להשתמש בה</label></div></li>
+</ol>
+
+<section class="faq"><h2>נתקעתם? הנה הפתרון</h2>
+<details><summary>Runway לא מקבל את המפתח</summary><p>בדרך כלל הועתק השם של המפתח ולא המפתח עצמו. יוצרים מפתח חדש, מעתיקים את הטקסט שמתחיל ב-<span dir="ltr">key_</span>, מוחקים את הישן ב-Network secrets ושומרים את החדש. מחכים דקה ומנסים שוב.</p></details>
+<details><summary>אין לי Claude Code</summary><p>בודקים שהמנוי הוא Pro ומעלה ושנכנסתם עם אותו חשבון ששילם. אחר כך נכנסים שוב ל-claude.ai/code.</p></details>
+<details><summary>Claude לא מצליח להוריד את הסרטון</summary><p>בודקים ש-Network access מוגדר ל-Full ושמרתם. כדאי לבקש ממנו להוריד כל קטע מיד, כי הקישורים של Runway נמחקים אחרי יום עד יומיים.</p></details>
+<details><summary>שילמתי, אבל אין לי קרדיטים</summary><p>בודקים באיזה אתר שילמתם. הקרדיטים של dev.runway.com ושל app.runwayml.com הם נפרדים. ב-dev בודקים גם שבחרתם את הפרויקט הנכון.</p></details>
+<details><summary>הדמות משתנה מקטע לקטע</summary><p>מצרפים את אותה תמונה לכל קטע, וחוזרים בכל פעם על הגיל, השיער והבגדים באותן מילים בדיוק.</p></details>
+<details><summary>הדיבור בעברית יוצא לא ברור</summary><p>מקצרים את המשפט, כותבים אותו בניקוד מלא ונותנים רק לדמות אחת לדבר בכל קטע.</p></details>
+<details><summary>נגמרה המכסה של Claude</summary><p>גם ב-Pro יש מגבלה, והיא מתחדשת. מחכים וממשיכים באותה שיחה. הקרדיטים ב-Runway נשארים שלכם.</p></details>
+</section></main>
+
+<section class="cost" id="cost"><div class="in"><h2>כמה זה עולה?</h2>
+<div class="row"><div><img src="s1.jpg" alt=""><b class="fr">חינם</b><span>סצנה 1<br>Muse</span></div><div><img src="s2.jpg" alt=""><b class="fr">חינם</b><span>סצנה 2<br>Muse</span></div><div><img src="s3.jpg" alt=""><b>10$</b><span>סצנה 3<br>Runway</span></div><div><img src="s4.jpg" alt=""><b>10$</b><span>סצנה 4<br>Runway</span></div><div><img src="s5.jpg" alt=""><b>10$</b><span>סצנה 5<br>Runway</span></div></div>
+<div class="sum">לי זה עלה בערך 170 ₪</div>
+<p>את סצנות 1 ו-2 יצרתי בחינם ב-Muse. מסצנה 3 עברתי ל-Claude Code עם Runway, ושם התחלתי לשלם.</p>
+<div class="bill"><div><span>סצנות 1 ו-2 ב-Muse החינמי</span><b>0 ₪</b></div><div><span>סצנות 3 עד 5 ב-Runway, כ-10$ לסצנה</span><b>כ-100 ₪</b></div><div><span>Claude Pro לחודש אחד, 20$</span><b>כ-70 ₪</b></div><div><strong>סך הכול</strong><b>כ-170 ₪</b></div></div>
+<h3 style="margin-top:34px">ואם עושים אחרת?</h3>
+<div class="bill"><div><span>כל 5 הסצנות ב-Runway, בלי Claude Code</span><b>עד כ-200 ₪</b></div><div><span>כל 5 הסצנות ב-Runway, עם Claude Code</span><b>עד כ-270 ₪</b></div></div>
+<p><b>צריך את Claude Pro רק לסרטון אחד?</b> קונים חודש אחד ומבטלים את החידוש בהגדרות. המנוי ממשיך לעבוד עד סוף החודש ששילמתם עליו.</p>
+<p>המחירים הם בערך, ונבדקו בינואר 2027. הסכום משתנה לפי שער הדולר, מס וכמה קטעים יוצרים שוב. ב-Runway התשלום הראשון הוא 10$ לפחות.</p>
+<p>רוצים להתחיל בקטן? סרטון של 30 שניות צריך בערך 2.40$ עד 4.80$ ב-Runway, לפי <a href="https://docs.dev.runwayml.com/guides/pricing/">המחירון שלהם</a> למודל Muse Video 2.</p></div></section>
+
+<section class="end in"><h2>מתחילים מסצנה אחת</h2><p>מלאו היום שורה אחת בטבלה, ותיצרו ממנה קטע אחד ב-Muse. זה בחינם. אחרי שהוא יוצא טוב, כל השאר זה לחזור על אותם שלבים.</p><a class="go" href="#s2">לטבלה הריקה</a></section>
+
+<footer class="biz"><div class="in"><div class="bz"><img src="itai.jpg" alt="איתי חולי" width="480" height="480" loading="lazy">
+<div><h2>הסרטון הביא צופים. לאן הם ממשיכים?</h2>
+<p>נגיד שבעל מספרה העלה סרטון כזה, ומישהו אהב אותו ולחץ על הקישור בפרופיל:</p>
+<div class="ab"><div><b>בלי דף נחיתה</b><p>נפתח וואטסאפ ריק. הוא לא יודע כמה זה עולה, איפה זה ומה מיוחד בכם. הרבה אנשים פשוט יוצאים.</p></div>
+<div class="yes"><b>עם דף נחיתה</b><p>הוא רואה עבודות, המלצות, מיקום ותשובות לשאלות. ואז לוחץ על כפתור אחד ושולח הודעה.</p></div></div>
+<h3>למה זה שווה לכם?</h3>
+<ul><li><b>הסרטון לא מתבזבז.</b> מי שהתעניין מקבל מיד את כל מה שהוא צריך כדי להחליט.</li>
+<li><b>פחות שאלות שחוזרות.</b> מי שפונה כבר יודע מה אתם מציעים.</li>
+<li><b>נראים מקצועיים,</b> גם אם העסק קטן או רק התחיל.</li>
+<li><b>קישור אחד לכל מקום:</b> אינסטגרם, טיקטוק, וואטסאפ וכרטיס ביקור.</li></ul>
+<p><b>ומתי לא צריך?</b> אם עשיתם סרטון רק בשביל הכיף, אין צורך בדף נחיתה.</p>
+<h3>אני בונה את הדפים האלה</h3>
+<p>אני כותב את הטקסטים, מעצב ומתאים לטלפון. אתם רואים הכול ומאשרים לפני שזה עולה לאוויר. כבר יש לכם דף? אבדוק אותו בחינם ואגיד לכם מה כדאי לשפר, וגם אם הוא בסדר כמו שהוא.</p>
+<div class="bt"><a class="go" href="https://wa.me/972522010678?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%9C%D7%A1%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94">שלחו לי הודעה בוואטסאפ</a><a href="https://itayhuli.co.il/" style="font-size:20px;font-weight:700">itayhuli.co.il</a></div></div></div>
+<p class="sm">המדריך עצמאי ואינו קשור לחברת Pixar.</p></div></footer>
+
+<script>{
+for(const b of document.querySelectorAll('.copy button'))b.addEventListener('click',async()=>{
+  const p=b.closest('.copy').querySelector('pre');let ok=true
+  try{await navigator.clipboard.writeText(p.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.textContent=ok?'הועתק':'סומן, העתיקו';setTimeout(()=>b.textContent='העתקה',2000)})
+}</script>
+</body></html>
